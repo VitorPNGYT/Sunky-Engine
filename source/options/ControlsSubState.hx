@@ -74,7 +74,7 @@ class ControlsSubState extends MusicBeatSubstate
 		options.push([true]);
 		options.push([true, defaultKey]);
 
-				bg = new FlxSprite();
+		bg = new FlxSprite();
 		SunkyTheme.applyBackground(bg);
 		add(bg);
 
