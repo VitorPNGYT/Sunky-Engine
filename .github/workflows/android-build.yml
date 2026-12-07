@@ -55,15 +55,18 @@ jobs:
           haxelib run lime config JAVA_HOME "$JAVA_HOME"
           haxelib run lime config ANDROID_SETUP true
 
-      - name: Build release APK
-        run: haxelib run lime build android -release
+      - name: Build Android test APK (debug signing)
+        run: haxelib run lime build android
 
       - name: Prepare APK artifact
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p artifacts
-          APK_PATH="$(find export -type f -name '*.apk' -print -quit)"
+          APK_PATH="$(find export -type f -path '*/outputs/apk/debug/*.apk' -print -quit)"
+          if [ -z "$APK_PATH" ]; then
+            APK_PATH="$(find export -type f -name '*.apk' -print -quit)"
+          fi
           if [ -z "$APK_PATH" ]; then
             echo "No APK was produced. Build output tree:"
             find export -maxdepth 8 -type f | sort | tail -n 100
