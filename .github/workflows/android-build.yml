@@ -55,35 +55,15 @@ jobs:
           haxelib run lime config JAVA_HOME "$JAVA_HOME"
           haxelib run lime config ANDROID_SETUP true
 
-      - name: Configure Maven Central mirror for Gradle
-        run: |
-          mkdir -p "$HOME/.gradle/init.d"
-          cat > "$HOME/.gradle/init.d/00-maven-central-mirror.gradle" <<'EOF'
-          allprojects {
-              buildscript {
-                  repositories {
-                      maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
-                  }
-              }
-              repositories {
-                  maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
-              }
-          }
-          EOF
-
-      - name: Build Android debug APK (Lime default signing)
-        run: |
-          haxelib run lime build android -debug
+      - name: Build release APK
+        run: haxelib run lime build android -release
 
       - name: Prepare APK artifact
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p artifacts
-          APK_PATH="$(find export -type f -path '*/outputs/apk/debug/*.apk' -print -quit)"
-          if [ -z "$APK_PATH" ]; then
-            APK_PATH="$(find export -type f -name '*.apk' -print -quit)"
-          fi
+          APK_PATH="$(find export -type f -name '*.apk' -print -quit)"
           if [ -z "$APK_PATH" ]; then
             echo "No APK was produced. Build output tree:"
             find export -maxdepth 8 -type f | sort | tail -n 100
