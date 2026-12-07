@@ -1,5 +1,7 @@
 package states;
 
+import backend.SunkyTheme;
+
 import backend.WeekData;
 import backend.Mods;
 
@@ -67,14 +69,12 @@ class ModsMenuState extends MusicBeatState
 		DiscordClient.changePresence("In the Menus", null);
 		#end
 
-		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.color = 0xFF4A3A16;
-		bg.antialiasing = ClientPrefs.data.antialiasing;
+		bg = new FlxSprite();
+		SunkyTheme.applyBackground(bg);
 		add(bg);
-		bg.screenCenter();
 
 		var sunkyHeader = new FlxText(0, 8, FlxG.width, 'SUNKY MOD MANAGER', 24);
-		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 24, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 24, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		sunkyHeader.scrollFactor.set();
 		add(sunkyHeader);
 
