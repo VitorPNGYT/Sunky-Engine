@@ -85,8 +85,6 @@ class MainMenuState extends MusicBeatState
 
 		var buttonWidth:Int = Std.int(Math.min(440, FlxG.width - 40));
 		var buttonHeight:Int = 62;
-		var buttonNames:Array<String> = ['STORY MODE', 'FREEPLAY', 'MODS', 'AWARDS', 'CREDITS', 'DONATE', 'OPTIONS'];
-
 		for (i in 0...optionShit.length)
 		{
 			var buttonY:Float = 105 + (i * 82);
@@ -97,7 +95,17 @@ class MainMenuState extends MusicBeatState
 			button.scrollFactor.set();
 			menuItems.add(button);
 
-			var labelText:String = buttonNames[i];
+			var labelText:String = switch (optionShit[i])
+			{
+				case 'story_mode': 'STORY MODE';
+				case 'freeplay': 'FREEPLAY';
+				case 'mods': 'MODS';
+				case 'awards': 'AWARDS';
+				case 'credits': 'CREDITS';
+				case 'donate': 'DONATE';
+				case 'options': 'OPTIONS';
+				default: optionShit[i].toUpperCase();
+			};
 			var label:FlxText = new FlxText(button.x, button.y + 17, buttonWidth, labelText, 22);
 			label.setFormat(Paths.font('vcr.ttf'), 22, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 			label.scrollFactor.set();
