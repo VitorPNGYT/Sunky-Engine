@@ -68,10 +68,19 @@ class ModsMenuState extends MusicBeatState
 		#end
 
 		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.color = 0xFF665AFF;
+		bg.color = 0xFF66551F;
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
 		bg.screenCenter();
+
+		var modsTitle:FlxText = new FlxText(0, 8, FlxG.width, "SUNKY MOD MANAGER", 28);
+		modsTitle.setFormat(Paths.font("vcr.ttf"), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		modsTitle.scrollFactor.set();
+		add(modsTitle);
+		var modsSubtitle:FlxText = new FlxText(0, 40, FlxG.width, modsList.all.length + " MOD(S) DETECTED", 12);
+		modsSubtitle.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		modsSubtitle.scrollFactor.set();
+		add(modsSubtitle);
 
 		bgList = FlxSpriteUtil.drawRoundRect(new FlxSprite(40, 40).makeGraphic(340, 440, FlxColor.TRANSPARENT), 0, 0, 340, 440, 15, 15, FlxColor.BLACK);
 		bgList.alpha = 0.6;
