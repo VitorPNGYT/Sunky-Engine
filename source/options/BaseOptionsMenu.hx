@@ -1,5 +1,7 @@
 package options;
 
+import backend.SunkyTheme;
+
 import flixel.input.keyboard.FlxKey;
 import flixel.input.gamepad.FlxGamepad;
 import flixel.input.gamepad.FlxGamepadInputID;
@@ -38,9 +40,8 @@ class BaseOptionsMenu extends MusicBeatSubstate
 		DiscordClient.changePresence(rpcTitle, null);
 		#end
 		
-		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.color = 0xFFea71fd;
-		bg.screenCenter();
+				bg = new FlxSprite();
+		SunkyTheme.applyBackground(bg);
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
 
