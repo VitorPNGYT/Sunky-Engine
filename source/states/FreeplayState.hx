@@ -92,6 +92,31 @@ class FreeplayState extends MusicBeatState
 		}
 		Mods.loadTopMod();
 
+		// Keep Freeplay usable when no unlocked songs are installed.
+		if (songs.length == 0)
+		{
+			var emptyBG = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
+			emptyBG.color = 0xFF123A72;
+			emptyBG.antialiasing = ClientPrefs.data.antialiasing;
+			add(emptyBG);
+
+			var emptyTitle = new FlxText(0, 24, FlxG.width, "SUNKY FREEPLAY", 28);
+			emptyTitle.setFormat(Paths.font("vcr.ttf"), 28, 0xFF63B8FF, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			add(emptyTitle);
+
+			var emptyMessage = new FlxText(40, 0, FlxG.width - 80,
+				"NO SONGS AVAILABLE\n\nAdd a song or enable a mod that contains charts, then reopen Freeplay.\n\nPRESS BACK TO RETURN", 20);
+			emptyMessage.setFormat(Paths.font("vcr.ttf"), 20, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			emptyMessage.screenCenter(Y);
+			add(emptyMessage);
+
+			#if mobile
+			addVirtualPad('NONE', 'B');
+			#end
+			super.create();
+			return;
+		}
+
 		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
@@ -215,6 +240,17 @@ class FreeplayState extends MusicBeatState
 	var holdTime:Float = 0;
 	override function update(elapsed:Float)
 	{
+		if (songs.length == 0)
+		{
+			if (controls.BACK)
+			{
+				FlxG.sound.play(Paths.sound('cancelMenu'));
+				MusicBeatState.switchState(new MainMenuState());
+			}
+			super.update(elapsed);
+			return;
+		}
+
 		if (FlxG.sound.music.volume < 0.7)
 		{
 			FlxG.sound.music.volume += 0.5 * FlxG.elapsed;
