@@ -61,12 +61,13 @@ class SunkyThemesSubState extends MusicBeatSubstate
 
 	function refreshPreview():Void
 	{
-		preview.loadGraphic(Paths.image(SunkyTheme.getBackgroundImage(selected)));
+		preview.loadGraphic(Paths.image(SunkyTheme.getBackgroundImage(selected)), true, 192, 108);
+		preview.animation.frameIndex = SunkyTheme.getBackgroundFrame(selected);
 		preview.setGraphicSize(Std.int(FlxG.width * 0.62), 230);
 		preview.updateHitbox();
 		preview.x = (FlxG.width - preview.width) / 2;
 		preview.y = 145;
-		preview.color = SunkyTheme.getBackgroundTint(selected);
+		preview.color = FlxColor.WHITE;
 		preview.alpha = 0.88;
 
 		titleText.color = SunkyTheme.getAccent(selected);
