@@ -40,7 +40,7 @@ class BaseOptionsMenu extends MusicBeatSubstate
 		DiscordClient.changePresence(rpcTitle, null);
 		#end
 		
-				bg = new FlxSprite();
+		bg = new FlxSprite();
 		SunkyTheme.applyBackground(bg);
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
