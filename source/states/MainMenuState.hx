@@ -49,7 +49,7 @@ class MainMenuState extends MusicBeatState
 				var themeImage:String = SunkyTheme.getImagePath();
 		var bg:FlxSprite = new FlxSprite(-80).loadGraphic(Paths.image(themeImage != '' ? themeImage : 'menuBG'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
-		bg.color = SunkyTheme.getBackgroundTint();
+		if (themeImage == '') bg.color = SunkyTheme.getBackgroundTint();
 		bg.scrollFactor.set(0, yScroll);
 		bg.setGraphicSize(Std.int(bg.width * 1.175));
 		bg.updateHitbox();
