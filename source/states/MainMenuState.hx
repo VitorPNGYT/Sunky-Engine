@@ -46,13 +46,9 @@ class MainMenuState extends MusicBeatState
 		persistentUpdate = persistentDraw = true;
 
 		var yScroll:Float = Math.max(0.25 - (0.05 * (optionShit.length - 4)), 0.1);
-		var bg:FlxSprite = new FlxSprite(-80).loadGraphic(Paths.image('menuBG'));
-		bg.antialiasing = ClientPrefs.data.antialiasing;
-		bg.color = SunkyTheme.getBackgroundTint();
+		var bg:FlxSprite = new FlxSprite();
+		SunkyTheme.applyBackground(bg);
 		bg.scrollFactor.set(0, yScroll);
-		bg.setGraphicSize(Std.int(bg.width * 1.175));
-		bg.updateHitbox();
-		bg.screenCenter();
 		add(bg);
 
 		var sunkyHeader = new FlxText(0, 18, FlxG.width, 'SUNKY ENGINE', 28);
