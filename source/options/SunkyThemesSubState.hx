@@ -25,12 +25,11 @@ class SunkyThemesSubState extends MusicBeatSubstate
 		heading.setFormat(Paths.font('vcr.ttf'), 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(heading);
 
-		preview = new FlxSprite(FlxG.width * 0.2, 145).makeGraphic(Std.int(FlxG.width * 0.6), 230, SunkyTheme.getBackgroundTint());
-		preview.alpha = 0.95;
+		preview = new FlxSprite();
 		add(preview);
 
 		titleText = new FlxText(0, 190, FlxG.width, 'SUNKY ENGINE', 34);
-		titleText.setFormat(Paths.font('vcr.ttf'), 34, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		titleText.setFormat(Paths.font('vcr.ttf'), 34, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(titleText);
 
 		themeText = new FlxText(0, 270, FlxG.width, '', 28);
@@ -62,34 +61,17 @@ class SunkyThemesSubState extends MusicBeatSubstate
 
 	function refreshPreview():Void
 	{
-		var id:String = SunkyTheme.ids[selected];
-		var accent:FlxColor = switch (id)
-		{
-			case 'troll': 0xFFF2F2F2;
-			case 'shrek': 0xFF76C442;
-			case 'specialist': 0xFFFF9B35;
-			case 'skeleton': 0xFF62D9D0;
-			default: 0xFF2F65FF;
-		};
-		var tint:FlxColor = switch (id)
-		{
-			case 'troll': 0xFF555555;
-			case 'shrek': 0xFF315C24;
-			case 'specialist': 0xFF684020;
-			case 'skeleton': 0xFF173D49;
-			default: 0xFF203CFF;
-		};
-		preview.color = tint;
-		titleText.color = accent;
+		preview.loadGraphic(Paths.image(SunkyTheme.getBackgroundImage(selected)));
+		preview.setGraphicSize(Std.int(FlxG.width * 0.62), 230);
+		preview.updateHitbox();
+		preview.x = (FlxG.width - preview.width) / 2;
+		preview.y = 145;
+		preview.color = FlxColor.WHITE;
+		preview.alpha = 0.88;
+
+		titleText.color = SunkyTheme.getAccent(selected);
 		themeText.text = SunkyTheme.names[selected];
-		descriptionText.text = switch (id)
-		{
-			case 'troll': 'Preto, branco e referencias aos memes classicos.';
-			case 'shrek': 'Verde e marrom com clima de pântano.';
-			case 'specialist': 'Tons quentes para o especialista da engine.';
-			case 'skeleton': 'Visual escuro com detalhes azul-esverdeados.';
-			default: 'Azul, preto e branco. A identidade principal da Sunky Engine.';
-		};
+		descriptionText.text = SunkyTheme.getDescription(selected);
 	}
 
 	function changeTheme(change:Int):Void
