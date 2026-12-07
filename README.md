@@ -1,22 +1,25 @@
 # Sunky Engine
 
-A mobile-focused Friday Night Funkin' engine based on Psych Engine Mobile 0.7.3.
+![Sunky Engine](art/sunky-engine-logo.png)
+
+A mobile-focused Friday Night Funkin' engine based on Psych Engine Mobile 0.7.3, with a blue Sunky-inspired interface and tools for creating and managing mods.
 
 ## Project status
 
 **Current development line: 0.2 (pre-release). Stable test baseline: 0.1 Beta.**
 
-Sunky Engine is an independent community project. The current build keeps the upstream engine's gameplay and creator systems while adding Sunky branding, an editor-hub Mod Template Creator, and starter mod tooling.
+Sunky Engine is an independent community project. The current development line adds a responsive card-based interface, selectable visual themes, an editor-hub Mod Template Creator, and starter mod tooling while preserving the upstream engine's gameplay and creator systems.
 
 ## Current features
 
-- Sunky Engine identity across the title screen and main menu.
-- Custom main-menu buttons and responsive vertical spacing.
-- Freeplay, including a safe empty-library screen when no songs are available.
-- Sunky-themed settings and mod manager screens.
-- Mod enable/disable and load-order management inherited from the base engine.
+- Responsive rounded-card main menu with touch, keyboard, and controller navigation.
+- Blue-themed settings cards and Freeplay song cards.
+- Selectable visual themes. Sunky Classic uses the custom cereal-bowl background; Troll, Shrek, and Jarvis have their own theme artwork.
+- Specialist, Skeleton, Clip, and Alan themes are marked **(WIP)** while their artwork and presentation are unfinished.
+- Sunky Engine logo used for the Android launcher icon and this repository's project banner. The original title-screen background and title artwork are preserved.
+- Mod Manager with Sunky blue styling and inherited mod enable/disable and load-order management.
 - Existing editor hub, opened with the debug editor shortcut (debug_1; mobile virtual-pad C).
-- Existing chart, character, week, dialogue, portrait and note-splash editors.
+- Existing chart, character, week, dialogue, portrait, and note-splash editors.
 - Mod Template Creator that creates a starter mod folder without overwriting an existing one.
 - Android virtual controls and mobile-oriented support inherited from Psych Engine Mobile.
 
@@ -31,11 +34,11 @@ The repository includes a GitHub Actions workflow that attempts to build a relea
 3. Open the latest run and wait for a successful result.
 4. Download the **Sunky-Engine-Android** artifact.
 
-An artifact is only available when the build completes successfully. The 0.1 Beta Android APK build completed successfully in GitHub Actions. The user has also installed and tested the 0.1 build on an Android device. The current 0.2 development changes still require a fresh build and regression test.
+An artifact is only available when the build completes successfully. The 0.1 Beta Android APK build completed successfully in GitHub Actions and was installed and tested on an Android device. The current 0.2 development changes need their own successful build and regression test before they can be considered verified.
 
 ## Building locally
 
-See [BUILDING.md](BUILDING.md) for the upstream build instructions. Android builds require the appropriate Haxe, HaxeFlixel, Android SDK/NDK and library setup.
+See [BUILDING.md](BUILDING.md) for the upstream build instructions. Android builds require the appropriate Haxe, HaxeFlixel, Android SDK/NDK, and library setup.
 
 The repository does not include a signing keystore. Configure your own signing credentials locally when preparing a signed release.
 

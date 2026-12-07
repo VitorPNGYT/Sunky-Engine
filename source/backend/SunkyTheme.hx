@@ -74,6 +74,7 @@ class SunkyTheme
 	{
 		return switch (id)
 		{
+			case 'sunky': 'sunkyClassicBG';
 			case 'troll': 'troll';
 			case 'shrek': 'shrek';
 			case 'jarvis': 'jarvis';
