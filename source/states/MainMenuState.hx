@@ -54,10 +54,15 @@ class MainMenuState extends MusicBeatState
 		add(bg);
 
 		// Sunky Engine identity label.
-		var engineTitle:FlxText = new FlxText(0, 14, FlxG.width, "SUNKY ENGINE", 28);
-		engineTitle.setFormat(Paths.font("vcr.ttf"), 28, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		var engineTitle:FlxText = new FlxText(0, 12, FlxG.width, "SUNKY ENGINE", 30);
+		engineTitle.setFormat(Paths.font("vcr.ttf"), 30, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		engineTitle.scrollFactor.set();
 		add(engineTitle);
+
+		var engineTagline:FlxText = new FlxText(0, 47, FlxG.width, "MILK-FUELED RHYTHM", 12);
+		engineTagline.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		engineTagline.scrollFactor.set();
+		add(engineTagline);
 
 		camFollow = new FlxObject(0, 0, 1, 1);
 		add(camFollow);
@@ -97,7 +102,7 @@ class MainMenuState extends MusicBeatState
 		psychVer.scrollFactor.set();
 		psychVer.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(psychVer);
-		var fnfVer:FlxText = new FlxText(12, FlxG.height - 24, 0, "Friday Night Funkin' v0.2.8", 12);
+		var fnfVer:FlxText = new FlxText(12, FlxG.height - 24, 0, "Based on Psych Engine Mobile 0.7.3", 12);
 		fnfVer.scrollFactor.set();
 		fnfVer.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(fnfVer);
