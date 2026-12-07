@@ -1,5 +1,9 @@
 package backend;
 
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+
 /**
  * Shared theme data for Sunky Engine.
  * Themes affect the title screen and menu backgrounds.
@@ -47,7 +51,13 @@ class SunkyTheme
 	public static function getBackgroundImage(index:Int = -1):String
 	{
 		if (index < 0 || index >= ids.length) index = getIndex();
-		return index == 0 ? 'menuBGBlue' : 'menuBG';
+		return 'sunky/theme_backgrounds';
+	}
+
+	public static function getBackgroundFrame(index:Int = -1):Int
+	{
+		if (index < 0 || index >= ids.length) index = getIndex();
+		return index;
 	}
 
 	public static function getDescription(index:Int = -1):String
@@ -97,11 +107,12 @@ class SunkyTheme
 
 	public static function applyBackground(sprite:FlxSprite):Void
 	{
-		sprite.loadGraphic(Paths.image(getBackgroundImage()));
+		sprite.loadGraphic(Paths.image(getBackgroundImage()), true, 192, 108);
+		sprite.animation.frameIndex = getBackgroundFrame();
 		sprite.antialiasing = ClientPrefs.data.antialiasing;
 		sprite.setGraphicSize(FlxG.width, FlxG.height);
 		sprite.updateHitbox();
-		sprite.color = getBackgroundTint();
+		sprite.color = FlxColor.WHITE;
 		sprite.scrollFactor.set();
 		sprite.screenCenter();
 	}
