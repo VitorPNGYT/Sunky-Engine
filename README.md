@@ -4,9 +4,9 @@ A mobile-focused Friday Night Funkin' engine based on Psych Engine Mobile 0.7.3.
 
 ## Project status
 
-**Version 0.1.0 - Customization and compatibility work in progress.**
+**Current development line: 0.2 (pre-release). Stable test baseline: 0.1 Beta.**
 
-Sunky Engine is an independent community project. The current build keeps the upstream engine's gameplay and creator systems while adding Sunky branding, a more accessible creator-tools entry, and starter mod tooling.
+Sunky Engine is an independent community project. The current build keeps the upstream engine's gameplay and creator systems while adding Sunky branding, an editor-hub Mod Template Creator, and starter mod tooling.
 
 ## Current features
 
@@ -15,7 +15,7 @@ Sunky Engine is an independent community project. The current build keeps the up
 - Freeplay, including a safe empty-library screen when no songs are available.
 - Sunky-themed settings and mod manager screens.
 - Mod enable/disable and load-order management inherited from the base engine.
-- Creator Tools entry in the main menu.
+- Existing editor hub, opened with the debug editor shortcut (debug_1; mobile virtual-pad C).
 - Existing chart, character, week, dialogue, portrait and note-splash editors.
 - Mod Template Creator that creates a starter mod folder without overwriting an existing one.
 - Android virtual controls and mobile-oriented support inherited from Psych Engine Mobile.
@@ -31,7 +31,7 @@ The repository includes a GitHub Actions workflow that attempts to build a relea
 3. Open the latest run and wait for a successful result.
 4. Download the **Sunky-Engine-Android** artifact.
 
-An artifact is only available when the build completes successfully. A successful workflow has not yet been confirmed, so do not treat the project as a tested APK release.
+An artifact is only available when the build completes successfully. The 0.1 Beta Android APK build completed successfully in GitHub Actions. The user has also installed and tested the 0.1 build on an Android device. The current 0.2 development changes still require a fresh build and regression test.
 
 ## Building locally
 
