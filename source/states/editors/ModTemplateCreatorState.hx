@@ -127,14 +127,14 @@ class ModTemplateCreatorState extends MusicBeatState
 			File.saveContent(haxe.io.Path.join([target, "scripts", "README.txt"]),
 				"Place Lua scripts here when Lua support is enabled in your build.\n");
 			File.saveContent(haxe.io.Path.join([target, "scripts", "example.lua"]),
-				"-- Sunky Engine starter Lua script\\n" +
-				"-- Rename this file or replace its contents to begin scripting.\\n\\n" +
-				"function onCreate()\\n" +
-				"    debugPrint('Hello from your mod!')\\n" +
-				"end\\n\\n" +
-				"function onBeatHit()\\n" +
-				"    -- Add beat-based events here.\\n" +
-				"end\\n");
+				"-- Sunky Engine starter Lua script\n" +
+				"-- Rename this file or replace its contents to begin scripting.\n\n" +
+				"function onCreate()\n" +
+				"    debugPrint('Hello from your mod!')\n" +
+				"end\n\n" +
+				"function onBeatHit()\n" +
+				"    -- Add beat-based events here.\n" +
+				"end\n");
 
 			createdFolder = folderName;
 			statusText.text = "CREATED: mods/" + folderName + "\nOpen the Mods menu and reload the list.";
