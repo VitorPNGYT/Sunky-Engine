@@ -1,6 +1,7 @@
 package states.editors;
 
 import states.editors.MasterEditorMenu;
+import flixel.addons.ui.FlxUIInputText;
 
 #if sys
 import sys.FileSystem;
@@ -10,6 +11,7 @@ import sys.io.File;
 class ModTemplateCreatorState extends MusicBeatState
 {
 	var statusText:FlxText;
+	var modNameInput:FlxUIInputText;
 	var createdFolder:String = "";
 
 	override function create()
@@ -29,6 +31,13 @@ class ModTemplateCreatorState extends MusicBeatState
 		info.setFormat(Paths.font("vcr.ttf"), 18, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		info.alignment = CENTER;
 		add(info);
+
+		var nameLabel = new FlxText(0, 260, FlxG.width, "MOD FOLDER NAME", 16);
+		nameLabel.setFormat(Paths.font("vcr.ttf"), 16, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		add(nameLabel);
+
+		modNameInput = new FlxUIInputText(FlxG.width * 0.2, 292, FlxG.width * 0.6, "MyFirstMod", 16);
+		add(modNameInput);
 
 		var action = new FlxText(0, FlxG.height - 150, FlxG.width, "PRESS ACCEPT / A TO CREATE TEMPLATE", 18);
 		action.setFormat(Paths.font("vcr.ttf"), 18, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -63,12 +72,24 @@ class ModTemplateCreatorState extends MusicBeatState
 			var modsRoot:String = Paths.mods();
 			if (!FileSystem.exists(modsRoot)) FileSystem.createDirectory(modsRoot);
 
-			var folderName:String = "SunkyStarterMod";
+			var requestedName:String = StringTools.trim(modNameInput.text);
+			var safeName:String = "";
+			for (i in 0...requestedName.length)
+			{
+				var code:Int = requestedName.charCodeAt(i);
+				if ((code >= 48 && code <= 57) || (code >= 65 && code <= 90) ||
+					(code >= 97 && code <= 122) || code == 95 || code == 45)
+					safeName += requestedName.charAt(i);
+			}
+			if (safeName.length == 0)
+				safeName = "SunkyStarterMod";
+
+			var folderName:String = safeName;
 			var target:String = haxe.io.Path.join([modsRoot, folderName]);
 			var suffix:Int = 2;
 			while (FileSystem.exists(target))
 			{
-				folderName = "SunkyStarterMod" + suffix;
+				folderName = safeName + suffix;
 				target = haxe.io.Path.join([modsRoot, folderName]);
 				suffix++;
 			}
@@ -90,13 +111,14 @@ class ModTemplateCreatorState extends MusicBeatState
 					"Place your " + folder + " assets and files here.\n\nUse the expected file formats and folder names for Psych Engine mods.\n");
 			}
 
-			var pack = '{\n' +
-				'  "name": "Sunky Starter Mod",\n' +
-				'  "description": "A starter mod created with Sunky Engine.",\n' +
-				'  "restart": false,\n' +
-				'  "runsGlobally": false,\n' +
-				'  "color": [255, 213, 42]\n' +
-				'}';
+			var packData:Dynamic = {
+				name: requestedName.length > 0 ? requestedName : "Sunky Starter Mod",
+				description: "A starter mod created with Sunky Engine.",
+				restart: false,
+				runsGlobally: false,
+				color: [255, 213, 42]
+			};
+			var pack:String = haxe.Json.stringify(packData, null, "  ");
 			File.saveContent(haxe.io.Path.join([target, "pack.json"]), pack);
 			File.saveContent(haxe.io.Path.join([target, "README.txt"]),
 				"SUNKY ENGINE MOD TEMPLATE\n\nPlace your mod assets and data inside this folder.\nThe pack.json file contains the mod name, description and menu color.\nKeep a backup before editing an existing mod.\n");
