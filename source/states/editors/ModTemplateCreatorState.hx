@@ -87,7 +87,7 @@ class ModTemplateCreatorState extends MusicBeatState
 				var folderPath:String = haxe.io.Path.join([target, folder]);
 				FileSystem.createDirectory(folderPath);
 				File.saveContent(haxe.io.Path.join([folderPath, "README.txt"]),
-					"Place your " + folder + " assets and files here.\\n\\nUse the expected file formats and folder names for Psych Engine mods.\\n");
+					"Place your " + folder + " assets and files here.\n\nUse the expected file formats and folder names for Psych Engine mods.\n");
 			}
 
 			var pack = '{\n' +
