@@ -47,7 +47,7 @@ class SunkyTheme
 	public static function getBackgroundImage(index:Int = -1):String
 	{
 		if (index < 0 || index >= ids.length) index = getIndex();
-		return 'menuBG';
+		return index == 0 ? 'menuBGBlue' : 'menuBG';
 	}
 
 	public static function getDescription(index:Int = -1):String
