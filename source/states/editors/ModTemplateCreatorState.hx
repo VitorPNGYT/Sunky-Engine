@@ -77,6 +77,19 @@ class ModTemplateCreatorState extends MusicBeatState
 			FileSystem.createDirectory(haxe.io.Path.join([target, "data"]));
 			FileSystem.createDirectory(haxe.io.Path.join([target, "scripts"]));
 
+			// Common Psych-style mod folders, with a short guide in each one.
+			var extraFolders:Array<String> = [
+				"songs", "characters", "stages", "weeks", "images",
+				"music", "sounds", "custom_events", "custom_notetypes"
+			];
+			for (folder in extraFolders)
+			{
+				var folderPath:String = haxe.io.Path.join([target, folder]);
+				FileSystem.createDirectory(folderPath);
+				File.saveContent(haxe.io.Path.join([folderPath, "README.txt"]),
+					"Place your " + folder + " assets and files here.\\n\\nUse the expected file formats and folder names for Psych Engine mods.\\n");
+			}
+
 			var pack = '{\n' +
 				'  "name": "Sunky Starter Mod",\n' +
 				'  "description": "A starter mod created with Sunky Engine.",\n' +
