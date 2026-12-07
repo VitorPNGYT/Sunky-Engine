@@ -120,7 +120,7 @@ class FreeplayState extends MusicBeatState
 
 		var themeImage:String = SunkyTheme.getImagePath();
 		bg = new FlxSprite().loadGraphic(Paths.image(themeImage != '' ? themeImage : 'menuDesat'));
-		bg.color = SunkyTheme.getBackgroundTint();
+		if (themeImage == '') bg.color = SunkyTheme.getBackgroundTint();
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
 		bg.screenCenter();
