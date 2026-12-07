@@ -4,25 +4,36 @@ A mobile-focused Friday Night Funkin' engine based on Psych Engine Mobile 0.7.3.
 
 ## Project status
 
-**Version 0.1.0 - Foundation imported; customization in progress.**
+**Version 0.1.0 - Customization and compatibility work in progress.**
 
-Sunky Engine is an independent community project. It keeps the upstream engine's core systems while developing its own identity and improvements.
+Sunky Engine is an independent community project. The current build keeps the upstream engine's gameplay and creator systems while adding Sunky branding, a more accessible creator-tools entry, and starter mod tooling.
 
-## Current foundation
+## Current features
 
-- Psych Engine Mobile 0.7.3 source code and assets.
-- Android/mobile support inherited from the upstream project.
-- Mod loading and scripting systems provided by the upstream engine.
-- Original upstream credits and license notices are preserved.
+- Sunky Engine identity across the title screen and main menu.
+- Custom main-menu buttons and responsive vertical spacing.
+- Freeplay, including a safe empty-library screen when no songs are available.
+- Sunky-themed settings and mod manager screens.
+- Mod enable/disable and load-order management inherited from the base engine.
+- Creator Tools entry in the main menu.
+- Existing chart, character, week, dialogue, portrait and note-splash editors.
+- Mod Template Creator that creates a starter mod folder without overwriting an existing one.
+- Android virtual controls and mobile-oriented support inherited from Psych Engine Mobile.
 
-## Project direction
+See [FEATURES.md](FEATURES.md) for the feature list, controls, and known limitations.
 
-- Sunky Engine branding and interface.
-- Mobile-first usability and testing.
-- New engine-specific features, added incrementally.
-- Modding and creator tools, planned for future versions.
+## Android builds
 
-## Building
+The repository includes a GitHub Actions workflow that attempts to build a release APK:
+
+1. Open the repository's **Actions** tab.
+2. Select **Build Sunky Engine for Android**.
+3. Open the latest run and wait for a successful result.
+4. Download the **Sunky-Engine-Android** artifact.
+
+An artifact is only available when the build completes successfully. A successful workflow has not yet been confirmed, so do not treat the project as a tested APK release.
+
+## Building locally
 
 See [BUILDING.md](BUILDING.md) for the upstream build instructions. Android builds require the appropriate Haxe, HaxeFlixel, Android SDK/NDK and library setup.
 
