@@ -118,7 +118,8 @@ class FreeplayState extends MusicBeatState
 			return;
 		}
 
-		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
+		var themeImage:String = SunkyTheme.getImagePath();
+		bg = new FlxSprite().loadGraphic(Paths.image(themeImage != '' ? themeImage : 'menuDesat'));
 		bg.color = SunkyTheme.getBackgroundTint();
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
