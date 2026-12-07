@@ -38,11 +38,16 @@ class OptionsState extends MusicBeatState
 
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
-		bg.color = 0xFFea71fd;
+		bg.color = 0xFF4A3A16;
 		bg.updateHitbox();
 
 		bg.screenCenter();
 		add(bg);
+
+		var sunkyHeader = new FlxText(0, 18, FlxG.width, 'SUNKY SETTINGS', 26);
+		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 26, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		sunkyHeader.scrollFactor.set();
+		add(sunkyHeader);
 
 		grpOptions = new FlxTypedGroup<Alphabet>();
 		add(grpOptions);
