@@ -283,6 +283,17 @@ class TitleState extends MusicBeatState
 		// titleText.screenCenter(X);
 		add(titleText);
 
+		// Sunky Engine title-screen identity.
+		var sunkyBrand:FlxText = new FlxText(0, 22, FlxG.width, "SUNKY.MPEG", 34);
+		sunkyBrand.setFormat(Paths.font('vcr.ttf'), 34, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		sunkyBrand.scrollFactor.set();
+		add(sunkyBrand);
+
+		var sunkySubtitle:FlxText = new FlxText(0, 61, FlxG.width, "MILK-FUELED RHYTHM", 12);
+		sunkySubtitle.setFormat(Paths.font('vcr.ttf'), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		sunkySubtitle.scrollFactor.set();
+		add(sunkySubtitle);
+
 		var logo:FlxSprite = new FlxSprite().loadGraphic(Paths.image('logo'));
 		logo.antialiasing = ClientPrefs.data.antialiasing;
 		logo.screenCenter();
