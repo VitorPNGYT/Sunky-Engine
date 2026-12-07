@@ -105,7 +105,7 @@ class FreeplayState extends MusicBeatState
 			add(emptyTitle);
 
 			var emptyMessage = new FlxText(40, 0, FlxG.width - 80,
-				"NO SONGS AVAILABLE\\n\\nAdd a song or enable a mod that contains charts, then reopen Freeplay.\\n\\nPRESS BACK TO RETURN", 20);
+				"NO SONGS AVAILABLE\n\nAdd a song or enable a mod that contains charts, then reopen Freeplay.\n\nPRESS BACK TO RETURN", 20);
 			emptyMessage.setFormat(Paths.font("vcr.ttf"), 20, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 			emptyMessage.screenCenter(Y);
 			add(emptyMessage);
