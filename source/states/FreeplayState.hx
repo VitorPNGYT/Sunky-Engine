@@ -3,6 +3,7 @@ package states;
 import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
+import backend.SunkyTheme;
 
 import objects.HealthIcon;
 import objects.MusicPlayer;
@@ -96,12 +97,12 @@ class FreeplayState extends MusicBeatState
 		if (songs.length == 0)
 		{
 			var emptyBG = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-			emptyBG.color = 0xFF123A72;
+			emptyBG.color = SunkyTheme.getBackgroundTint();
 			emptyBG.antialiasing = ClientPrefs.data.antialiasing;
 			add(emptyBG);
 
 			var emptyTitle = new FlxText(0, 24, FlxG.width, "SUNKY FREEPLAY", 28);
-			emptyTitle.setFormat(Paths.font("vcr.ttf"), 28, 0xFF63B8FF, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			emptyTitle.setFormat(Paths.font("vcr.ttf"), 28, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 			add(emptyTitle);
 
 			var emptyMessage = new FlxText(40, 0, FlxG.width - 80,
@@ -118,12 +119,13 @@ class FreeplayState extends MusicBeatState
 		}
 
 		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
+		bg.color = SunkyTheme.getBackgroundTint();
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
 		bg.screenCenter();
 
 		var sunkyHeader = new FlxText(0, 8, FlxG.width, 'SUNKY FREEPLAY', 24);
-		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 24, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 24, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		sunkyHeader.scrollFactor.set();
 		add(sunkyHeader);
 

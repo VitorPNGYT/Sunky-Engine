@@ -63,22 +63,8 @@ class SunkyThemesSubState extends MusicBeatSubstate
 	function refreshPreview():Void
 	{
 		var id:String = SunkyTheme.ids[selected];
-		var accent:FlxColor = switch (id)
-		{
-			case 'troll': 0xFFF2F2F2;
-			case 'shrek': 0xFF76C442;
-			case 'specialist': 0xFFFF9B35;
-			case 'skeleton': 0xFF62D9D0;
-			default: 0xFF2F65FF;
-		};
-		var tint:FlxColor = switch (id)
-		{
-			case 'troll': 0xFF555555;
-			case 'shrek': 0xFF315C24;
-			case 'specialist': 0xFF684020;
-			case 'skeleton': 0xFF173D49;
-			default: 0xFF203CFF;
-		};
+		var accent:FlxColor = SunkyTheme.getAccentForId(id);
+		var tint:FlxColor = SunkyTheme.getBackgroundTintForId(id);
 		preview.color = tint;
 		titleText.color = accent;
 		themeText.text = SunkyTheme.names[selected];
@@ -88,6 +74,9 @@ class SunkyThemesSubState extends MusicBeatSubstate
 			case 'shrek': 'Verde e marrom com clima de pântano.';
 			case 'specialist': 'Tons quentes para o especialista da engine.';
 			case 'skeleton': 'Visual escuro com detalhes azul-esverdeados.';
+			case 'jarvis': 'Azul tecnológico, interface fria e detalhes luminosos.';
+			case 'clip': 'Rosa e vinho para a edição de clipes.';
+			case 'alan': 'Azul de piscina para o meme EU SEI NADAR, ALAN!';
 			default: 'Azul, preto e branco. A identidade principal da Sunky Engine.';
 		};
 	}

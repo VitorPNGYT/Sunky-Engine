@@ -11,15 +11,15 @@ class SunkyTheme
 		'Troll Edition',
 		'Shrek Edition',
 		'Specialist Edition',
-		'Skeleton Edition'
+		'Skeleton Edition',
+		'Jarvis Edition',
+		'Clip Edition',
+		'Alan Edition'
 	];
 
 	public static var ids:Array<String> = [
-		'sunky',
-		'troll',
-		'shrek',
-		'specialist',
-		'skeleton'
+		'sunky', 'troll', 'shrek', 'specialist',
+		'skeleton', 'jarvis', 'clip', 'alan'
 	];
 
 	public static function getIndex():Int
@@ -40,28 +40,44 @@ class SunkyTheme
 		return ids[getIndex()];
 	}
 
+	public static function getAccentForId(id:String):FlxColor
+	{
+		return switch (id)
+		{
+			case 'troll': 0xFFF2F2F2;
+			case 'shrek': 0xFF76C442;
+			case 'specialist': 0xFFFF9B35;
+			case 'skeleton': 0xFF62D9D0;
+			case 'jarvis': 0xFF37C9FF;
+			case 'clip': 0xFFFF4C91;
+			case 'alan': 0xFF55D6FF;
+			default: 0xFF2F8CFF;
+		};
+	}
+
+	public static function getBackgroundTintForId(id:String):FlxColor
+	{
+		return switch (id)
+		{
+			case 'troll': 0xFF555555;
+			case 'shrek': 0xFF315C24;
+			case 'specialist': 0xFF684020;
+			case 'skeleton': 0xFF173D49;
+			case 'jarvis': 0xFF102C48;
+			case 'clip': 0xFF51223D;
+			case 'alan': 0xFF123D5B;
+			default: 0xFF203CFF;
+		};
+	}
+
 	public static function getAccent():FlxColor
 	{
-		switch (getId())
-		{
-			case 'troll': return 0xFFF2F2F2;
-			case 'shrek': return 0xFF76C442;
-			case 'specialist': return 0xFFFF9B35;
-			case 'skeleton': return 0xFF62D9D0;
-			default: return 0xFF2F65FF;
-		}
+		return getAccentForId(getId());
 	}
 
 	public static function getBackgroundTint():FlxColor
 	{
-		switch (getId())
-		{
-			case 'troll': return 0xFF555555;
-			case 'shrek': return 0xFF315C24;
-			case 'specialist': return 0xFF684020;
-			case 'skeleton': return 0xFF173D49;
-			default: return 0xFF203CFF;
-		}
+		return getBackgroundTintForId(getId());
 	}
 
 	public static function setTheme(index:Int):Void

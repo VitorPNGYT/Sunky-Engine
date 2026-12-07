@@ -2,6 +2,7 @@ package states;
 
 import backend.WeekData;
 import backend.Mods;
+import backend.SunkyTheme;
 
 import flixel.ui.FlxButton;
 import flixel.FlxBasic;
@@ -68,13 +69,13 @@ class ModsMenuState extends MusicBeatState
 		#end
 
 		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.color = 0xFF4A3A16;
+		bg.color = SunkyTheme.getBackgroundTint();
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
 		bg.screenCenter();
 
 		var sunkyHeader = new FlxText(0, 8, FlxG.width, 'SUNKY MOD MANAGER', 24);
-		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 24, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 24, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		sunkyHeader.scrollFactor.set();
 		add(sunkyHeader);
 
