@@ -42,7 +42,7 @@ class OptionsState extends MusicBeatState
 				var themeImage:String = SunkyTheme.getImagePath();
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image(themeImage != '' ? themeImage : 'menuDesat'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
-		bg.color = SunkyTheme.getBackgroundTint();
+		if (themeImage == '') bg.color = SunkyTheme.getBackgroundTint();
 		bg.updateHitbox();
 
 		bg.screenCenter();
