@@ -11,6 +11,7 @@ on:
       - "hmm.json"
       - "source/**"
       - "assets/**"
+      - "scripts/download-theme-artwork.sh"
 
 permissions:
   contents: read
@@ -25,6 +26,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install image preparation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+      - name: Download Sunky theme artwork
+        run: bash scripts/download-theme-artwork.sh
 
       - name: Set up Haxe
         uses: krdlab/setup-haxe@v1

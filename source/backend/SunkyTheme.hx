@@ -25,8 +25,9 @@ class SunkyTheme
 	public static function getIndex():Int
 	{
 		if (FlxG.save == null || FlxG.save.data == null) return 0;
-		var saved:String = FlxG.save.data.sunkyTheme;
-		var index:Int = ids.indexOf(saved);
+		var saved:Dynamic = FlxG.save.data.sunkyTheme;
+		if (saved == null) return 0;
+		var index:Int = ids.indexOf(Std.string(saved));
 		return index < 0 ? 0 : index;
 	}
 
