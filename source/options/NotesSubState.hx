@@ -56,7 +56,7 @@ class NotesSubState extends MusicBeatSubstate
 		DiscordClient.changePresence("Note Colors Menu", null);
 		#end
 		
-				var bg:FlxSprite = new FlxSprite();
+		var bg:FlxSprite = new FlxSprite();
 		SunkyTheme.applyBackground(bg);
 		add(bg);
 
