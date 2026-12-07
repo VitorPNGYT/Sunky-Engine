@@ -71,7 +71,40 @@ jobs:
           }
           EOF
 
-      - name: Build Android test APK (debug signing)
+      - name: Create temporary Android test signing key
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v \\
+            -keystore "$HOME/.android/sunky-test.keystore" \\
+            -storepass sunkytest \\
+            -alias sunkytest \\
+            -keypass sunkytest \\
+            -keyalg RSA -keysize 2048 -validity 10000 \\
+            -dname "CN=Sunky Engine Test,O=Sunky Engine,C=BR"
+
+      - name: Configure Gradle release signing for this test build
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/10-sunky-test-signing.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              allprojects { project ->
+                  if (project.plugins.hasPlugin('com.android.application')) {
+                      def androidExtension = project.extensions.findByName('android')
+                      if (androidExtension != null) {
+                          def testSigning = androidExtension.signingConfigs.findByName('release')
+                          if (testSigning != null) {
+                              testSigning.storeFile = new File(System.getProperty('user.home'), '.android/sunky-test.keystore')
+                              testSigning.storePassword = 'sunkytest'
+                              testSigning.keyAlias = 'sunkytest'
+                              testSigning.keyPassword = 'sunkytest'
+                          }
+                      }
+                  }
+              }
+          }
+          EOF
+
+      - name: Build Android test APK (temporary test signing)
         run: haxelib run lime build android -debug
 
       - name: Prepare APK artifact
