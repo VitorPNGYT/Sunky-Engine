@@ -2,10 +2,11 @@ package options;
 
 import states.MainMenuState;
 import backend.StageData;
+import backend.SunkyTheme;
 
 class OptionsState extends MusicBeatState
 {
-	var options:Array<String> = ['Note Colors', 'Controls', 'Adjust Delay and Combo', 'Graphics', 'Visuals and UI', 'Gameplay'];
+	var options:Array<String> = ['Themes', 'Note Colors', 'Controls', 'Adjust Delay and Combo', 'Graphics', 'Visuals and UI', 'Gameplay'];
 	private var grpOptions:FlxTypedGroup<Alphabet>;
 	private static var curSelected:Int = 0;
 	public static var menuBG:FlxSprite;
@@ -13,6 +14,8 @@ class OptionsState extends MusicBeatState
 
 	function openSelectedSubstate(label:String) {
 		switch(label) {
+			case 'Themes':
+				openSubState(new SunkyThemesSubState());
 			case 'Note Colors':
 				openSubState(new options.NotesSubState());
 			case 'Controls':
@@ -38,14 +41,14 @@ class OptionsState extends MusicBeatState
 
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
-		bg.color = 0xFF4A3A16;
+		bg.color = SunkyTheme.getBackgroundTint();
 		bg.updateHitbox();
 
 		bg.screenCenter();
 		add(bg);
 
 		var sunkyHeader = new FlxText(0, 18, FlxG.width, 'SUNKY SETTINGS', 26);
-		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 26, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 26, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		sunkyHeader.scrollFactor.set();
 		add(sunkyHeader);
 
