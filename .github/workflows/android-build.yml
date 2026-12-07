@@ -71,21 +71,9 @@ jobs:
           }
           EOF
 
-      - name: Create temporary Android test signing key
-        run: |
-          mkdir -p "$HOME/.android"
-          keytool -genkeypair -v -keystore "$HOME/.android/sunky-test.keystore" -storepass sunkytest -alias sunkytest -keypass sunkytest -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Sunky Engine Test,O=Sunky Engine,C=BR"
-
-      - name: Verify temporary Android test signing key
-        run: |
-          keytool -list -keystore "$HOME/.android/sunky-test.keystore" -storepass sunkytest -alias sunkytest
-
       - name: Build Android test APK (temporary test signing)
         run: |
-          haxelib run lime build android -debug \
-            --certificate-path="$HOME/.android/sunky-test.keystore" \
-            --certificate-alias=sunkytest \
-            --certificate-password=sunkytest
+          haxelib run lime build android -debug
 
       - name: Prepare APK artifact
         shell: bash
