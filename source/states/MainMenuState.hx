@@ -13,7 +13,6 @@ class MainMenuState extends MusicBeatState
 	public static var curSelected:Int = 0;
 
 	var menuItems:FlxTypedGroup<FlxSprite>;
-	var menuLabels:FlxTypedGroup<FlxText>;
 
 	var optionShit:Array<String> = [
 		'story_mode',
@@ -22,8 +21,7 @@ class MainMenuState extends MusicBeatState
 		#if ACHIEVEMENTS_ALLOWED 'awards', #end
 		'credits',
 		#if !switch 'donate', #end
-		'options',
-		'creator_tools'
+		'options'
 	];
 
 	var magenta:FlxSprite;
@@ -55,17 +53,6 @@ class MainMenuState extends MusicBeatState
 		bg.screenCenter();
 		add(bg);
 
-		// Sunky Engine identity label.
-		var engineTitle:FlxText = new FlxText(0, 12, FlxG.width, "SUNKY ENGINE", 30);
-		engineTitle.setFormat(Paths.font("vcr.ttf"), 30, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		engineTitle.scrollFactor.set();
-		add(engineTitle);
-
-		var engineTagline:FlxText = new FlxText(0, 47, FlxG.width, "MILK-FUELED RHYTHM", 12);
-		engineTagline.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		engineTagline.scrollFactor.set();
-		add(engineTagline);
-
 		camFollow = new FlxObject(0, 0, 1, 1);
 		add(camFollow);
 
@@ -80,48 +67,31 @@ class MainMenuState extends MusicBeatState
 		add(magenta);
 
 		menuItems = new FlxTypedGroup<FlxSprite>();
-		menuLabels = new FlxTypedGroup<FlxText>();
 		add(menuItems);
-		add(menuLabels);
 
-		var buttonWidth:Int = Std.int(Math.min(440, FlxG.width - 40));
-		var buttonHeight:Int = Std.int(Math.min(62, Math.max(42, (FlxG.height - 170) / optionShit.length - 10)));
-		var buttonGap:Float = buttonHeight + 12;
-		var menuHeight:Float = optionShit.length * buttonHeight + (optionShit.length - 1) * 12;
-		var menuStartY:Float = Math.max(82, (FlxG.height - menuHeight) / 2);
 		for (i in 0...optionShit.length)
 		{
-			var buttonY:Float = menuStartY + (i * buttonGap);
-			var button:FlxSprite = new FlxSprite((FlxG.width - buttonWidth) / 2, buttonY);
-			button.makeGraphic(buttonWidth, buttonHeight, FlxColor.WHITE);
-			button.color = 0xFF302811;
-			button.alpha = 0.96;
-			button.scrollFactor.set();
-			menuItems.add(button);
-
-			var labelText:String = switch (optionShit[i])
-			{
-				case 'story_mode': 'STORY MODE';
-				case 'freeplay': 'FREEPLAY';
-				case 'mods': 'MODS';
-				case 'awards': 'AWARDS';
-				case 'credits': 'CREDITS';
-				case 'donate': 'DONATE';
-				case 'options': 'OPTIONS';
-				case 'creator_tools': 'CREATOR TOOLS';
-				default: optionShit[i].toUpperCase();
-			};
-			var label:FlxText = new FlxText(button.x, button.y + 17, buttonWidth, labelText, 22);
-			label.setFormat(Paths.font('vcr.ttf'), 22, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-			label.scrollFactor.set();
-			menuLabels.add(label);
+			var offset:Float = 108 - (Math.max(optionShit.length, 4) - 4) * 80;
+			var menuItem:FlxSprite = new FlxSprite(0, (i * 140) + offset);
+			menuItem.antialiasing = ClientPrefs.data.antialiasing;
+			menuItem.frames = Paths.getSparrowAtlas('mainmenu/menu_' + optionShit[i]);
+			menuItem.animation.addByPrefix('idle', optionShit[i] + " basic", 24);
+			menuItem.animation.addByPrefix('selected', optionShit[i] + " white", 24);
+			menuItem.animation.play('idle');
+			menuItems.add(menuItem);
+			var scr:Float = (optionShit.length - 4) * 0.135;
+			if (optionShit.length < 6)
+				scr = 0;
+			menuItem.scrollFactor.set(0, scr);
+			menuItem.updateHitbox();
+			menuItem.screenCenter(X);
 		}
 
-		var psychVer:FlxText = new FlxText(12, FlxG.height - 44, 0, "Sunky Engine v0.1.0", 12);
+		var psychVer:FlxText = new FlxText(12, FlxG.height - 44, 0, "Psych Engine v" + psychEngineVersion, 12);
 		psychVer.scrollFactor.set();
 		psychVer.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(psychVer);
-		var fnfVer:FlxText = new FlxText(12, FlxG.height - 24, 0, "Based on Psych Engine Mobile 0.7.3", 12);
+		var fnfVer:FlxText = new FlxText(12, FlxG.height - 24, 0, "Friday Night Funkin' v0.2.8", 12);
 		fnfVer.scrollFactor.set();
 		fnfVer.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(fnfVer);
@@ -208,8 +178,6 @@ class MainMenuState extends MusicBeatState
 
 							case 'credits':
 								MusicBeatState.switchState(new CreditsState());
-							case 'creator_tools':
-								MusicBeatState.switchState(new MasterEditorMenu());
 							case 'options':
 								MusicBeatState.switchState(new OptionsState());
 								OptionsState.onPlayState = false;
@@ -246,16 +214,12 @@ class MainMenuState extends MusicBeatState
 		super.update(elapsed);
 	}
 
-	function buttonCenterOffset():Float
-	{
-		return 31;
-	}
-
 	function changeItem(huh:Int = 0)
 	{
 		FlxG.sound.play(Paths.sound('scrollMenu'));
-		menuItems.members[curSelected].color = 0xFF302811;
-		menuLabels.members[curSelected].color = FlxColor.WHITE;
+		menuItems.members[curSelected].animation.play('idle');
+		menuItems.members[curSelected].updateHitbox();
+		menuItems.members[curSelected].screenCenter(X);
 
 		curSelected += huh;
 
@@ -264,9 +228,11 @@ class MainMenuState extends MusicBeatState
 		if (curSelected < 0)
 			curSelected = menuItems.length - 1;
 
-		menuItems.members[curSelected].color = 0xFFFFD52A;
-		menuLabels.members[curSelected].color = 0xFF17120A;
+		menuItems.members[curSelected].animation.play('selected');
+		menuItems.members[curSelected].centerOffsets();
+		menuItems.members[curSelected].screenCenter(X);
 
-		camFollow.setPosition(FlxG.width / 2, menuItems.members[curSelected].y + buttonCenterOffset());
+		camFollow.setPosition(menuItems.members[curSelected].getGraphicMidpoint().x,
+			menuItems.members[curSelected].getGraphicMidpoint().y - (menuItems.length > 4 ? menuItems.length * 8 : 0));
 	}
 }

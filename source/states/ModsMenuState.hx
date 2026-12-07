@@ -68,19 +68,10 @@ class ModsMenuState extends MusicBeatState
 		#end
 
 		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.color = 0xFF66551F;
+		bg.color = 0xFF665AFF;
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
 		bg.screenCenter();
-
-		var modsTitle:FlxText = new FlxText(0, 8, FlxG.width, "SUNKY MOD MANAGER", 28);
-		modsTitle.setFormat(Paths.font("vcr.ttf"), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		modsTitle.scrollFactor.set();
-		add(modsTitle);
-		var modsSubtitle:FlxText = new FlxText(0, 40, FlxG.width, modsList.all.length + " MOD(S) DETECTED", 12);
-		modsSubtitle.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		modsSubtitle.scrollFactor.set();
-		add(modsSubtitle);
 
 		bgList = FlxSpriteUtil.drawRoundRect(new FlxSprite(40, 40).makeGraphic(340, 440, FlxColor.TRANSPARENT), 0, 0, 340, 440, 15, 15, FlxColor.BLACK);
 		bgList.alpha = 0.6;
@@ -830,7 +821,7 @@ class ModItem extends FlxSpriteGroup
 	public var name:String = 'Unknown Mod';
 	public var desc:String = 'No description provided.';
 	public var iconFps:Int = 10;
-	public var bgColor:FlxColor = 0xFF66551F;
+	public var bgColor:FlxColor = 0xFF665AFF;
 	public var pack:Dynamic = null;
 	public var folder:String = 'unknownMod';
 	public var mustRestart:Bool = false;
@@ -863,7 +854,7 @@ class ModItem extends FlxSpriteGroup
 			}
 		}
 
-		selectBg = new FlxSprite().makeGraphic(1, 1, 0xFFFFD52A);
+		selectBg = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
 		selectBg.alpha = 0.8;
 		selectBg.visible = false;
 		add(selectBg);
@@ -1018,7 +1009,7 @@ class MenuButton extends FlxSpriteGroup
 	public function setButtonVisibility(focusVal:Bool)
 	{
 		alpha = 1;
-		bg.color = focusVal ? 0xFFFFD52A : FlxColor.BLACK;
+		bg.color = focusVal ? FlxColor.WHITE : FlxColor.BLACK;
 		bg.alpha = focusVal ? 0.8 : 0.6;
 
 		var focusAlpha = focusVal ? 1 : 0.6;
@@ -1031,7 +1022,7 @@ class MenuButton extends FlxSpriteGroup
 		else if(icon != null)
 		{
 			icon.alpha = focusAlpha;
-			icon.color = focusVal ? 0xFF17120A : FlxColor.WHITE;
+			icon.color = focusVal ? FlxColor.BLACK : FlxColor.WHITE;
 		}
 
 		if(!enabled) alpha = 0.4;

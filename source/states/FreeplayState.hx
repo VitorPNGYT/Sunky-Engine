@@ -92,46 +92,10 @@ class FreeplayState extends MusicBeatState
 		}
 		Mods.loadTopMod();
 
-		// Empty Freeplay should remain usable when no unlocked songs are installed.
-		if (songs.length == 0)
-		{
-			var emptyBG = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-			emptyBG.color = 0xFF66551F;
-			emptyBG.antialiasing = ClientPrefs.data.antialiasing;
-			add(emptyBG);
-
-			var emptyTitle = new FlxText(0, 24, FlxG.width, "SUNKY FREEPLAY", 28);
-			emptyTitle.setFormat(Paths.font("vcr.ttf"), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-			add(emptyTitle);
-
-			var emptyMessage = new FlxText(40, 0, FlxG.width - 80,
-				"NO SONGS AVAILABLE\n\nAdd a song or enable a mod that contains charts, then reopen Freeplay.\n\nPRESS BACK TO RETURN", 20);
-			emptyMessage.setFormat(Paths.font("vcr.ttf"), 20, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-			emptyMessage.screenCenter(Y);
-			add(emptyMessage);
-
-			#if mobile
-			addVirtualPad('NONE', 'B');
-			#end
-			super.create();
-			return;
-		}
-
 		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
 		bg.screenCenter();
-		bg.color = 0xFFFFD52A;
-
-		var freeplayTitle:FlxText = new FlxText(0, 12, FlxG.width, "SUNKY FREEPLAY", 28);
-		freeplayTitle.setFormat(Paths.font("vcr.ttf"), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		freeplayTitle.scrollFactor.set();
-		add(freeplayTitle);
-
-		var freeplayHint:FlxText = new FlxText(0, 44, FlxG.width, "PICK A SONG. GET GROOVY.", 12);
-		freeplayHint.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		freeplayHint.scrollFactor.set();
-		add(freeplayHint);
 
 		grpSongs = new FlxTypedGroup<Alphabet>();
 		add(grpSongs);
@@ -246,17 +210,6 @@ class FreeplayState extends MusicBeatState
 	var holdTime:Float = 0;
 	override function update(elapsed:Float)
 	{
-		if (songs.length == 0)
-		{
-			if (controls.BACK)
-			{
-				FlxG.sound.play(Paths.sound('cancelMenu'));
-				MusicBeatState.switchState(new MainMenuState());
-			}
-			super.update(elapsed);
-			return;
-		}
-
 		if (FlxG.sound.music.volume < 0.7)
 		{
 			FlxG.sound.music.volume += 0.5 * FlxG.elapsed;

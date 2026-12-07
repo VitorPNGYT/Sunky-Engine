@@ -16,8 +16,7 @@ class MasterEditorMenu extends MusicBeatState
 		'Menu Character Editor',
 		'Dialogue Editor',
 		'Dialogue Portrait Editor',
-		'Note Splash Debug',
-		'Mod Template Creator'
+		'Note Splash Debug'
 	];
 	private var grpTexts:FlxTypedGroup<Alphabet>;
 	private var directories:Array<String> = [null];
@@ -36,18 +35,8 @@ class MasterEditorMenu extends MusicBeatState
 
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
 		bg.scrollFactor.set();
-		bg.color = 0xFF66551F;
+		bg.color = 0xFF353535;
 		add(bg);
-
-		var editorTitle:FlxText = new FlxText(0, 12, FlxG.width, "SUNKY CREATOR TOOLS", 28);
-		editorTitle.setFormat(Paths.font("vcr.ttf"), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		editorTitle.scrollFactor.set();
-		add(editorTitle);
-
-		var editorHint:FlxText = new FlxText(0, 45, FlxG.width, "BUILD YOUR NEXT MOD", 12);
-		editorHint.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		editorHint.scrollFactor.set();
-		add(editorHint);
 
 		grpTexts = new FlxTypedGroup<Alphabet>();
 		add(grpTexts);
@@ -133,8 +122,6 @@ class MasterEditorMenu extends MusicBeatState
 					LoadingState.loadAndSwitchState(new DialogueCharacterEditorState(), false);
 				case 'Note Splash Debug':
 					MusicBeatState.switchState(new NoteSplashDebugState());
-				case 'Mod Template Creator':
-					MusicBeatState.switchState(new ModTemplateCreatorState());
 			}
 			FlxG.sound.music.volume = 0;
 			FreeplayState.destroyFreeplayVocals();
@@ -147,13 +134,11 @@ class MasterEditorMenu extends MusicBeatState
 			bullShit++;
 
 			item.alpha = 0.6;
-			item.color = FlxColor.WHITE;
 			// item.setGraphicSize(Std.int(item.width * 0.8));
 
 			if (item.targetY == 0)
 			{
 				item.alpha = 1;
-				item.color = 0xFFFFD52A;
 				// item.setGraphicSize(Std.int(item.width));
 			}
 		}
