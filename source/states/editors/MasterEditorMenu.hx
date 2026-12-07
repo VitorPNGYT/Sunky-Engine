@@ -36,8 +36,18 @@ class MasterEditorMenu extends MusicBeatState
 
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
 		bg.scrollFactor.set();
-		bg.color = 0xFF353535;
+		bg.color = 0xFF66551F;
 		add(bg);
+
+		var editorTitle:FlxText = new FlxText(0, 12, FlxG.width, "SUNKY CREATOR TOOLS", 28);
+		editorTitle.setFormat(Paths.font("vcr.ttf"), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		editorTitle.scrollFactor.set();
+		add(editorTitle);
+
+		var editorHint:FlxText = new FlxText(0, 45, FlxG.width, "BUILD YOUR NEXT MOD", 12);
+		editorHint.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		editorHint.scrollFactor.set();
+		add(editorHint);
 
 		grpTexts = new FlxTypedGroup<Alphabet>();
 		add(grpTexts);
@@ -137,11 +147,13 @@ class MasterEditorMenu extends MusicBeatState
 			bullShit++;
 
 			item.alpha = 0.6;
+			item.color = FlxColor.WHITE;
 			// item.setGraphicSize(Std.int(item.width * 0.8));
 
 			if (item.targetY == 0)
 			{
 				item.alpha = 1;
+				item.color = 0xFFFFD52A;
 				// item.setGraphicSize(Std.int(item.width));
 			}
 		}
