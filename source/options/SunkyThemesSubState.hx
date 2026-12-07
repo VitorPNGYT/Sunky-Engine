@@ -7,6 +7,7 @@ class SunkyThemesSubState extends MusicBeatSubstate
 	var selected:Int = 0;
 	var background:FlxSprite;
 	var preview:FlxSprite;
+	var previewShade:FlxSprite;
 	var titleText:FlxText;
 	var themeText:FlxText;
 	var descriptionText:FlxText;
@@ -26,8 +27,12 @@ class SunkyThemesSubState extends MusicBeatSubstate
 		add(heading);
 
 		preview = new FlxSprite(FlxG.width * 0.2, 145).makeGraphic(Std.int(FlxG.width * 0.6), 230, SunkyTheme.getBackgroundTint());
-		preview.alpha = 0.95;
+		preview.antialiasing = ClientPrefs.data.antialiasing;
 		add(preview);
+
+		previewShade = new FlxSprite(FlxG.width * 0.2, 145).makeGraphic(Std.int(FlxG.width * 0.6), 230, FlxColor.BLACK);
+		previewShade.alpha = 0.48;
+		add(previewShade);
 
 		titleText = new FlxText(0, 190, FlxG.width, 'SUNKY ENGINE', 34);
 		titleText.setFormat(Paths.font('vcr.ttf'), 34, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -65,19 +70,45 @@ class SunkyThemesSubState extends MusicBeatSubstate
 		var id:String = SunkyTheme.ids[selected];
 		var accent:FlxColor = SunkyTheme.getAccentForId(id);
 		var tint:FlxColor = SunkyTheme.getBackgroundTintForId(id);
-		preview.color = tint;
+		var imagePath:String = 'images/sunkyThemes/' + id + '.png';
+		var previewWidth:Int = Std.int(FlxG.width * 0.6);
+		var previewHeight:Int = 230;
+
+		// Theme artwork is fetched by the build script. Keep a color fallback for local builds
+		// where the artwork script has not been run yet.
+		if (Paths.fileExists(imagePath, IMAGE))
+		{
+			preview.loadGraphic(Paths.image('sunkyThemes/' + id));
+			preview.setGraphicSize(previewWidth, previewHeight);
+			preview.updateHitbox();
+			preview.color = FlxColor.WHITE;
+		}
+		else
+		{
+			preview.makeGraphic(previewWidth, previewHeight, tint);
+		}
+
+		preview.x = FlxG.width * 0.2;
+		preview.y = 145;
+		preview.alpha = 1;
+
+		previewShade.x = preview.x;
+		previewShade.y = preview.y;
+		previewShade.makeGraphic(previewWidth, previewHeight, FlxColor.BLACK);
+		previewShade.alpha = 0.48;
+
 		titleText.color = accent;
 		themeText.text = SunkyTheme.names[selected];
 		descriptionText.text = switch (id)
 		{
-			case 'troll': 'Preto, branco e referencias aos memes classicos.';
-			case 'shrek': 'Verde e marrom com clima de pântano.';
-			case 'specialist': 'Tons quentes para o especialista da engine.';
-			case 'skeleton': 'Visual escuro com detalhes azul-esverdeados.';
-			case 'jarvis': 'Azul tecnológico, interface fria e detalhes luminosos.';
-			case 'clip': 'Rosa e vinho para a edição de clipes.';
-			case 'alan': 'Azul de piscina para o meme EU SEI NADAR, ALAN!';
-			default: 'Azul, preto e branco. A identidade principal da Sunky Engine.';
+			case 'troll': 'Trollface classico em uma arte liberada para reutilizacao.';
+			case 'shrek': 'Pântano verde: a atmosfera da Shrek Edition.';
+			case 'specialist': 'Palco, luzes e clima de apresentacao.';
+			case 'skeleton': 'Ilustracao de esqueleto em preto e branco.';
+			case 'jarvis': 'Placa eletronica para a edicao tecnologica.';
+			case 'clip': 'Claquete de cinema para a edicao de clipes.';
+			case 'alan': 'Agua e respingos para o meme do 2011X nadando.';
+			default: 'Cereal, azul e a energia da Sunky Classic.';
 		};
 	}
 
