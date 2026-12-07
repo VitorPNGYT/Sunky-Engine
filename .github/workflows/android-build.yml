@@ -80,18 +80,16 @@ jobs:
         run: |
           mkdir -p "$HOME/.gradle/init.d"
           cat > "$HOME/.gradle/init.d/10-sunky-test-signing.gradle" <<'EOF'
-          gradle.projectsEvaluated {
-              allprojects { project ->
-                  if (project.plugins.hasPlugin('com.android.application')) {
-                      def androidExtension = project.extensions.findByName('android')
-                      if (androidExtension != null) {
-                          def testSigning = androidExtension.signingConfigs.findByName('release')
-                          if (testSigning != null) {
-                              testSigning.storeFile = new File(System.getProperty('user.home'), '.android/sunky-test.keystore')
-                              testSigning.storePassword = 'sunkytest'
-                              testSigning.keyAlias = 'sunkytest'
-                              testSigning.keyPassword = 'sunkytest'
-                          }
+          allprojects { project ->
+              project.plugins.withId('com.android.application') {
+                  def androidExtension = project.extensions.findByName('android')
+                  if (androidExtension != null) {
+                      def testSigning = androidExtension.signingConfigs.findByName('release')
+                      if (testSigning != null) {
+                          testSigning.storeFile = new File(System.getProperty('user.home'), '.android/sunky-test.keystore')
+                          testSigning.storePassword = 'sunkytest'
+                          testSigning.keyAlias = 'sunkytest'
+                          testSigning.keyPassword = 'sunkytest'
                       }
                   }
               }
