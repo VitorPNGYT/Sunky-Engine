@@ -10,11 +10,11 @@ class SunkyTheme
 		'Sunky Classic',
 		'Troll Edition',
 		'Shrek Edition',
-		'Specialist Edition',
-		'Skeleton Edition',
+		'Specialist Edition (WIP)',
+		'Skeleton Edition (WIP)',
 		'Jarvis Edition',
-		'Clip Edition',
-		'Alan Edition'
+		'Clip Edition (WIP)',
+		'Alan Edition (WIP)'
 	];
 
 	public static var ids:Array<String> = [
