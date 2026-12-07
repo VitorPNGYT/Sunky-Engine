@@ -29,7 +29,7 @@ class ModdingToolsState extends MusicBeatState
 		add(info);
 
 		var action = new FlxText(0, FlxG.height - 150, FlxG.width, "ACCEPT / A: RUN NEXT TOOL     BACK / B: RETURN", 16);
-		action.setFormat(Paths.font("vcr.ttf"), 16, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		action.setFormat(Paths.font("vcr.ttf"), 16, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(action);
 
 		statusText = new FlxText(20, FlxG.height - 95, FlxG.width - 40, "READY", 14);
@@ -92,12 +92,12 @@ class ModdingToolsState extends MusicBeatState
 			if (FileSystem.exists(example))
 			{
 				statusText.text = "CHECK OK: " + Std.string(modName) + ". LUA EXAMPLE ALREADY EXISTS.";
-				statusText.color = 0xFFFFD52A;
+				statusText.color = SunkyTheme.getAccent();
 				return;
 			}
 			File.saveContent(example, "-- Sunky Engine example script\nfunction onCreate()\n    debugPrint('Hello from Sunky Engine!')\nend\n\nfunction onBeatHit()\n    -- Add beat-based behavior here.\nend\n");
 			statusText.text = "CHECK OK: " + Std.string(modName) + ". CREATED scripts/sunky_example.lua";
-			statusText.color = 0xFFFFD52A;
+			statusText.color = SunkyTheme.getAccent();
 		}
 		catch (e:Dynamic)
 		{
