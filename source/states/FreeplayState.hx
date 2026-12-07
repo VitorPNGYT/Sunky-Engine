@@ -16,6 +16,7 @@ import mobile.backend.MobileUtil;
 #end
 
 import flixel.math.FlxMath;
+import flixel.util.FlxSpriteUtil;
 
 class FreeplayState extends MusicBeatState
 {
@@ -36,6 +37,7 @@ class FreeplayState extends MusicBeatState
 	var intendedRating:Float = 0;
 
 	private var grpSongs:FlxTypedGroup<Alphabet>;
+	private var songCards:FlxTypedGroup<FlxSprite>;
 	private var curPlaying:Bool = false;
 
 	private var iconArray:Array<HealthIcon> = [];
@@ -130,11 +132,19 @@ class FreeplayState extends MusicBeatState
 		sunkyHeader.scrollFactor.set();
 		add(sunkyHeader);
 
+		songCards = new FlxTypedGroup<FlxSprite>();
+		add(songCards);
 		grpSongs = new FlxTypedGroup<Alphabet>();
 		add(grpSongs);
 
 		for (i in 0...songs.length)
 		{
+			var songCard = FlxSpriteUtil.drawRoundRect(new FlxSprite(58, 0).makeGraphic(760, 76, FlxColor.TRANSPARENT),
+				0, 0, 760, 76, 15, 15, 0xFF0B1D35);
+			songCard.scrollFactor.set();
+			songCard.alpha = 0.72;
+			songCards.add(songCard);
+
 			var songText:Alphabet = new Alphabet(90, 320, songs[i].songName, true);
 			songText.targetY = i;
 			grpSongs.add(songText);
@@ -606,6 +616,7 @@ class FreeplayState extends MusicBeatState
 		{
 			grpSongs.members[i].visible = grpSongs.members[i].active = false;
 			iconArray[i].visible = iconArray[i].active = false;
+			songCards.members[i].visible = songCards.members[i].active = false;
 		}
 		_lastVisibles = [];
 
@@ -614,6 +625,12 @@ class FreeplayState extends MusicBeatState
 		for (i in min...max)
 		{
 			var item:Alphabet = grpSongs.members[i];
+			var card:FlxSprite = songCards.members[i];
+			card.visible = card.active = true;
+			card.x = 58;
+			card.y = item.y - 10;
+			card.color = i == curSelected ? 0xFF174F86 : 0xFF0B1D35;
+			card.alpha = i == curSelected ? 0.96 : 0.62;
 			item.visible = item.active = true;
 			item.x = ((item.targetY - lerpSelected) * item.distancePerItem.x) + item.startPosition.x;
 			item.y = ((item.targetY - lerpSelected) * 1.3 * item.distancePerItem.y) + item.startPosition.y;
