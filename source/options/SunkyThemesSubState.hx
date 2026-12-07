@@ -65,7 +65,18 @@ class SunkyThemesSubState extends MusicBeatSubstate
 		var id:String = SunkyTheme.ids[selected];
 		var accent:FlxColor = SunkyTheme.getAccentForId(id);
 		var tint:FlxColor = SunkyTheme.getBackgroundTintForId(id);
-		preview.color = tint;
+		var imagePath:String = SunkyTheme.getImagePathForId(id);
+		if (imagePath != '')
+		{
+			preview.loadGraphic(Paths.image(imagePath));
+			preview.setGraphicSize(Std.int(FlxG.width * 0.6), 230);
+			preview.updateHitbox();
+			preview.setPosition(FlxG.width * 0.2, 145);
+		}
+		else
+		{
+			preview.makeGraphic(Std.int(FlxG.width * 0.6), 230, tint);
+		}
 		titleText.color = accent;
 		themeText.text = SunkyTheme.names[selected];
 		descriptionText.text = switch (id)
