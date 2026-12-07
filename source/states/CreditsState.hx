@@ -1,5 +1,7 @@
 package states;
 
+import backend.SunkyTheme;
+
 import objects.AttachedSprite;
 
 class CreditsState extends MusicBeatState
@@ -26,10 +28,9 @@ class CreditsState extends MusicBeatState
 		#end
 
 		persistentUpdate = true;
-		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.antialiasing = ClientPrefs.data.antialiasing;
+		bg = new FlxSprite();
+		SunkyTheme.applyBackground(bg);
 		add(bg);
-		bg.screenCenter();
 		
 		grpOptions = new FlxTypedGroup<Alphabet>();
 		add(grpOptions);
