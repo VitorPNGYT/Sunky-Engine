@@ -39,12 +39,8 @@ class OptionsState extends MusicBeatState
 		DiscordClient.changePresence("Options Menu", null);
 		#end
 
-		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.antialiasing = ClientPrefs.data.antialiasing;
-		bg.color = SunkyTheme.getBackgroundTint();
-		bg.updateHitbox();
-
-		bg.screenCenter();
+		var bg:FlxSprite = new FlxSprite();
+		SunkyTheme.applyBackground(bg);
 		add(bg);
 
 		var sunkyHeader = new FlxText(0, 18, FlxG.width, 'SUNKY SETTINGS', 26);
