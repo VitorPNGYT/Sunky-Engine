@@ -6,6 +6,7 @@ import flixel.effects.FlxFlicker;
 import lime.app.Application;
 import states.editors.MasterEditorMenu;
 import options.OptionsState;
+import backend.SunkyTheme;
 
 class MainMenuState extends MusicBeatState
 {
@@ -47,6 +48,7 @@ class MainMenuState extends MusicBeatState
 		var yScroll:Float = Math.max(0.25 - (0.05 * (optionShit.length - 4)), 0.1);
 		var bg:FlxSprite = new FlxSprite(-80).loadGraphic(Paths.image('menuBG'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
+		bg.color = SunkyTheme.getBackgroundTint();
 		bg.scrollFactor.set(0, yScroll);
 		bg.setGraphicSize(Std.int(bg.width * 1.175));
 		bg.updateHitbox();
@@ -54,7 +56,7 @@ class MainMenuState extends MusicBeatState
 		add(bg);
 
 		var sunkyHeader = new FlxText(0, 18, FlxG.width, 'SUNKY ENGINE', 28);
-		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 28, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		sunkyHeader.scrollFactor.set();
 		add(sunkyHeader);
 
