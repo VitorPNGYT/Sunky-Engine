@@ -22,7 +22,8 @@ class MainMenuState extends MusicBeatState
 		#if ACHIEVEMENTS_ALLOWED 'awards', #end
 		'credits',
 		#if !switch 'donate', #end
-		'options'
+		'options',
+		'creator_tools'
 	];
 
 	var magenta:FlxSprite;
@@ -84,10 +85,13 @@ class MainMenuState extends MusicBeatState
 		add(menuLabels);
 
 		var buttonWidth:Int = Std.int(Math.min(440, FlxG.width - 40));
-		var buttonHeight:Int = 62;
+		var buttonHeight:Int = Std.int(Math.min(62, Math.max(42, (FlxG.height - 170) / optionShit.length - 10)));
+		var buttonGap:Float = buttonHeight + 12;
+		var menuHeight:Float = optionShit.length * buttonHeight + (optionShit.length - 1) * 12;
+		var menuStartY:Float = Math.max(82, (FlxG.height - menuHeight) / 2);
 		for (i in 0...optionShit.length)
 		{
-			var buttonY:Float = 105 + (i * 82);
+			var buttonY:Float = menuStartY + (i * buttonGap);
 			var button:FlxSprite = new FlxSprite((FlxG.width - buttonWidth) / 2, buttonY);
 			button.makeGraphic(buttonWidth, buttonHeight, FlxColor.WHITE);
 			button.color = 0xFF302811;
@@ -104,6 +108,7 @@ class MainMenuState extends MusicBeatState
 				case 'credits': 'CREDITS';
 				case 'donate': 'DONATE';
 				case 'options': 'OPTIONS';
+				case 'creator_tools': 'CREATOR TOOLS';
 				default: optionShit[i].toUpperCase();
 			};
 			var label:FlxText = new FlxText(button.x, button.y + 17, buttonWidth, labelText, 22);
@@ -203,6 +208,8 @@ class MainMenuState extends MusicBeatState
 
 							case 'credits':
 								MusicBeatState.switchState(new CreditsState());
+							case 'creator_tools':
+								MusicBeatState.switchState(new MasterEditorMenu());
 							case 'options':
 								MusicBeatState.switchState(new OptionsState());
 								OptionsState.onPlayState = false;
