@@ -13,6 +13,7 @@ class MainMenuState extends MusicBeatState
 	public static var curSelected:Int = 0;
 
 	var menuItems:FlxTypedGroup<FlxSprite>;
+	var menuLabels:FlxTypedGroup<FlxText>;
 
 	var optionShit:Array<String> = [
 		'story_mode',
@@ -78,24 +79,29 @@ class MainMenuState extends MusicBeatState
 		add(magenta);
 
 		menuItems = new FlxTypedGroup<FlxSprite>();
+		menuLabels = new FlxTypedGroup<FlxText>();
 		add(menuItems);
+		add(menuLabels);
+
+		var buttonWidth:Int = Std.int(Math.min(440, FlxG.width - 40));
+		var buttonHeight:Int = 62;
+		var buttonNames:Array<String> = ['STORY MODE', 'FREEPLAY', 'MODS', 'AWARDS', 'CREDITS', 'DONATE', 'OPTIONS'];
 
 		for (i in 0...optionShit.length)
 		{
-			var offset:Float = 108 - (Math.max(optionShit.length, 4) - 4) * 80;
-			var menuItem:FlxSprite = new FlxSprite(0, (i * 140) + offset);
-			menuItem.antialiasing = ClientPrefs.data.antialiasing;
-			menuItem.frames = Paths.getSparrowAtlas('mainmenu/menu_' + optionShit[i]);
-			menuItem.animation.addByPrefix('idle', optionShit[i] + " basic", 24);
-			menuItem.animation.addByPrefix('selected', optionShit[i] + " white", 24);
-			menuItem.animation.play('idle');
-			menuItems.add(menuItem);
-			var scr:Float = (optionShit.length - 4) * 0.135;
-			if (optionShit.length < 6)
-				scr = 0;
-			menuItem.scrollFactor.set(0, scr);
-			menuItem.updateHitbox();
-			menuItem.screenCenter(X);
+			var buttonY:Float = 105 + (i * 82);
+			var button:FlxSprite = new FlxSprite((FlxG.width - buttonWidth) / 2, buttonY);
+			button.makeGraphic(buttonWidth, buttonHeight, FlxColor.WHITE);
+			button.color = 0xFF302811;
+			button.alpha = 0.96;
+			button.scrollFactor.set();
+			menuItems.add(button);
+
+			var labelText:String = buttonNames[i];
+			var label:FlxText = new FlxText(button.x, button.y + 17, buttonWidth, labelText, 22);
+			label.setFormat(Paths.font('vcr.ttf'), 22, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			label.scrollFactor.set();
+			menuLabels.add(label);
 		}
 
 		var psychVer:FlxText = new FlxText(12, FlxG.height - 44, 0, "Sunky Engine v0.1.0", 12);
@@ -225,12 +231,16 @@ class MainMenuState extends MusicBeatState
 		super.update(elapsed);
 	}
 
+	function buttonCenterOffset():Float
+	{
+		return 31;
+	}
+
 	function changeItem(huh:Int = 0)
 	{
 		FlxG.sound.play(Paths.sound('scrollMenu'));
-		menuItems.members[curSelected].animation.play('idle');
-		menuItems.members[curSelected].updateHitbox();
-		menuItems.members[curSelected].screenCenter(X);
+		menuItems.members[curSelected].color = 0xFF302811;
+		menuLabels.members[curSelected].color = FlxColor.WHITE;
 
 		curSelected += huh;
 
@@ -239,11 +249,9 @@ class MainMenuState extends MusicBeatState
 		if (curSelected < 0)
 			curSelected = menuItems.length - 1;
 
-		menuItems.members[curSelected].animation.play('selected');
-		menuItems.members[curSelected].centerOffsets();
-		menuItems.members[curSelected].screenCenter(X);
+		menuItems.members[curSelected].color = 0xFFFFD52A;
+		menuLabels.members[curSelected].color = 0xFF17120A;
 
-		camFollow.setPosition(menuItems.members[curSelected].getGraphicMidpoint().x,
-			menuItems.members[curSelected].getGraphicMidpoint().y - (menuItems.length > 4 ? menuItems.length * 8 : 0));
+		camFollow.setPosition(FlxG.width / 2, menuItems.members[curSelected].y + buttonCenterOffset());
 	}
 }
