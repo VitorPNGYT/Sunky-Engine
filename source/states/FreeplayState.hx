@@ -97,6 +97,11 @@ class FreeplayState extends MusicBeatState
 		add(bg);
 		bg.screenCenter();
 
+		var sunkyHeader = new FlxText(0, 8, FlxG.width, 'SUNKY FREEPLAY', 24);
+		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 24, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		sunkyHeader.scrollFactor.set();
+		add(sunkyHeader);
+
 		grpSongs = new FlxTypedGroup<Alphabet>();
 		add(grpSongs);
 
