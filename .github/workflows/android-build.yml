@@ -58,10 +58,25 @@ jobs:
       - name: Build release APK
         run: haxelib run lime build android -release
 
+      - name: Prepare APK artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          APK_PATH="$(find export -type f -name '*.apk' -print -quit)"
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK was produced. Build output tree:"
+            find export -maxdepth 8 -type f | sort | tail -n 100
+            exit 1
+          fi
+          cp "$APK_PATH" artifacts/Sunky-Engine-Android.apk
+          echo "Prepared APK from: $APK_PATH"
+          ls -lh artifacts/Sunky-Engine-Android.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Sunky-Engine-Android
-          path: export/release/android/bin/app/build/outputs/apk/release/*.apk
+          path: artifacts/Sunky-Engine-Android.apk
           if-no-files-found: error
           retention-days: 14
