@@ -66,7 +66,7 @@ class SunkyThemesSubState extends MusicBeatSubstate
 		preview.updateHitbox();
 		preview.x = (FlxG.width - preview.width) / 2;
 		preview.y = 145;
-		preview.color = FlxColor.WHITE;
+		preview.color = SunkyTheme.getBackgroundTint(selected);
 		preview.alpha = 0.88;
 
 		titleText.color = SunkyTheme.getAccent(selected);
