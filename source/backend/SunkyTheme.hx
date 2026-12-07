@@ -70,6 +70,22 @@ class SunkyTheme
 		};
 	}
 
+	public static function getImagePathForId(id:String):String
+	{
+		return switch (id)
+		{
+			case 'troll': 'troll';
+			case 'shrek': 'shrek';
+			case 'jarvis': 'jarvis';
+			default: '';
+		};
+	}
+
+	public static function getImagePath():String
+	{
+		return getImagePathForId(getId());
+	}
+
 	public static function getAccent():FlxColor
 	{
 		return getAccentForId(getId());
@@ -83,6 +99,8 @@ class SunkyTheme
 	public static function setTheme(index:Int):Void
 	{
 		if (index < 0 || index >= ids.length) index = 0;
+		if (FlxG.save == null) return;
+		if (FlxG.save.data == null) FlxG.save.bind('funkin', CoolUtil.getSavePath());
 		FlxG.save.data.sunkyTheme = ids[index];
 		FlxG.save.flush();
 	}
