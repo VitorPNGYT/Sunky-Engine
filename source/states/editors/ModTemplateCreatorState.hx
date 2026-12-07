@@ -36,7 +36,7 @@ class ModTemplateCreatorState extends MusicBeatState
 		nameLabel.setFormat(Paths.font("vcr.ttf"), 16, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(nameLabel);
 
-		modNameInput = new FlxUIInputText(FlxG.width * 0.2, 292, FlxG.width * 0.6, "MyFirstMod", 16);
+		modNameInput = new FlxUIInputText(Std.int(FlxG.width * 0.2), 292, Std.int(FlxG.width * 0.6), "MyFirstMod", 16);
 		add(modNameInput);
 
 		var action = new FlxText(0, FlxG.height - 150, FlxG.width, "PRESS ACCEPT / A TO CREATE TEMPLATE", 18);
@@ -98,7 +98,6 @@ class ModTemplateCreatorState extends MusicBeatState
 			FileSystem.createDirectory(haxe.io.Path.join([target, "data"]));
 			FileSystem.createDirectory(haxe.io.Path.join([target, "scripts"]));
 
-			// Common Psych-style mod folders, with a short guide in each one.
 			var extraFolders:Array<String> = [
 				"songs", "characters", "stages", "weeks", "images",
 				"music", "sounds", "custom_events", "custom_notetypes"
