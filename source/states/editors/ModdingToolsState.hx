@@ -53,7 +53,7 @@ class ModdingToolsState extends MusicBeatState
 
 	function runTool()
 	{
-		#if MODS_ALLOWED && sys
+		#if (MODS_ALLOWED && sys)
 		var selected:String = Mods.currentModDirectory;
 		if (selected == null || selected.length == 0)
 		{
