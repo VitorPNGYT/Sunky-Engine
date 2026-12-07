@@ -1,5 +1,7 @@
 package states.editors;
 
+import backend.SunkyTheme;
+
 #if sys
 import sys.FileSystem;
 import sys.io.File;
@@ -12,13 +14,12 @@ class ModdingToolsState extends MusicBeatState
 	override function create()
 	{
 		super.create();
-		var bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.color = 0xFF4A3A16;
-		bg.scrollFactor.set();
+		var bg = new FlxSprite();
+		SunkyTheme.applyBackground(bg);
 		add(bg);
 
 		var title = new FlxText(0, 28, FlxG.width, "SUNKY MODDING TOOLS", 28);
-		title.setFormat(Paths.font("vcr.ttf"), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		title.setFormat(Paths.font("vcr.ttf"), 28, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(title);
 
 		var info = new FlxText(FlxG.width * 0.08, 105, FlxG.width * 0.84,
