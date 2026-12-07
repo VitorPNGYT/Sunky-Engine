@@ -3,6 +3,7 @@ package states;
 import flixel.FlxObject;
 import flixel.addons.transition.FlxTransitionableState;
 import flixel.effects.FlxFlicker;
+import flixel.util.FlxSpriteUtil;
 import lime.app.Application;
 import states.editors.MasterEditorMenu;
 import options.OptionsState;
@@ -10,10 +11,13 @@ import backend.SunkyTheme;
 
 class MainMenuState extends MusicBeatState
 {
-	public static var psychEngineVersion:String = '0.7.3'; // This is also used for Discord RPC
+	public static var psychEngineVersion:String = '0.7.3';
 	public static var curSelected:Int = 0;
 
 	var menuItems:FlxTypedGroup<FlxSprite>;
+	var menuAccents:FlxTypedGroup<FlxSprite>;
+	var menuTitles:FlxTypedGroup<FlxText>;
+	var menuDescriptions:FlxTypedGroup<FlxText>;
 
 	var optionShit:Array<String> = [
 		'story_mode',
@@ -27,6 +31,37 @@ class MainMenuState extends MusicBeatState
 
 	var magenta:FlxSprite;
 	var camFollow:FlxObject;
+	var selectedSomethin:Bool = false;
+
+	function getLabel(id:String):String
+	{
+		return switch (id)
+		{
+			case 'story_mode': 'STORY MODE';
+			case 'freeplay': 'FREEPLAY';
+			case 'mods': 'MOD MANAGER';
+			case 'awards': 'ACHIEVEMENTS';
+			case 'credits': 'CREDITS';
+			case 'donate': 'SUPPORT';
+			case 'options': 'SETTINGS';
+			default: id.toUpperCase();
+		};
+	}
+
+	function getDescription(id:String):String
+	{
+		return switch (id)
+		{
+			case 'story_mode': 'Play the weeks and follow the story';
+			case 'freeplay': 'Choose a song and start playing';
+			case 'mods': 'Manage your installed mods';
+			case 'awards': 'See your unlocked achievements';
+			case 'credits': 'Meet the people behind the engine';
+			case 'donate': 'Support the original Friday Night Funkin team';
+			case 'options': 'Customize your Sunky Engine experience';
+			default: '';
+		};
+	}
 
 	override function create()
 	{
@@ -36,113 +71,186 @@ class MainMenuState extends MusicBeatState
 		Mods.loadTopMod();
 
 		#if DISCORD_ALLOWED
-		// Updating Discord Rich Presence
 		DiscordClient.changePresence("In the Menus", null);
 		#end
 
 		transIn = FlxTransitionableState.defaultTransIn;
 		transOut = FlxTransitionableState.defaultTransOut;
-
 		persistentUpdate = persistentDraw = true;
 
-		var yScroll:Float = Math.max(0.25 - (0.05 * (optionShit.length - 4)), 0.1);
-				var themeImage:String = SunkyTheme.getImagePath();
-		var bg:FlxSprite = new FlxSprite(-80).loadGraphic(Paths.image(themeImage != '' ? themeImage : 'menuBG'));
+		var themeImage:String = SunkyTheme.getImagePath();
+		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image(themeImage != '' ? themeImage : 'menuBG'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		if (themeImage == '') bg.color = SunkyTheme.getBackgroundTint();
-		bg.scrollFactor.set(0, yScroll);
-		bg.setGraphicSize(Std.int(bg.width * 1.175));
+		bg.setGraphicSize(FlxG.width, FlxG.height);
 		bg.updateHitbox();
 		bg.screenCenter();
 		add(bg);
 
-		var sunkyHeader = new FlxText(0, 18, FlxG.width, 'SUNKY ENGINE', 28);
-		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 28, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		sunkyHeader.scrollFactor.set();
-		add(sunkyHeader);
+		var shade = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
+		shade.alpha = 0.34;
+		shade.scrollFactor.set();
+		add(shade);
+
+		var engineTitle = new FlxText(0, 18, FlxG.width, 'SUNKY ENGINE', 30);
+		engineTitle.setFormat(Paths.font('vcr.ttf'), 30, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		engineTitle.scrollFactor.set();
+		add(engineTitle);
+
+		var engineTagline = new FlxText(0, 54, FlxG.width, 'MILK-FUELED RHYTHM', 12);
+		engineTagline.setFormat(Paths.font('vcr.ttf'), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		engineTagline.scrollFactor.set();
+		add(engineTagline);
 
 		camFollow = new FlxObject(0, 0, 1, 1);
 		add(camFollow);
 
-		magenta = new FlxSprite(-80).loadGraphic(Paths.image('menuDesat'));
-		magenta.antialiasing = ClientPrefs.data.antialiasing;
-		magenta.scrollFactor.set(0, yScroll);
-		magenta.setGraphicSize(Std.int(magenta.width * 1.175));
-		magenta.updateHitbox();
-		magenta.screenCenter();
-		magenta.visible = false;
-		magenta.color = 0xFFfd719b;
+		magenta = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.WHITE);
+		magenta.alpha = 0;
 		add(magenta);
 
 		menuItems = new FlxTypedGroup<FlxSprite>();
+		menuAccents = new FlxTypedGroup<FlxSprite>();
+		menuTitles = new FlxTypedGroup<FlxText>();
+		menuDescriptions = new FlxTypedGroup<FlxText>();
 		add(menuItems);
+		add(menuAccents);
+		add(menuTitles);
+		add(menuDescriptions);
+
+		var columns:Int = FlxG.width >= 900 ? 2 : 1;
+		var gapX:Float = 22;
+		var gapY:Float = 14;
+		var margin:Float = 34;
+		var cardWidth:Int = Std.int((FlxG.width - margin * 2 - (columns - 1) * gapX) / columns);
+		var cardHeight:Int = columns == 2 ? 104 : 66;
+		var rows:Int = Math.ceil(optionShit.length / columns);
+		var totalHeight:Float = rows * cardHeight + (rows - 1) * gapY;
+		var startY:Float = Math.max(94, (FlxG.height - totalHeight) / 2 + 12);
 
 		for (i in 0...optionShit.length)
 		{
-			var offset:Float = 108 - (Math.max(optionShit.length, 4) - 4) * 80;
-			var menuItem:FlxSprite = new FlxSprite(0, (i * 140) + offset);
-			menuItem.antialiasing = ClientPrefs.data.antialiasing;
-			menuItem.frames = Paths.getSparrowAtlas('mainmenu/menu_' + optionShit[i]);
-			menuItem.animation.addByPrefix('idle', optionShit[i] + " basic", 24);
-			menuItem.animation.addByPrefix('selected', optionShit[i] + " white", 24);
-			menuItem.animation.play('idle');
-			menuItems.add(menuItem);
-			var scr:Float = (optionShit.length - 4) * 0.135;
-			if (optionShit.length < 6)
-				scr = 0;
-			menuItem.scrollFactor.set(0, scr);
-			menuItem.updateHitbox();
-			menuItem.screenCenter(X);
+			var col:Int = i % columns;
+			var row:Int = Std.int(i / columns);
+			var x:Float = margin + col * (cardWidth + gapX);
+			var y:Float = startY + row * (cardHeight + gapY);
+
+			var card = FlxSpriteUtil.drawRoundRect(new FlxSprite(x, y).makeGraphic(cardWidth, cardHeight, FlxColor.TRANSPARENT),
+				0, 0, cardWidth, cardHeight, 18, 18, 0xFF0B1D35);
+			card.scrollFactor.set();
+			menuItems.add(card);
+
+			var accent = FlxSpriteUtil.drawRoundRect(new FlxSprite(x + 10, y + 13).makeGraphic(7, cardHeight - 26, FlxColor.TRANSPARENT),
+				0, 0, 7, cardHeight - 26, 4, 4, SunkyTheme.getAccent());
+			accent.scrollFactor.set();
+			menuAccents.add(accent);
+
+			var title = new FlxText(x + 32, y + (columns == 2 ? 22 : 11), cardWidth - 48, getLabel(optionShit[i]), columns == 2 ? 23 : 19);
+			title.setFormat(Paths.font('vcr.ttf'), columns == 2 ? 23 : 19, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			title.scrollFactor.set();
+			menuTitles.add(title);
+
+			var description = new FlxText(x + 32, y + (columns == 2 ? 56 : 37), cardWidth - 48, getDescription(optionShit[i]), columns == 2 ? 13 : 10);
+			description.setFormat(Paths.font('vcr.ttf'), columns == 2 ? 13 : 10, 0xFFB8D8F5, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			description.scrollFactor.set();
+			menuDescriptions.add(description);
 		}
 
-		var psychVer:FlxText = new FlxText(12, FlxG.height - 44, 0, "Sunky Engine v0.2 Dev", 12);
-		psychVer.scrollFactor.set();
-		psychVer.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		add(psychVer);
-		var fnfVer:FlxText = new FlxText(12, FlxG.height - 24, 0, "Based on Psych Engine Mobile 0.7.3", 12);
-		fnfVer.scrollFactor.set();
-		fnfVer.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		add(fnfVer);
-		changeItem();
+		var version = new FlxText(12, FlxG.height - 42, 0, 'Sunky Engine v0.2 Dev', 12);
+		version.setFormat(Paths.font('vcr.ttf'), 14, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		version.scrollFactor.set();
+		add(version);
+
+		var base = new FlxText(12, FlxG.height - 22, 0, 'Based on Psych Engine Mobile 0.7.3', 12);
+		base.setFormat(Paths.font('vcr.ttf'), 12, 0xFFB8D8F5, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		base.scrollFactor.set();
+		add(base);
 
 		#if ACHIEVEMENTS_ALLOWED
-		// Unlocks "Freaky on a Friday Night" achievement if it's a Friday and between 18:00 PM and 23:59 PM
 		var leDate = Date.now();
 		if (leDate.getDay() == 5 && leDate.getHours() >= 18)
 			Achievements.unlock('friday_night_play');
-
 		#if MODS_ALLOWED
 		Achievements.reloadList();
 		#end
 		#end
-		
+
+		if (curSelected < 0 || curSelected >= optionShit.length) curSelected = 0;
+		changeItem(0, false);
+
 		#if mobile
 		addVirtualPad('UP_DOWN', 'A_B_C');
 		#end
 
 		super.create();
-
 		FlxG.camera.follow(camFollow, null, 9);
 	}
 
-	var selectedSomethin:Bool = false;
+	function activateSelected():Void
+	{
+		if (selectedSomethin) return;
+		if (optionShit[curSelected] == 'donate')
+		{
+			CoolUtil.browserLoad('https://ninja-muffin24.itch.io/funkin');
+			return;
+		}
+
+		selectedSomethin = true;
+		FlxG.sound.play(Paths.sound('confirmMenu'));
+		FlxFlicker.flicker(menuItems.members[curSelected], 0.45, 0.06, false, false, function(flick:FlxFlicker)
+		{
+			switch (optionShit[curSelected])
+			{
+				case 'story_mode':
+					MusicBeatState.switchState(new StoryMenuState());
+				case 'freeplay':
+					MusicBeatState.switchState(new FreeplayState());
+				#if MODS_ALLOWED
+				case 'mods':
+					MusicBeatState.switchState(new ModsMenuState());
+				#end
+				#if ACHIEVEMENTS_ALLOWED
+				case 'awards':
+					MusicBeatState.switchState(new AchievementsMenuState());
+				#end
+				case 'credits':
+					MusicBeatState.switchState(new CreditsState());
+				case 'options':
+					MusicBeatState.switchState(new OptionsState());
+					OptionsState.onPlayState = false;
+					if (PlayState.SONG != null)
+					{
+						PlayState.SONG.arrowSkin = null;
+						PlayState.SONG.splashSkin = null;
+						PlayState.stageUI = 'normal';
+					}
+			}
+		});
+	}
 
 	override function update(elapsed:Float)
 	{
-		if (FlxG.sound.music.volume < 0.8)
+		if (FlxG.sound.music != null && FlxG.sound.music.volume < 0.8)
 		{
 			FlxG.sound.music.volume += 0.5 * elapsed;
-			if (FreeplayState.vocals != null)
-				FreeplayState.vocals.volume += 0.5 * elapsed;
+			if (FreeplayState.vocals != null) FreeplayState.vocals.volume += 0.5 * elapsed;
 		}
 
 		if (!selectedSomethin)
 		{
-			if (controls.UI_UP_P)
-				changeItem(-1);
+			if (controls.UI_UP_P) changeItem(-2);
+			if (controls.UI_DOWN_P) changeItem(2);
+			if (controls.UI_LEFT_P) changeItem(-1);
+			if (controls.UI_RIGHT_P) changeItem(1);
 
-			if (controls.UI_DOWN_P)
-				changeItem(1);
+			for (i in 0...menuItems.length)
+			{
+				if (FlxG.mouse.overlaps(menuItems.members[i]))
+				{
+					if (curSelected != i) changeItem(i - curSelected, false);
+					if (FlxG.mouse.justPressed) activateSelected();
+				}
+			}
 
 			if (controls.BACK)
 			{
@@ -150,68 +258,7 @@ class MainMenuState extends MusicBeatState
 				FlxG.sound.play(Paths.sound('cancelMenu'));
 				MusicBeatState.switchState(new TitleState());
 			}
-
-			if (controls.ACCEPT)
-			{
-				FlxG.sound.play(Paths.sound('confirmMenu'));
-				if (optionShit[curSelected] == 'donate')
-				{
-					CoolUtil.browserLoad('https://ninja-muffin24.itch.io/funkin');
-				}
-				else
-				{
-					selectedSomethin = true;
-
-					if (ClientPrefs.data.flashing)
-						FlxFlicker.flicker(magenta, 1.1, 0.15, false);
-
-					FlxFlicker.flicker(menuItems.members[curSelected], 1, 0.06, false, false, function(flick:FlxFlicker)
-					{
-						switch (optionShit[curSelected])
-						{
-							case 'story_mode':
-								MusicBeatState.switchState(new StoryMenuState());
-							case 'freeplay':
-								MusicBeatState.switchState(new FreeplayState());
-
-							#if MODS_ALLOWED
-							case 'mods':
-								MusicBeatState.switchState(new ModsMenuState());
-							#end
-
-							#if ACHIEVEMENTS_ALLOWED
-							case 'awards':
-								MusicBeatState.switchState(new AchievementsMenuState());
-							#end
-
-							case 'credits':
-								MusicBeatState.switchState(new CreditsState());
-							case 'options':
-								MusicBeatState.switchState(new OptionsState());
-								OptionsState.onPlayState = false;
-								if (PlayState.SONG != null)
-								{
-									PlayState.SONG.arrowSkin = null;
-									PlayState.SONG.splashSkin = null;
-									PlayState.stageUI = 'normal';
-								}
-						}
-					});
-
-					for (i in 0...menuItems.members.length)
-					{
-						if (i == curSelected)
-							continue;
-						FlxTween.tween(menuItems.members[i], {alpha: 0}, 0.4, {
-							ease: FlxEase.quadOut,
-							onComplete: function(twn:FlxTween)
-							{
-								menuItems.members[i].kill();
-							}
-						});
-					}
-				}
-			}
+			if (controls.ACCEPT) activateSelected();
 			if (controls.justPressed('debug_1') #if mobile || virtualPad.getButton('buttonC').justPressed #end)
 			{
 				selectedSomethin = true;
@@ -222,25 +269,24 @@ class MainMenuState extends MusicBeatState
 		super.update(elapsed);
 	}
 
-	function changeItem(huh:Int = 0)
+	function changeItem(change:Int = 0, playSound:Bool = true):Void
 	{
-		FlxG.sound.play(Paths.sound('scrollMenu'));
-		menuItems.members[curSelected].animation.play('idle');
-		menuItems.members[curSelected].updateHitbox();
-		menuItems.members[curSelected].screenCenter(X);
+		curSelected += change;
+		while (curSelected < 0) curSelected += optionShit.length;
+		while (curSelected >= optionShit.length) curSelected -= optionShit.length;
 
-		curSelected += huh;
+		for (i in 0...menuItems.length)
+		{
+			var selected:Bool = i == curSelected;
+			menuItems.members[i].color = selected ? 0xFF174F86 : 0xFF0B1D35;
+			menuItems.members[i].alpha = selected ? 1 : 0.92;
+			menuAccents.members[i].alpha = selected ? 1 : 0.55;
+			menuTitles.members[i].color = selected ? 0xFFFFFFFF : 0xFFDCEBFA;
+			menuDescriptions.members[i].alpha = selected ? 1 : 0.72;
+		}
 
-		if (curSelected >= menuItems.length)
-			curSelected = 0;
-		if (curSelected < 0)
-			curSelected = menuItems.length - 1;
-
-		menuItems.members[curSelected].animation.play('selected');
-		menuItems.members[curSelected].centerOffsets();
-		menuItems.members[curSelected].screenCenter(X);
-
-		camFollow.setPosition(menuItems.members[curSelected].getGraphicMidpoint().x,
-			menuItems.members[curSelected].getGraphicMidpoint().y - (menuItems.length > 4 ? menuItems.length * 8 : 0));
+		var card = menuItems.members[curSelected];
+		camFollow.setPosition(card.x + card.width / 2, card.y + card.height / 2);
+		if (playSound) FlxG.sound.play(Paths.sound('scrollMenu'));
 	}
 }
