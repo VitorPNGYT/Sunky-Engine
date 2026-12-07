@@ -81,8 +81,8 @@
       "name": "hxdiscord_rpc",
       "type": "git",
       "dir": null,
-      "ref": "master",
-      "url": "git@github.com:FunkinPortingMobile/hxdiscord_rpc-android-support"
+      "ref": "main",
+      "url": "https://github.com/MAJigsaw77/hxdiscord_rpc"
     },
     {
       "name": "flxanimate",
