@@ -34,14 +34,14 @@ class ModTemplateCreatorState extends MusicBeatState
 		add(info);
 
 		var nameLabel = new FlxText(0, 260, FlxG.width, "MOD FOLDER NAME", 16);
-		nameLabel.setFormat(Paths.font("vcr.ttf"), 16, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		nameLabel.setFormat(Paths.font("vcr.ttf"), 16, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(nameLabel);
 
 		modNameInput = new FlxUIInputText(Std.int(FlxG.width * 0.2), 292, Std.int(FlxG.width * 0.6), "MyFirstMod", 16);
 		add(modNameInput);
 
 		var action = new FlxText(0, FlxG.height - 150, FlxG.width, "PRESS ACCEPT / A TO CREATE TEMPLATE", 18);
-		action.setFormat(Paths.font("vcr.ttf"), 18, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		action.setFormat(Paths.font("vcr.ttf"), 18, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(action);
 
 		statusText = new FlxText(20, FlxG.height - 95, FlxG.width - 40, "READY", 14);
@@ -151,7 +151,7 @@ class ModTemplateCreatorState extends MusicBeatState
 
 			createdFolder = folderName;
 			statusText.text = "CREATED: mods/" + folderName + "\nOpen the Mods menu and reload the list.";
-			statusText.color = 0xFFFFD52A;
+			statusText.color = SunkyTheme.getAccent();
 		}
 		catch (e:Dynamic)
 		{
