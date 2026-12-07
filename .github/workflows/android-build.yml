@@ -71,7 +71,7 @@ jobs:
           }
           EOF
 
-      - name: Build Android test APK (temporary test signing)
+      - name: Build Android debug APK (Lime default signing)
         run: |
           haxelib run lime build android -debug
 
