@@ -47,7 +47,7 @@ class SunkyTheme
 	public static function getBackgroundImage(index:Int = -1):String
 	{
 		if (index < 0 || index >= ids.length) index = getIndex();
-		return 'sunky/themes/theme_' + ids[index];
+		return 'menuBG';
 	}
 
 	public static function getDescription(index:Int = -1):String
@@ -101,6 +101,7 @@ class SunkyTheme
 		sprite.antialiasing = ClientPrefs.data.antialiasing;
 		sprite.setGraphicSize(FlxG.width, FlxG.height);
 		sprite.updateHitbox();
+		sprite.color = getBackgroundTint();
 		sprite.scrollFactor.set();
 		sprite.screenCenter();
 	}
