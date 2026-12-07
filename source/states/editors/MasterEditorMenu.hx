@@ -1,5 +1,7 @@
 package states.editors;
 
+import backend.SunkyTheme;
+
 import backend.WeekData;
 
 import objects.Character;
@@ -35,9 +37,8 @@ class MasterEditorMenu extends MusicBeatState
 		DiscordClient.changePresence("Editors Main Menu", null);
 		#end
 
-		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.scrollFactor.set();
-		bg.color = 0xFF353535;
+		var bg:FlxSprite = new FlxSprite();
+		SunkyTheme.applyBackground(bg);
 		add(bg);
 
 		grpTexts = new FlxTypedGroup<Alphabet>();
