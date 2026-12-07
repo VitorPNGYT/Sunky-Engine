@@ -96,6 +96,17 @@ class FreeplayState extends MusicBeatState
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
 		bg.screenCenter();
+		bg.color = 0xFFFFD52A;
+
+		var freeplayTitle:FlxText = new FlxText(0, 12, FlxG.width, "SUNKY FREEPLAY", 28);
+		freeplayTitle.setFormat(Paths.font("vcr.ttf"), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		freeplayTitle.scrollFactor.set();
+		add(freeplayTitle);
+
+		var freeplayHint:FlxText = new FlxText(0, 44, FlxG.width, "PICK A SONG. GET GROOVY.", 12);
+		freeplayHint.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		freeplayHint.scrollFactor.set();
+		add(freeplayHint);
 
 		grpSongs = new FlxTypedGroup<Alphabet>();
 		add(grpSongs);
