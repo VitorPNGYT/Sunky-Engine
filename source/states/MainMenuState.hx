@@ -84,6 +84,7 @@ class MainMenuState extends MusicBeatState
 		if (themeImage == '') bg.color = SunkyTheme.getBackgroundTint();
 		bg.setGraphicSize(FlxG.width, FlxG.height);
 		bg.updateHitbox();
+		bg.scrollFactor.set();
 		bg.screenCenter();
 		add(bg);
 
@@ -179,7 +180,7 @@ class MainMenuState extends MusicBeatState
 		changeItem(0, false);
 
 		#if mobile
-		addVirtualPad('UP_DOWN', 'A_B_C');
+		addVirtualPad('LEFT_FULL', 'A_B_C');
 		#end
 
 		super.create();
