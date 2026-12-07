@@ -6,7 +6,7 @@ This document distinguishes features inherited from Psych Engine Mobile 0.7.3 fr
 - Sunky Engine title and tagline.
 - Custom dark-and-yellow menu buttons.
 - Menu layout adjusts button height and spacing to fit the screen.
-- Creator Tools is available directly from the main menu.
+- The editor hub is opened through the existing debug editor shortcut (debug_1; mobile virtual-pad C).
 - Existing mobile virtual-pad navigation remains available.
 
 ## Gameplay and content
@@ -22,7 +22,7 @@ This document distinguishes features inherited from Psych Engine Mobile 0.7.3 fr
 - These systems are inherited from the base engine and have received Sunky visual changes.
 
 ## Creator Tools
-The main-menu Creator Tools entry opens the existing editor hub:
+The editor hub provides the following tools:
 - Chart Editor
 - Character Editor
 - Week Editor
@@ -46,8 +46,8 @@ This is a folder/template generator, not a full visual mod editor. It does not c
 ## Android and known limitations
 - The project targets Android through the Psych Engine Mobile build system.
 - A GitHub Actions workflow is configured to build and upload an APK artifact.
-- The Android build has not yet completed successfully. Dependency setup is still being repaired, so there is no confirmed installable APK.
-- No physical-device test has been completed for this Sunky build.
+- The 0.1 Beta Android release build completed successfully through GitHub Actions, and the 0.1 build has been installed and tested on an Android device. New 0.2 changes still need their own build and regression test.
+- 0.2 has not yet received a fresh physical-device regression test.
 - Touch navigation, file permissions, mod-folder access and editor behavior still need testing on Android.
 - A dedicated visual mod editor, character/sprite drawing workspace, song/audio editor and one-click mod packaging workflow are not implemented yet.
 - The current visual theme uses existing engine assets with code-drawn UI elements; it is not a fully original Sunky art pack.
