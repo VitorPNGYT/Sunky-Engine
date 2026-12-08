@@ -3,7 +3,6 @@ package states;
 import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
-import backend.SunkyTheme;
 
 import objects.HealthIcon;
 import objects.MusicPlayer;
@@ -16,7 +15,6 @@ import mobile.backend.MobileUtil;
 #end
 
 import flixel.math.FlxMath;
-import flixel.util.FlxSpriteUtil;
 
 class FreeplayState extends MusicBeatState
 {
@@ -37,7 +35,6 @@ class FreeplayState extends MusicBeatState
 	var intendedRating:Float = 0;
 
 	private var grpSongs:FlxTypedGroup<Alphabet>;
-	private var songCards:FlxTypedGroup<FlxSprite>;
 	private var curPlaying:Bool = false;
 
 	private var iconArray:Array<HealthIcon> = [];
@@ -95,56 +92,16 @@ class FreeplayState extends MusicBeatState
 		}
 		Mods.loadTopMod();
 
-		// Keep Freeplay usable when no unlocked songs are installed.
-		if (songs.length == 0)
-		{
-			var emptyBG = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-			emptyBG.color = SunkyTheme.getBackgroundTint();
-			emptyBG.antialiasing = ClientPrefs.data.antialiasing;
-			add(emptyBG);
-
-			var emptyTitle = new FlxText(0, 24, FlxG.width, "SUNKY FREEPLAY", 28);
-			emptyTitle.setFormat(Paths.font("vcr.ttf"), 28, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-			add(emptyTitle);
-
-			var emptyMessage = new FlxText(40, 0, FlxG.width - 80,
-				"NO SONGS AVAILABLE\n\nAdd a song or enable a mod that contains charts, then reopen Freeplay.\n\nPRESS BACK TO RETURN", 20);
-			emptyMessage.setFormat(Paths.font("vcr.ttf"), 20, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-			emptyMessage.screenCenter(Y);
-			add(emptyMessage);
-
-			#if mobile
-			addVirtualPad('NONE', 'B');
-			#end
-			super.create();
-			return;
-		}
-
-		var themeImage:String = SunkyTheme.getImagePath();
-		bg = new FlxSprite().loadGraphic(Paths.image(themeImage != '' ? themeImage : 'menuDesat'));
-		if (themeImage == '') bg.color = SunkyTheme.getBackgroundTint();
+		bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		add(bg);
 		bg.screenCenter();
 
-		var sunkyHeader = new FlxText(0, 8, FlxG.width, 'SUNKY FREEPLAY', 24);
-		sunkyHeader.setFormat(Paths.font('vcr.ttf'), 24, SunkyTheme.getAccent(), CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		sunkyHeader.scrollFactor.set();
-		add(sunkyHeader);
-
-		songCards = new FlxTypedGroup<FlxSprite>();
-		add(songCards);
 		grpSongs = new FlxTypedGroup<Alphabet>();
 		add(grpSongs);
 
 		for (i in 0...songs.length)
 		{
-			var songCard = FlxSpriteUtil.drawRoundRect(new FlxSprite(58, 0).makeGraphic(760, 76, FlxColor.TRANSPARENT),
-				0, 0, 760, 76, 15, 15, 0xFF0B1D35);
-			songCard.scrollFactor.set();
-			songCard.alpha = 0.72;
-			songCards.add(songCard);
-
 			var songText:Alphabet = new Alphabet(90, 320, songs[i].songName, true);
 			songText.targetY = i;
 			grpSongs.add(songText);
@@ -253,17 +210,6 @@ class FreeplayState extends MusicBeatState
 	var holdTime:Float = 0;
 	override function update(elapsed:Float)
 	{
-		if (songs.length == 0)
-		{
-			if (controls.BACK)
-			{
-				FlxG.sound.play(Paths.sound('cancelMenu'));
-				MusicBeatState.switchState(new MainMenuState());
-			}
-			super.update(elapsed);
-			return;
-		}
-
 		if (FlxG.sound.music.volume < 0.7)
 		{
 			FlxG.sound.music.volume += 0.5 * FlxG.elapsed;
@@ -616,7 +562,6 @@ class FreeplayState extends MusicBeatState
 		{
 			grpSongs.members[i].visible = grpSongs.members[i].active = false;
 			iconArray[i].visible = iconArray[i].active = false;
-			songCards.members[i].visible = songCards.members[i].active = false;
 		}
 		_lastVisibles = [];
 
@@ -625,12 +570,6 @@ class FreeplayState extends MusicBeatState
 		for (i in min...max)
 		{
 			var item:Alphabet = grpSongs.members[i];
-			var card:FlxSprite = songCards.members[i];
-			card.visible = card.active = true;
-			card.x = 58;
-			card.y = item.y - 10;
-			card.color = i == curSelected ? 0xFF174F86 : 0xFF0B1D35;
-			card.alpha = i == curSelected ? 0.96 : 0.62;
 			item.visible = item.active = true;
 			item.x = ((item.targetY - lerpSelected) * item.distancePerItem.x) + item.startPosition.x;
 			item.y = ((item.targetY - lerpSelected) * 1.3 * item.distancePerItem.y) + item.startPosition.y;
