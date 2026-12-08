@@ -1,6 +1,6 @@
 # Sunky Engine - Features and status
 
-This document distinguishes features inherited from Psych Engine Mobile 0.7.3 from Sunky Engine-specific changes. A listed feature is not necessarily verified on a physical Android device yet.
+This document distinguishes features inherited from Psych Engine Mobile 0.7.3 from Sunky Engine-specific changes. Sunky Engine 0.2.0 is the first official release; individual feature limitations are listed below.
 
 ## Visual identity and themes
 
@@ -66,18 +66,11 @@ This is a folder/template generator, not a full visual mod editor. It does not c
 
 - The project targets Android through the Psych Engine Mobile build system.
 - A GitHub Actions workflow is configured to build and upload an APK artifact.
-- The 0.1 Beta Android release build completed successfully through GitHub Actions, and the 0.1 build has been installed and tested on an Android device.
-- The 0.2 changes still need a fresh successful build and physical-device regression test.
+- The 0.2.0 Android release build completed successfully through GitHub Actions and was installed and tested on an Android device.
 - Touch navigation, file permissions, mod-folder access, and editor behavior still need testing on Android.
 - Specialist, Skeleton, Clip, and Alan theme artwork/presentation are still in progress.
 - A dedicated visual mod editor, character/sprite drawing workspace, song/audio editor, and one-click mod packaging workflow are not implemented yet.
 
-## Release criteria
+## Release status
 
-Do not label the project 1.0 until all of the following are done:
-1. Android dependency setup and release compilation succeed.
-2. The APK installs and launches on a real Android device.
-3. Main menu, Freeplay, Settings, Mod Manager, and Creator Tools are tested.
-4. A sample mod can be created, detected, enabled, and loaded.
-5. The upstream license and credits remain included.
-6. Remaining limitations are documented and no critical startup or navigation bugs remain.
+Version 0.2.0 is the first official Sunky Engine release. The Android release build succeeds in GitHub Actions and has been installed and tested on an Android device. This does not imply that every inherited editor or every theme is fully complete; known limitations remain documented above.
