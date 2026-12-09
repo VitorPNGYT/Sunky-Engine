@@ -1,6 +1,6 @@
 # Sunky Engine - Features and status
 
-This document distinguishes features inherited from Psych Engine Mobile 0.7.3 from Sunky Engine-specific changes. Sunky Engine 0.2.0 is the first official release; individual feature limitations are listed below.
+This document distinguishes features inherited from Psych Engine Mobile 0.7.3 from Sunky Engine-specific changes. Version 0.2.0 is the first official release. Version 0.2.1 is currently in development on the `feature/0.2.1-modders-lab` branch.
 
 ## Visual identity and themes
 
@@ -37,7 +37,7 @@ This document distinguishes features inherited from Psych Engine Mobile 0.7.3 fr
 
 ## Creator tools
 
-The editor hub provides the following tools:
+The existing Editor Hub provides:
 - Chart Editor
 - Character Editor
 - Week Editor
@@ -56,18 +56,17 @@ The Sunky addition creates a new starter folder under the engine's mods director
 
 This is a folder/template generator, not a full visual mod editor. It does not create charts, draw sprites, compose music, or automatically package a finished mod.
 
-
 ## Experimental Modder's Lab (0.2.1 development branch)
 
-The separate `feature/0.2.1-modders-lab` branch adds a new entry to the existing Editor Hub. Existing menu entries, themes, gameplay, and editor implementations are retained.
+The `feature/0.2.1-modders-lab` branch adds a Modder's Lab entry to the existing Editor Hub. The existing editor entries and their navigation remain in place.
 
-- **Chart Assistant:** read-only scan of JSON files under the selected mod's `data` folder; counts sections and note entries and flags missing/invalid BPM or chart data.
-- **Character Workshop:** opens the existing Character Editor, preserving the established character workflow.
-- **Audio Lab:** inventories OGG, MP3, and WAV files in the selected mod's `songs` folder and counts Inst, Voices, and other tracks. It is an inventory/check tool, not a waveform editor or audio mixer.
-- **Event Builder:** creates a Lua custom-event starter file in `custom_events`; it chooses a new filename and never overwrites an existing file.
+- **Chart Assistant:** read-only scan of JSON files under the selected mod's `data` folder; counts chart files and note entries and flags missing/invalid BPM or chart data. It does not rewrite charts.
+- **Character Workshop:** opens the existing Character Editor. It is a shortcut to the established editor, not a separate character-creation workspace.
+- **Audio Lab:** inventories OGG, MP3, and WAV files in the selected mod's `songs` folder and counts Inst, Voices, and other tracks. It reports unpaired Inst/Voices folders; it is not a waveform editor or audio mixer.
+- **Event Builder:** creates a Lua custom-event starter file in `custom_events`. It selects a new filename when the default already exists and does not overwrite an existing file.
 - **Asset Inspector:** read-only check of `pack.json`, expected mod folders, and total file count. It does not repair, move, or delete assets.
 
-These tools require a selected mod directory in the Editor Hub. The branch still needs a successful Android build and hands-on testing before it can be called a release.
+These tools require a valid selected mod directory in the Editor Hub. The Android APK workflow completed successfully for this development branch, but successful compilation does not prove that every tool works correctly at runtime. The tools still require hands-on testing on supported devices and with real mod folders before 0.2.1 can be considered release-ready.
 
 ## Settings
 
@@ -79,12 +78,12 @@ These tools require a selected mod directory in the Editor Hub. The branch still
 ## Android and known limitations
 
 - The project targets Android through the Psych Engine Mobile build system.
-- A GitHub Actions workflow is configured to build and upload an APK artifact.
-- The 0.2.0 Android release build completed successfully through GitHub Actions and was installed and tested on an Android device.
-- Touch navigation, file permissions, mod-folder access, and editor behavior still need testing on Android.
+- GitHub Actions builds and uploads an Android APK artifact for the development branch.
+- The 0.2.1 development-branch Android build completed successfully in GitHub Actions on December 9, 2026. The generated `Sunky-Engine-Android` artifact was present and had not expired at the time this documentation was updated.
+- Build success confirms that the configured Android build pipeline produced an APK. It does not confirm installation, launch, touch navigation, file permissions, mod-folder access, or correct runtime behavior of every editor and Modder's Lab tool.
 - Specialist, Clipa, and Alan artwork previews still need to be packaged as game assets.
 - A dedicated visual mod editor, character/sprite drawing workspace, song/audio editor, and one-click mod packaging workflow are not implemented yet.
 
 ## Release status
 
-Version 0.2.0 is the first official Sunky Engine release. The Android release build succeeds in GitHub Actions and has been installed and tested on an Android device. This does not imply that every inherited editor or every theme is fully complete; known limitations remain documented above.
+Version 0.2.0 remains the first official release. Version 0.2.1 is a development branch, not an official release. Its Android build pipeline has completed successfully, but runtime/device testing and final review of the new tools remain outstanding. Do not describe 0.2.1 as fully tested or release-ready until those checks have been completed.
