@@ -55,6 +55,19 @@ The Sunky addition creates a new starter folder under the engine's mods director
 
 This is a folder/template generator, not a full visual mod editor. It does not create charts, draw sprites, compose music, or automatically package a finished mod.
 
+
+## Experimental Modder's Lab (0.2.1 development branch)
+
+The separate `feature/0.2.1-modders-lab` branch adds a new entry to the existing Editor Hub. Existing menu entries, themes, gameplay, and editor implementations are retained.
+
+- **Chart Assistant:** read-only scan of JSON files under the selected mod's `data` folder; counts sections and note entries and flags missing/invalid BPM or chart data.
+- **Character Workshop:** opens the existing Character Editor, preserving the established character workflow.
+- **Audio Lab:** inventories OGG, MP3, and WAV files in the selected mod's `songs` folder and counts Inst, Voices, and other tracks. It is an inventory/check tool, not a waveform editor or audio mixer.
+- **Event Builder:** creates a Lua custom-event starter file in `custom_events`; it chooses a new filename and never overwrites an existing file.
+- **Asset Inspector:** read-only check of `pack.json`, expected mod folders, and total file count. It does not repair, move, or delete assets.
+
+These tools require a selected mod directory in the Editor Hub. The branch still needs a successful Android build and hands-on testing before it can be called a release.
+
 ## Settings
 
 - Settings options are organized into rounded blue cards.
