@@ -17,6 +17,8 @@ class MasterEditorMenu extends MusicBeatState
 		'Dialogue Editor',
 		'Dialogue Portrait Editor',
 		'Note Splash Debug',
+		'Mod Template Creator',
+		'Modding Tools',
 		"Sunky Modder's Lab"
 	];
 	private var grpTexts:FlxTypedGroup<Alphabet>;
@@ -123,6 +125,10 @@ class MasterEditorMenu extends MusicBeatState
 					LoadingState.loadAndSwitchState(new DialogueCharacterEditorState(), false);
 				case 'Note Splash Debug':
 					MusicBeatState.switchState(new NoteSplashDebugState());
+				case 'Mod Template Creator':
+					MusicBeatState.switchState(new ModTemplateCreatorState());
+				case 'Modding Tools':
+					MusicBeatState.switchState(new ModdingToolsState());
 				case "Sunky Modder's Lab":
 					MusicBeatState.switchState(new ModdersLabState());
 			}
