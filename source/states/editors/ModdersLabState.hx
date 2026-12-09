@@ -169,7 +169,8 @@ class ModdersLabState extends MusicBeatState
 					warningCount++;
 					continue;
 				}
-				if (bpm == null || Std.parseFloat(Std.string(bpm)) <= 0) warningCount++;
+				var bpmValue:Float = bpm == null ? 0 : Std.parseFloat(Std.string(bpm));
+				if (bpm == null || Math.isNaN(bpmValue) || bpmValue <= 0) warningCount++;
 				else validCount++;
 				for (section in (cast sections:Array<Dynamic>))
 				{
@@ -245,7 +246,7 @@ class ModdersLabState extends MusicBeatState
 			"    end\n" +
 			"end\n";
 		File.saveContent(filePath, script);
-		return "EVENT TEMPLATE CREATED: custom_events/" + haxe.io.Path.withoutDirectory(filePath) + ". EDIT IT BEFORE USING.";
+		return "EVENT TEMPLATE CREATED: custom_events/" + haxe.io.Path.withoutDirectory(filePath) + " CREATED. EDIT IT BEFORE USING.";
 		#else
 		return "EVENT BUILDER REQUIRES MODS AND FILESYSTEM SUPPORT.";
 		#end
