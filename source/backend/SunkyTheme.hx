@@ -75,9 +75,6 @@ class SunkyTheme
 			case 'troll': 'troll';
 			case 'shrek': 'shrek';
 			case 'jarvis': 'jarvis';
-			case 'specialist': 'specialist';
-			case 'clipa': 'clipa';
-			case 'alan': 'alan';
 			default: '';
 		};
 	}
