@@ -6,7 +6,7 @@ A mobile-focused Friday Night Funkin' engine based on Psych Engine Mobile 0.7.3,
 
 ## Project status
 
-**Latest release: 0.2.0 (first official release).**
+**Latest release: 0.2.0 (first official release).**\n\nThe `feature/0.2.1-modders-lab` development branch adds an experimental Modder's Lab to the existing Editor Hub. It is not a released or verified Android build yet.
 
 Sunky Engine is an independent community project. Version 0.2.0 is the first official Sunky Engine release. It adds a responsive card-based interface, selectable visual themes, an editor-hub Mod Template Creator, and starter mod tooling while preserving the upstream engine's gameplay and creator systems.
 
