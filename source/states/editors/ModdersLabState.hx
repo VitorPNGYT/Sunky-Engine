@@ -204,6 +204,8 @@ class ModdersLabState extends MusicBeatState
 		var instCount:Int = 0;
 		var voicesCount:Int = 0;
 		var otherCount:Int = 0;
+		var instDirs:Array<String> = [];
+		var voicesDirs:Array<String> = [];
 		for (path in files)
 		{
 			var ext:String = haxe.io.Path.extension(path).toLowerCase();
@@ -211,13 +213,25 @@ class ModdersLabState extends MusicBeatState
 			{
 				audioCount++;
 				var base:String = haxe.io.Path.withoutExtension(haxe.io.Path.withoutDirectory(path)).toLowerCase();
-				if (base == "inst") instCount++;
-				else if (base == "voices") voicesCount++;
+				var folder:String = haxe.io.Path.directory(path);
+				if (base == "inst")
+				{
+					instCount++;
+					if (instDirs.indexOf(folder) < 0) instDirs.push(folder);
+				}
+				else if (base == "voices")
+				{
+					voicesCount++;
+					if (voicesDirs.indexOf(folder) < 0) voicesDirs.push(folder);
+				}
 				else otherCount++;
 			}
 			else if (ext.length > 0) unsupportedCount++;
 		}
-		return "AUDIO LAB: " + audioCount + " AUDIO FILE(S) FOUND.\nINST TRACKS: " + instCount + "   VOICES TRACKS: " + voicesCount + "\nOTHER AUDIO: " + otherCount + "   OTHER FILE FORMATS: " + unsupportedCount + "\nSUPPORTED FOR THIS AUDIT: OGG, MP3 AND WAV. CHECK SONG FOLDERS FOR MISSING INST / VOICES PAIRS.";
+		var missingPairs:Int = 0;
+		for (folder in instDirs) if (voicesDirs.indexOf(folder) < 0) missingPairs++;
+		for (folder in voicesDirs) if (instDirs.indexOf(folder) < 0) missingPairs++;
+				return "AUDIO LAB: " + audioCount + " AUDIO FILE(S) FOUND.\nINST TRACKS: " + instCount + "   VOICES TRACKS: " + voicesCount + "\nOTHER AUDIO: " + otherCount + "   OTHER FILE FORMATS: " + unsupportedCount + "\nSONG FOLDERS WITH AN UNPAIRED INST / VOICES TRACK: " + missingPairs + ".\nSUPPORTED FORMATS CHECKED: OGG, MP3 AND WAV.";
 		#else
 		return "AUDIO LAB REQUIRES MODS AND FILESYSTEM SUPPORT.";
 		#end
@@ -237,10 +251,11 @@ class ModdersLabState extends MusicBeatState
 			filePath = haxe.io.Path.join([eventsRoot, "SunkyCustomEvent" + suffix + ".lua"]);
 			suffix++;
 		}
+		var eventName:String = "SunkyCustomEvent" + (suffix == 2 ? "" : Std.string(suffix - 1));
 		var script:String = "-- Sunky Engine 0.2.1 - Custom Event Template\n" +
-			"-- Rename this file to match the event name used in the Chart Editor.\n\n" +
+			"-- Event name: " + eventName + "\n\n" +
 			"function onEvent(name, value1, value2)\n" +
-			"    if name == 'SunkyCustomEvent' then\n" +
+			"    if name == '" + eventName + "' then\n" +
 			"        -- Add your event behavior here.\n" +
 			"        debugPrint('Sunky custom event triggered!')\n" +
 			"    end\n" +
