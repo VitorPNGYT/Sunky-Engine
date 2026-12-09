@@ -15,7 +15,7 @@ Sunky Engine is an independent community project. Version 0.2.0 is the first off
 - Responsive rounded-card main menu with touch, keyboard, and controller navigation.
 - Blue-themed settings cards and Freeplay song cards.
 - Selectable visual themes. Sunky Classic uses the custom cereal-bowl background; Troll, Shrek, and Jarvis have their own theme artwork.
-- Specialist, Skeleton, Clip, and Alan themes are marked **(WIP)** while their artwork and presentation are unfinished.
+- Specialist, Clipa, and Alan themes are included in the selector with their own color identities. Skeleton Edition has been removed.
 - Sunky Engine logo used for the Android launcher icon and this repository's project banner. The original title-screen background and title artwork are preserved.
 - Mod Manager with Sunky blue styling and inherited mod enable/disable and load-order management.
 - Existing editor hub, opened with the debug editor shortcut (debug_1; mobile virtual-pad C).
