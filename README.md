@@ -6,9 +6,9 @@ A mobile-focused Friday Night Funkin' engine based on Psych Engine Mobile 0.7.3,
 
 ## Project status
 
-**Latest release: 0.2.0 (first official release).**
+**Latest official release: 0.2.0.**
 
-The `feature/0.2.1-modders-lab` development branch adds an experimental Modder's Lab to the existing Editor Hub. It is not a released or verified Android build yet.
+Version 0.2.1 is in development on the `feature/0.2.1-modders-lab` branch. This branch adds an experimental Modder's Lab to the existing Editor Hub. Its Android APK build completed successfully in GitHub Actions on December 9, 2026, but the new tools still need hands-on runtime and device testing. It is not an official release yet.
 
 Sunky Engine is an independent community project. Version 0.2.0 is the first official Sunky Engine release. It adds a responsive card-based interface, selectable visual themes, an editor-hub Mod Template Creator, and starter mod tooling while preserving the upstream engine's gameplay and creator systems.
 
@@ -23,21 +23,21 @@ Sunky Engine is an independent community project. Version 0.2.0 is the first off
 - Existing editor hub, opened with the debug editor shortcut (debug_1; mobile virtual-pad C).
 - Existing chart, character, week, dialogue, portrait, note-splash, Mod Template Creator, and Modding Tools editors.
 - Mod Template Creator that creates a starter mod folder without overwriting an existing one.
-- Experimental Modder's Lab is available only on the `feature/0.2.1-modders-lab` development branch and is not part of the released 0.2.0 build.
+- Experimental Modder's Lab on the `feature/0.2.1-modders-lab` development branch, with Chart Assistant, Character Workshop, Audio Lab, Event Builder, and Asset Inspector.
 - Android virtual controls and mobile-oriented support inherited from Psych Engine Mobile.
 
-See [FEATURES.md](FEATURES.md) for the feature list, controls, and known limitations.
+See [FEATURES.md](FEATURES.md) for the detailed feature list, controls, and known limitations.
 
 ## Android builds
 
-The repository includes a GitHub Actions workflow that attempts to build a release APK:
+The repository includes a GitHub Actions workflow to build a release APK:
 
 1. Open the repository's **Actions** tab.
 2. Select **Build Sunky Engine for Android**.
-3. Open the latest run and wait for a successful result.
+3. Open the relevant workflow run and confirm that its conclusion is **success**.
 4. Download the **Sunky-Engine-Android** artifact.
 
-An artifact is only available when the build completes successfully. The 0.2.0 Android release APK completed successfully in GitHub Actions and was installed and tested on an Android device. This is the first official Sunky Engine release.
+The 0.2.1 development-branch Android build completed successfully in GitHub Actions on December 9, 2026, and the APK artifact was available when checked. A successful build confirms that an APK was generated; it does not replace installation, launch, device compatibility, or gameplay testing. Version 0.2.0 remains the latest official release.
 
 ## Building locally
 
