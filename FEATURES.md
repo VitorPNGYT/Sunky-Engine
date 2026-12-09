@@ -10,7 +10,7 @@ This document distinguishes features inherited from Psych Engine Mobile 0.7.3 fr
 - Theme selector with persistent selection.
 - Sunky Classic uses the custom cereal-bowl background.
 - Troll, Shrek, and Jarvis themes have their own theme artwork.
-- Specialist, Skeleton, Clip, and Alan themes are marked **(WIP)**.
+- Specialist, Clipa, and Alan themes are included. Skeleton Edition has been removed.
 
 ## Main menu and navigation
 
@@ -81,7 +81,7 @@ These tools require a selected mod directory in the Editor Hub. The branch still
 - A GitHub Actions workflow is configured to build and upload an APK artifact.
 - The 0.2.0 Android release build completed successfully through GitHub Actions and was installed and tested on an Android device.
 - Touch navigation, file permissions, mod-folder access, and editor behavior still need testing on Android.
-- Specialist, Skeleton, Clip, and Alan theme artwork/presentation are still in progress.
+- Specialist, Clipa, and Alan artwork previews still need to be packaged as game assets.
 - A dedicated visual mod editor, character/sprite drawing workspace, song/audio editor, and one-click mod packaging workflow are not implemented yet.
 
 ## Release status
