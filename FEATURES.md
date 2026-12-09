@@ -46,6 +46,7 @@ The editor hub provides the following tools:
 - Dialogue Portrait Editor
 - Note Splash Debug
 - Mod Template Creator
+- Modding Tools
 
 The editors above are inherited from the base engine unless explicitly described as a Sunky Engine addition.
 
