@@ -18,6 +18,7 @@ class ModdersLabState extends MusicBeatState
 	];
 
 	var selected:Int = 0;
+	var scanErrors:Int = 0;
 	var detailText:FlxText;
 	var statusText:FlxText;
 	var toolListText:FlxText;
@@ -148,6 +149,7 @@ class ModdersLabState extends MusicBeatState
 		var dataRoot:String = haxe.io.Path.join([root, "data"]);
 		if (!FileSystem.exists(dataRoot)) return "NO DATA FOLDER FOUND IN THE SELECTED MOD.";
 		var files:Array<String> = [];
+		scanErrors = 0;
 		collectFiles(dataRoot, files);
 		var jsonCount:Int = 0;
 		var validCount:Int = 0;
@@ -156,6 +158,7 @@ class ModdersLabState extends MusicBeatState
 		for (path in files)
 		{
 			if (haxe.io.Path.extension(path).toLowerCase() != "json") continue;
+			if (haxe.io.Path.withoutDirectory(path).toLowerCase() == "events.json") continue;
 			jsonCount++;
 			try
 			{
@@ -184,7 +187,8 @@ class ModdersLabState extends MusicBeatState
 				warningCount++;
 			}
 		}
-		return "CHART ASSISTANT: " + jsonCount + " JSON FILE(S) SCANNED.\n" + validCount + " CHART(S) WITH BPM + SECTIONS.\n" + noteCount + " NOTE ENTRIES FOUND.\n" + warningCount + " WARNING(S). CHECK THE DATA FOLDER FOR FILES NEEDING REVIEW.";
+		if (jsonCount == 0) return "CHART ASSISTANT: NO CHART JSON FILES FOUND IN THE SELECTED MOD'S DATA FOLDER.\nUNREADABLE FOLDERS: " + scanErrors + ".";
+		return "CHART ASSISTANT: " + jsonCount + " CHART JSON FILE(S) SCANNED.\n" + validCount + " CHART(S) WITH BPM + SECTIONS.\n" + noteCount + " NOTE ENTRIES FOUND.\n" + warningCount + " WARNING(S).\nUNREADABLE FOLDERS: " + scanErrors + ". CHECK THE DATA FOLDER FOR FILES NEEDING REVIEW.";
 		#else
 		return "CHART ASSISTANT REQUIRES MODS AND FILESYSTEM SUPPORT.";
 		#end
@@ -198,6 +202,7 @@ class ModdersLabState extends MusicBeatState
 		var songsRoot:String = haxe.io.Path.join([root, "songs"]);
 		if (!FileSystem.exists(songsRoot)) return "NO SONGS FOLDER FOUND IN THE SELECTED MOD.";
 		var files:Array<String> = [];
+		scanErrors = 0;
 		collectFiles(songsRoot, files);
 		var audioCount:Int = 0;
 		var unsupportedCount:Int = 0;
@@ -226,12 +231,12 @@ class ModdersLabState extends MusicBeatState
 				}
 				else otherCount++;
 			}
-			else if (ext.length > 0) unsupportedCount++;
+			else if (["flac", "m4a", "aac", "wma", "aiff", "opus"].indexOf(ext) >= 0) unsupportedCount++;
 		}
 		var missingPairs:Int = 0;
 		for (folder in instDirs) if (voicesDirs.indexOf(folder) < 0) missingPairs++;
 		for (folder in voicesDirs) if (instDirs.indexOf(folder) < 0) missingPairs++;
-				return "AUDIO LAB: " + audioCount + " AUDIO FILE(S) FOUND.\nINST TRACKS: " + instCount + "   VOICES TRACKS: " + voicesCount + "\nOTHER AUDIO: " + otherCount + "   OTHER FILE FORMATS: " + unsupportedCount + "\nSONG FOLDERS WITH AN UNPAIRED INST / VOICES TRACK: " + missingPairs + ".\nSUPPORTED FORMATS CHECKED: OGG, MP3 AND WAV.";
+				return "AUDIO LAB: " + audioCount + " SUPPORTED AUDIO FILE(S) FOUND.\nINST TRACKS: " + instCount + "   VOICES TRACKS: " + voicesCount + "\nOTHER AUDIO: " + otherCount + "   UNSUPPORTED AUDIO FORMATS: " + unsupportedCount + "\nSONG FOLDERS WITH UNPAIRED INST / VOICES FILES: " + missingPairs + ".\nUNREADABLE FOLDERS: " + scanErrors + ".\nSUPPORTED FORMATS CHECKED: OGG, MP3 AND WAV.";
 		#else
 		return "AUDIO LAB REQUIRES MODS AND FILESYSTEM SUPPORT.";
 		#end
@@ -243,25 +248,34 @@ class ModdersLabState extends MusicBeatState
 		var root:String = selectedModRoot();
 		if (root == null) return "NO VALID MOD SELECTED. USE LEFT / RIGHT IN THE EDITOR HUB.";
 		var eventsRoot:String = haxe.io.Path.join([root, "custom_events"]);
-		if (!FileSystem.exists(eventsRoot)) FileSystem.createDirectory(eventsRoot);
-		var filePath:String = haxe.io.Path.join([eventsRoot, "SunkyCustomEvent.lua"]);
-		var suffix:Int = 2;
-		while (FileSystem.exists(filePath))
+		try
 		{
-			filePath = haxe.io.Path.join([eventsRoot, "SunkyCustomEvent" + suffix + ".lua"]);
-			suffix++;
+			if (FileSystem.exists(eventsRoot) && !FileSystem.isDirectory(eventsRoot))
+				return "EVENT BUILDER ERROR: custom_events EXISTS BUT IS NOT A FOLDER.";
+			if (!FileSystem.exists(eventsRoot)) FileSystem.createDirectory(eventsRoot);
+			var filePath:String = haxe.io.Path.join([eventsRoot, "SunkyCustomEvent.lua"]);
+			var suffix:Int = 2;
+			while (FileSystem.exists(filePath))
+			{
+				filePath = haxe.io.Path.join([eventsRoot, "SunkyCustomEvent" + suffix + ".lua"]);
+				suffix++;
+			}
+			var eventName:String = "SunkyCustomEvent" + (suffix == 2 ? "" : Std.string(suffix - 1));
+			var script:String = "-- Sunky Engine 0.2.1 - Custom Event Template\\n" +
+				"-- Event name: " + eventName + "\\n\\n" +
+				"function onEvent(name, value1, value2)\\n" +
+				"    if name == '" + eventName + "' then\\n" +
+				"        -- Add your event behavior here.\\n" +
+				"        debugPrint('Sunky custom event triggered!')\\n" +
+				"    end\\n" +
+				"end\\n";
+			File.saveContent(filePath, script);
+			return "EVENT TEMPLATE CREATED: custom_events/" + haxe.io.Path.withoutDirectory(filePath) + " CREATED. EDIT IT BEFORE USING.";
 		}
-		var eventName:String = "SunkyCustomEvent" + (suffix == 2 ? "" : Std.string(suffix - 1));
-		var script:String = "-- Sunky Engine 0.2.1 - Custom Event Template\n" +
-			"-- Event name: " + eventName + "\n\n" +
-			"function onEvent(name, value1, value2)\n" +
-			"    if name == '" + eventName + "' then\n" +
-			"        -- Add your event behavior here.\n" +
-			"        debugPrint('Sunky custom event triggered!')\n" +
-			"    end\n" +
-			"end\n";
-		File.saveContent(filePath, script);
-		return "EVENT TEMPLATE CREATED: custom_events/" + haxe.io.Path.withoutDirectory(filePath) + " CREATED. EDIT IT BEFORE USING.";
+		catch (e:Dynamic)
+		{
+			return "EVENT BUILDER COULD NOT CREATE THE TEMPLATE: " + Std.string(e);
+		}
 		#else
 		return "EVENT BUILDER REQUIRES MODS AND FILESYSTEM SUPPORT.";
 		#end
@@ -291,8 +305,9 @@ class ModdersLabState extends MusicBeatState
 			if (!FileSystem.exists(path) || !FileSystem.isDirectory(path)) missing.push(folder);
 		}
 		var files:Array<String> = [];
+		scanErrors = 0;
 		collectFiles(root, files);
-		return "ASSET INSPECTOR: pack.json " + packStatus + ".\n" + files.length + " FILE(S) FOUND IN THE MOD.\n" + (folders.length - missing.length) + "/" + folders.length + " EXPECTED FOLDERS PRESENT.\nMISSING FOLDERS: " + (missing.length == 0 ? "NONE" : missing.join(", ")) + ".\nREAD-ONLY CHECK: NO FILES WERE CHANGED.";
+		return "ASSET INSPECTOR: pack.json " + packStatus + ".\n" + files.length + " FILE(S) FOUND IN THE MOD.\n" + (folders.length - missing.length) + "/" + folders.length + " EXPECTED FOLDERS PRESENT.\nMISSING FOLDERS: " + (missing.length == 0 ? "NONE" : missing.join(", ")) + ".\nUNREADABLE FOLDERS: " + scanErrors + ".\nREAD-ONLY CHECK: NO FILES WERE CHANGED.";
 		#else
 		return "ASSET INSPECTOR REQUIRES MODS AND FILESYSTEM SUPPORT.";
 		#end
@@ -301,12 +316,19 @@ class ModdersLabState extends MusicBeatState
 	#if (MODS_ALLOWED && sys)
 	function collectFiles(folder:String, output:Array<String>):Void
 	{
-		if (!FileSystem.exists(folder) || !FileSystem.isDirectory(folder)) return;
-		for (entry in FileSystem.readDirectory(folder))
+		try
 		{
-			var path:String = haxe.io.Path.join([folder, entry]);
-			if (FileSystem.isDirectory(path)) collectFiles(path, output);
-			else output.push(path);
+			if (!FileSystem.exists(folder) || !FileSystem.isDirectory(folder)) return;
+			for (entry in FileSystem.readDirectory(folder))
+			{
+				var path:String = haxe.io.Path.join([folder, entry]);
+				if (FileSystem.isDirectory(path)) collectFiles(path, output);
+				else output.push(path);
+			}
+		}
+		catch (e:Dynamic)
+		{
+			scanErrors++;
 		}
 	}
 	#end
