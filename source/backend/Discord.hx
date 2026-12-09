@@ -10,11 +10,11 @@ class DiscordClient
 	public static var isInitialized:Bool = false;
 	private static final _defaultID:String = "863222024192262205";
 	public static var clientID(default, set):String = _defaultID;
-	private static var presence:DiscordRichPresence = DiscordRichPresence.create();
+	private static var presence:DiscordRichPresence = new DiscordRichPresence();
 
 	public static function check()
 	{
-		if(ClientPrefs.data.discordRPC) initialize();
+		if(ClientPrefs.data.discordRPC && !isInitialized) initialize();
 		else if(isInitialized) shutdown();
 	}
 	
@@ -29,17 +29,19 @@ class DiscordClient
 	}
 
 	public dynamic static function shutdown() {
-		Discord.Shutdown();
+		if (!isInitialized) return;
 		isInitialized = false;
+		Discord.Shutdown();
 	}
 	
 	private static function onReady(request:cpp.RawConstPointer<DiscordUser>):Void {
-		var requestPtr:cpp.Star<DiscordUser> = cpp.ConstPointer.fromRaw(request).ptr;
+		var username:String = cast request[0].username;
+		var discriminator:String = cast request[0].discriminator;
 
-		if (Std.parseInt(cast(requestPtr.discriminator, String)) != 0) //New Discord IDs/Discriminator system
-			trace('(Discord) Connected to User (${cast(requestPtr.username, String)}#${cast(requestPtr.discriminator, String)})');
-		else //Old discriminators
-			trace('(Discord) Connected to User (${cast(requestPtr.username, String)})');
+		if (Std.parseInt(discriminator) != 0)
+			trace('(Discord) Connected to User ($username#$discriminator)');
+		else
+			trace('(Discord) Connected to User ($username)');
 
 		changePresence();
 	}
@@ -54,18 +56,21 @@ class DiscordClient
 
 	public static function initialize()
 	{
-		var discordHandlers:DiscordEventHandlers = DiscordEventHandlers.create();
+		if (isInitialized) return;
+
+		var discordHandlers:DiscordEventHandlers = new DiscordEventHandlers();
 		discordHandlers.ready = cpp.Function.fromStaticFunction(onReady);
 		discordHandlers.disconnected = cpp.Function.fromStaticFunction(onDisconnected);
 		discordHandlers.errored = cpp.Function.fromStaticFunction(onError);
-		Discord.Initialize(clientID, cpp.RawPointer.addressOf(discordHandlers), 1, null);
+		Discord.Initialize(clientID, cpp.RawPointer.addressOf(discordHandlers), false, null);
 
-		if(!isInitialized) trace("Discord Client initialized");
+		isInitialized = true;
+		trace("Discord Client initialized");
 
+		var localID:String = clientID;
 		sys.thread.Thread.create(() ->
 		{
-			var localID:String = clientID;
-			while (localID == clientID)
+			while (isInitialized && localID == clientID)
 			{
 				#if DISCORD_DISABLE_IO_THREAD
 				Discord.UpdateConnection();
@@ -76,7 +81,6 @@ class DiscordClient
 				Sys.sleep(0.5);
 			}
 		});
-		isInitialized = true;
 	}
 
 	public static function changePresence(?details:String = 'In the Menus', ?state:Null<String>, ?smallImageKey : String, ?hasStartTimestamp : Bool, ?endTimestamp: Float)
