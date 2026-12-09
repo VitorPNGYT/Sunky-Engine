@@ -83,10 +83,9 @@ class SunkyThemesSubState extends MusicBeatSubstate
 		{
 			case 'troll': 'Preto, branco e referencias aos memes classicos.';
 			case 'shrek': 'Verde e marrom com clima de pântano.';
-			case 'specialist': 'Tons quentes para o especialista da engine.';
-			case 'skeleton': 'Visual escuro com detalhes azul-esverdeados.';
+			case 'specialist': 'A edição do especialista.';
 			case 'jarvis': 'Azul tecnológico, interface fria e detalhes luminosos.';
-			case 'clip': 'Rosa e vinho para a edição de clipes.';
+			case 'clipa': 'A edição da Clipa.';
 			case 'alan': 'Azul de piscina para o meme EU SEI NADAR, ALAN!';
 			default: 'Azul, preto e branco. A identidade principal da Sunky Engine.';
 		};
