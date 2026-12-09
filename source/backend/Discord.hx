@@ -14,8 +14,11 @@ class DiscordClient
 
 	public static function check()
 	{
-		if(ClientPrefs.data.discordRPC && !isInitialized) initialize();
-		else if(isInitialized) shutdown();
+		if (ClientPrefs.data.discordRPC)
+		{
+			if (!isInitialized) initialize();
+		}
+		else if (isInitialized) shutdown();
 	}
 	
 	public static function prepare()
