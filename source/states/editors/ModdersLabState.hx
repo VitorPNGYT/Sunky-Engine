@@ -261,14 +261,14 @@ class ModdersLabState extends MusicBeatState
 				suffix++;
 			}
 			var eventName:String = "SunkyCustomEvent" + (suffix == 2 ? "" : Std.string(suffix - 1));
-			var script:String = "-- Sunky Engine 0.2.1 - Custom Event Template\\n" +
-				"-- Event name: " + eventName + "\\n\\n" +
-				"function onEvent(name, value1, value2)\\n" +
-				"    if name == '" + eventName + "' then\\n" +
-				"        -- Add your event behavior here.\\n" +
-				"        debugPrint('Sunky custom event triggered!')\\n" +
-				"    end\\n" +
-				"end\\n";
+			var script:String = "-- Sunky Engine 0.2.1 - Custom Event Template\n" +
+				"-- Event name: " + eventName + "\n\n" +
+				"function onEvent(name, value1, value2)\n" +
+				"    if name == '" + eventName + "' then\n" +
+				"        -- Add your event behavior here.\n" +
+				"        debugPrint('Sunky custom event triggered!')\n" +
+				"    end\n" +
+				"end\n";
 			File.saveContent(filePath, script);
 			return "EVENT TEMPLATE CREATED: custom_events/" + haxe.io.Path.withoutDirectory(filePath) + " CREATED. EDIT IT BEFORE USING.";
 		}
