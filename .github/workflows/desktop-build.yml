@@ -21,7 +21,7 @@ env:
 
 jobs:
   desktop:
-    name: 'Build ${{ matrix.name }}'
+    name: 'Build ${ matrix.name }'
     strategy:
       fail-fast: false
       matrix:
@@ -32,10 +32,7 @@ jobs:
           - name: Linux
             os: ubuntu-24.04
             target: linux
-          - name: macOS
-            os: macos-14
-            target: mac
-    runs-on: '${{ matrix.os }}'
+    runs-on: '${ matrix.os }'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,7 +44,7 @@ jobs:
       - name: Set up Haxe
         uses: krdlab/setup-haxe@v1
         with:
-          haxe-version: '${{ env.HAXE_VER }}'
+          haxe-version: '${ env.HAXE_VER }'
       - name: Allow public SSH-style Git dependencies over HTTPS
         run: git config --global url."https://github.com/".insteadOf "git@github.com:"
       - name: Install Haxe libraries
@@ -59,11 +56,11 @@ jobs:
           haxelib run lime rebuild hxcpp --quiet
       - name: Build desktop release
         shell: bash
-        run: haxelib run lime build ${{ matrix.target }} -release
+        run: haxelib run lime build ${ matrix.target } -release
       - name: Upload desktop build
         uses: actions/upload-artifact@v4
         with:
-          name: Sunky-Engine-${{ matrix.target }}
+          name: Sunky-Engine-${ matrix.target }
           path: export/**
           if-no-files-found: warn
           retention-days: 14
