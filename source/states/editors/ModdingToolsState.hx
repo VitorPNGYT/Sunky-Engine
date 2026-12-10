@@ -7,7 +7,17 @@ import sys.io.File;
 
 class ModdingToolsState extends MusicBeatState
 {
+	var actions:Array<String> = [
+		"VALIDATE MOD PACKAGE",
+		"SCAN MOD ASSETS",
+		"CREATE LUA SCRIPT EXAMPLE",
+		"CREATE CUSTOM EVENT TEMPLATE",
+		"CREATE CUSTOM NOTE TYPE TEMPLATE"
+	];
+	var actionTexts:Array<FlxText> = [];
+	var selectedAction:Int = 0;
 	var statusText:FlxText;
+	var detailsText:FlxText;
 
 	override function create()
 	{
@@ -17,95 +27,214 @@ class ModdingToolsState extends MusicBeatState
 		bg.scrollFactor.set();
 		add(bg);
 
-		var title = new FlxText(0, 28, FlxG.width, "SUNKY MODDING TOOLS", 28);
+		var title = new FlxText(0, 24, FlxG.width, "SUNKY MODDING TOOLS", 28);
 		title.setFormat(Paths.font("vcr.ttf"), 28, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(title);
 
-		var info = new FlxText(FlxG.width * 0.08, 105, FlxG.width * 0.84,
-			"TOOLS FOR YOUR SELECTED MOD\n\n1. CHECK MOD FILES\nChecks whether the selected mod has a readable pack.json.\n\n2. CREATE LUA EXAMPLE\nCreates scripts/sunky_example.lua without overwriting an existing file.\n\nSelect a mod directory in the Editor Hub with LEFT / RIGHT.", 16);
-		info.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		info.alignment = CENTER;
-		add(info);
+		var subtitle = new FlxText(20, 66, FlxG.width - 40, "TOOLS FOR THE CURRENTLY SELECTED MOD", 14);
+		subtitle.setFormat(Paths.font("vcr.ttf"), 14, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		add(subtitle);
 
-		var action = new FlxText(0, FlxG.height - 150, FlxG.width, "ACCEPT / A: RUN NEXT TOOL     BACK / B: RETURN", 16);
-		action.setFormat(Paths.font("vcr.ttf"), 16, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-		add(action);
+		for (i in 0...actions.length)
+		{
+			var item = new FlxText(FlxG.width * 0.08, 112 + i * 42, FlxG.width * 0.84, "", 17);
+			item.setFormat(Paths.font("vcr.ttf"), 17, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			item.text = actions[i];
+			actionTexts.push(item);
+			add(item);
+		}
 
-		statusText = new FlxText(20, FlxG.height - 95, FlxG.width - 40, "READY", 14);
-		statusText.setFormat(Paths.font("vcr.ttf"), 14, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		detailsText = new FlxText(24, FlxG.height - 190, FlxG.width - 48, "Choose an action. The selected mod is shown in the Editor Hub.", 13);
+		detailsText.setFormat(Paths.font("vcr.ttf"), 13, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		detailsText.alignment = CENTER;
+		add(detailsText);
+
+		statusText = new FlxText(20, FlxG.height - 90, FlxG.width - 40, "READY", 14);
+		statusText.setFormat(Paths.font("vcr.ttf"), 14, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(statusText);
 
+		var help = new FlxText(0, FlxG.height - 34, FlxG.width, "UP / DOWN: SELECT     ACCEPT / A: RUN     BACK / B: RETURN", 11);
+		help.setFormat(Paths.font("vcr.ttf"), 11, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		add(help);
+
 		#if mobile
-		addVirtualPad('NONE', 'A_B');
+		addVirtualPad('UP_DOWN', 'A_B');
 		#end
+		refreshSelection();
 	}
 
 	override function update(elapsed:Float)
 	{
-		super.update(elapsed);
 		if (controls.BACK)
 		{
 			MusicBeatState.switchState(new MasterEditorMenu());
 			return;
 		}
-		if (controls.ACCEPT) runTool();
+		if (controls.UI_UP_P) changeSelection(-1);
+		if (controls.UI_DOWN_P) changeSelection(1);
+		if (controls.ACCEPT) runSelectedAction();
+		super.update(elapsed);
 	}
 
-	function runTool()
+	function changeSelection(change:Int)
 	{
-		#if (MODS_ALLOWED && sys)
+		selectedAction += change;
+		if (selectedAction < 0) selectedAction = actions.length - 1;
+		if (selectedAction >= actions.length) selectedAction = 0;
+		FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+		refreshSelection();
+	}
+
+	function refreshSelection()
+	{
+		for (i in 0...actionTexts.length)
+		{
+			actionTexts[i].color = i == selectedAction ? 0xFFFFD52A : FlxColor.WHITE;
+			actionTexts[i].alpha = i == selectedAction ? 1 : 0.65;
+		}
+	}
+
+	function runSelectedAction()
+	{
+		switch (selectedAction)
+		{
+			case 0: validateMod();
+			case 1: scanAssets();
+			case 2: createLuaFile("scripts", "sunky_example.lua",
+				"-- Sunky Engine Lua example\\nfunction onCreate()\\n    debugPrint('Hello from Sunky Engine!')\\nend\\n\\nfunction onBeatHit()\\n    -- Add beat-based behavior here.\\nend\\n",
+				"LUA EXAMPLE");
+			case 3: createLuaFile("custom_events", "SunkyExample.lua",
+				"function onEvent(name, value1, value2)\\n    if name == 'SunkyExample' then\\n        debugPrint('SunkyExample event triggered!')\\n    end\\nend\\n",
+				"CUSTOM EVENT");
+			case 4: createLuaFile("custom_notetypes", "SunkyExample.lua",
+				"function goodNoteHit(membersIndex, noteData, noteType, isSustainNote)\\n    if noteType == 'SunkyExample' then\\n        debugPrint('SunkyExample note hit!')\\n    end\\nend\\n",
+				"CUSTOM NOTE TYPE");
+		}
+	}
+
+	#if (MODS_ALLOWED && sys)
+	function selectedModRoot():String
+	{
 		var selected:String = Mods.currentModDirectory;
-		if (selected == null || selected.length == 0)
+		if (selected == null || StringTools.trim(selected).length == 0) return null;
+		var root:String = haxe.io.Path.normalize(haxe.io.Path.join([Paths.mods(), selected]));
+		if (!FileSystem.exists(root) || !FileSystem.isDirectory(root)) return null;
+		return root;
+	}
+
+	function validateMod()
+	{
+		var root = selectedModRoot();
+		if (root == null)
 		{
-			statusText.text = "NO MOD SELECTED. SELECT A MOD DIRECTORY IN THE EDITOR HUB.";
-			statusText.color = 0xFFFF6666;
+			setStatus("NO VALID MOD DIRECTORY SELECTED.", false);
 			return;
 		}
-		var root:String = haxe.io.Path.join([Paths.mods(), selected]);
-		if (!FileSystem.exists(root))
-		{
-			statusText.text = "MOD FOLDER NOT FOUND: " + selected;
-			statusText.color = 0xFFFF6666;
-			return;
-		}
-		var packPath:String = haxe.io.Path.join([root, "pack.json"]);
+		var packPath = haxe.io.Path.join([root, "pack.json"]);
 		if (!FileSystem.exists(packPath))
 		{
-			statusText.text = "CHECK: pack.json IS MISSING IN " + selected;
-			statusText.color = 0xFFFF6666;
+			setStatus("INVALID MOD: pack.json IS MISSING.", false);
 			return;
 		}
 		try
 		{
-			var parsed:Dynamic = haxe.Json.parse(File.getContent(packPath));
-			var modName:Dynamic = Reflect.field(parsed, "name");
-			if (modName == null || Std.string(modName).length == 0)
+			var data:Dynamic = haxe.Json.parse(File.getContent(packPath));
+			var modName:Dynamic = Reflect.field(data, "name");
+			if (modName == null || StringTools.trim(Std.string(modName)).length == 0)
 			{
-				statusText.text = "CHECK: pack.json HAS NO MOD NAME.";
-				statusText.color = 0xFFFF6666;
+				setStatus("INVALID MOD: pack.json NEEDS A NON-EMPTY name FIELD.", false);
 				return;
 			}
-			var scripts:String = haxe.io.Path.join([root, "scripts"]);
-			if (!FileSystem.exists(scripts)) FileSystem.createDirectory(scripts);
-			var example:String = haxe.io.Path.join([scripts, "sunky_example.lua"]);
-			if (FileSystem.exists(example))
-			{
-				statusText.text = "CHECK OK: " + Std.string(modName) + ". LUA EXAMPLE ALREADY EXISTS.";
-				statusText.color = 0xFFFFD52A;
-				return;
-			}
-			File.saveContent(example, "-- Sunky Engine example script\nfunction onCreate()\n    debugPrint('Hello from Sunky Engine!')\nend\n\nfunction onBeatHit()\n    -- Add beat-based behavior here.\nend\n");
-			statusText.text = "CHECK OK: " + Std.string(modName) + ". CREATED scripts/sunky_example.lua";
-			statusText.color = 0xFFFFD52A;
+			var warnings:Array<String> = [];
+			if (Reflect.field(data, "description") == null) warnings.push("description");
+			if (Reflect.field(data, "color") == null) warnings.push("color");
+			var message = "PACKAGE OK: " + Std.string(modName);
+			if (warnings.length > 0) message += "\\nOPTIONAL FIELDS NOT FOUND: " + warnings.join(", ");
+			detailsText.text = message;
+			setStatus("VALIDATION FINISHED. NO REQUIRED PACKAGE ERRORS FOUND.", true);
 		}
 		catch (e:Dynamic)
 		{
-			statusText.text = "INVALID pack.json: " + Std.string(e);
-			statusText.color = 0xFFFF6666;
+			setStatus("INVALID pack.json: " + Std.string(e), false);
 		}
-		#else
-		statusText.text = "MODDING TOOLS REQUIRE MODS AND FILESYSTEM SUPPORT.";
-		statusText.color = 0xFFFF6666;
-		#end
+	}
+
+	function scanAssets()
+	{
+		var root = selectedModRoot();
+		if (root == null)
+		{
+			setStatus("NO VALID MOD DIRECTORY SELECTED.", false);
+			return;
+		}
+		var counts:Dynamic = {files: 0, images: 0, audio: 0, lua: 0, json: 0};
+		countFiles(root, counts, 0);
+		detailsText.text = "ASSET REPORT\\nFILES: " + counts.files
+			+ "     IMAGES: " + counts.images
+			+ "     AUDIO: " + counts.audio
+			+ "\\nLUA SCRIPTS: " + counts.lua
+			+ "     JSON FILES: " + counts.json;
+		setStatus("ASSET SCAN COMPLETE.", true);
+	}
+
+	function countFiles(folder:String, counts:Dynamic, depth:Int)
+	{
+		if (depth > 12) return;
+		for (entry in FileSystem.readDirectory(folder))
+		{
+			var full = haxe.io.Path.join([folder, entry]);
+			if (FileSystem.isDirectory(full))
+				countFiles(full, counts, depth + 1);
+			else
+			{
+				counts.files++;
+				var ext = haxe.io.Path.extension(entry).toLowerCase();
+				switch (ext)
+				{
+					case "png", "jpg", "jpeg", "bmp", "webp": counts.images++;
+					case "ogg", "mp3", "wav", "mp4": counts.audio++;
+					case "lua": counts.lua++;
+					case "json": counts.json++;
+				}
+			}
+		}
+	}
+
+	function createLuaFile(folderName:String, fileName:String, contents:String, label:String)
+	{
+		var root = selectedModRoot();
+		if (root == null)
+		{
+			setStatus("NO VALID MOD DIRECTORY SELECTED.", false);
+			return;
+		}
+		var folder = haxe.io.Path.join([root, folderName]);
+		if (!FileSystem.exists(folder)) FileSystem.createDirectory(folder);
+		var target = haxe.io.Path.join([folder, fileName]);
+		if (FileSystem.exists(target))
+		{
+			setStatus(label + " NOT CREATED: FILE ALREADY EXISTS. NOTHING WAS OVERWRITTEN.", false);
+			return;
+		}
+		try
+		{
+			File.saveContent(target, StringTools.replace(contents, "\\\\n", "\\n"));
+			setStatus(label + " CREATED: " + folderName + "/" + fileName, true);
+		}
+		catch (e:Dynamic)
+		{
+			setStatus("COULD NOT CREATE FILE: " + Std.string(e), false);
+		}
+	}
+	#else
+	function validateMod() setStatus("THIS TARGET DOES NOT EXPOSE MOD FILESYSTEM ACCESS.", false);
+	function scanAssets() setStatus("THIS TARGET DOES NOT EXPOSE MOD FILESYSTEM ACCESS.", false);
+	function createLuaFile(folderName:String, fileName:String, contents:String, label:String) setStatus("THIS TARGET DOES NOT EXPOSE MOD FILESYSTEM ACCESS.", false);
+	#end
+
+	function setStatus(message:String, success:Bool)
+	{
+		statusText.text = message;
+		statusText.color = success ? 0xFFFFD52A : 0xFFFF6666;
 	}
 }
