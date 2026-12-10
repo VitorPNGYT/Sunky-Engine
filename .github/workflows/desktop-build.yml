@@ -56,7 +56,7 @@ jobs:
       - name: Select desktop hxcpp dependency
         shell: bash
         run: |
-          node -e "const fs=require('fs'); const p='hmm.json'; const data=JSON.parse(fs.readFileSync(p,'utf8')); const dep=data.dependencies.find(item => item.name === 'hxcpp'); if (!dep) throw new Error('hxcpp dependency not found in hmm.json'); dep.ref='funkin'; fs.writeFileSync(p, JSON.stringify(data, null, 2) + '\\n');"
+          fs.writeFileSync(p, JSON.stringify(data, null, 2));
       - name: Install Haxe libraries
         shell: bash
         run: |
