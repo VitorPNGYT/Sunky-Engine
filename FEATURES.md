@@ -62,6 +62,15 @@ This is a folder/template generator, not a full visual mod editor. It does not c
 - Theme selection is available from the settings menu.
 - Mobile navigation is supported.
 
+## Desktop port (experimental)
+
+- Windows and Linux are the desktop targets on the `desktop-port/0.2.0` branch.
+- macOS is outside the current project scope.
+- A GitHub Actions matrix attempts release builds for Windows and Linux.
+- Desktop support remains experimental until each build succeeds and each application is launched and smoke-tested.
+- Keyboard, mouse, controller navigation, editor behavior, mod discovery, and writable user-data paths still require platform-by-platform validation.
+- Android remains the existing supported release target and must not regress during desktop work.
+
 ## Android and known limitations
 
 - The project targets Android through the Psych Engine Mobile build system.
