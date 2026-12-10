@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - editor-upgrade/0.2.2
     paths:
       - ".github/workflows/android-build.yml"
       - "Project.xml"
