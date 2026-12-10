@@ -53,10 +53,21 @@ jobs:
           "HAXEPATH=$haxePath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Allow public SSH-style Git dependencies over HTTPS
         run: git config --global url."https://github.com/".insteadOf "git@github.com:"
-      - name: Select desktop hxcpp dependency
+      - name: Prepare desktop-only Haxe dependencies
         shell: bash
         run: |
-          node -e "const fs=require('fs'); const p='hmm.json'; const data=JSON.parse(fs.readFileSync(p,'utf8')); const dep=data.dependencies.find(item => item.name === 'hxcpp'); if (!dep) throw new Error('hxcpp dependency not found in hmm.json'); dep.ref='funkin'; fs.writeFileSync(p, JSON.stringify(data, null, 2));"
+          node <<'NODE'
+          const fs = require('fs');
+          const file = 'hmm.json';
+          const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+          const mobileOnly = new Set(['astc-compressor', 'hx-ios-uikit', 'android-manager', 'hxdiscord_rpc']);
+          data.dependencies = data.dependencies.filter(dep => !mobileOnly.has(dep.name));
+          const hxcpp = data.dependencies.find(dep => dep.name === 'hxcpp');
+          if (!hxcpp) throw new Error('hxcpp dependency not found in hmm.json');
+          hxcpp.ref = 'funkin';
+          fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+          console.log('Desktop dependencies prepared; Android/iOS-only libraries excluded from this runner.');
+          NODE
       - name: Install Haxe libraries
         shell: bash
         run: |
