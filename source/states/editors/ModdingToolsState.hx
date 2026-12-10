@@ -101,13 +101,13 @@ class ModdingToolsState extends MusicBeatState
 			case 0: validateMod();
 			case 1: scanAssets();
 			case 2: createLuaFile("scripts", "sunky_example.lua",
-				"-- Sunky Engine Lua example\\nfunction onCreate()\\n    debugPrint('Hello from Sunky Engine!')\\nend\\n\\nfunction onBeatHit()\\n    -- Add beat-based behavior here.\\nend\\n",
+				"-- Sunky Engine Lua example\nfunction onCreate()\n    debugPrint('Hello from Sunky Engine!')\nend\n\nfunction onBeatHit()\n    -- Add beat-based behavior here.\nend\n",
 				"LUA EXAMPLE");
 			case 3: createLuaFile("custom_events", "SunkyExample.lua",
-				"function onEvent(name, value1, value2)\\n    if name == 'SunkyExample' then\\n        debugPrint('SunkyExample event triggered!')\\n    end\\nend\\n",
+				"function onEvent(name, value1, value2)\n    if name == 'SunkyExample' then\n        debugPrint('SunkyExample event triggered!')\n    end\nend\n",
 				"CUSTOM EVENT");
 			case 4: createLuaFile("custom_notetypes", "SunkyExample.lua",
-				"function goodNoteHit(membersIndex, noteData, noteType, isSustainNote)\\n    if noteType == 'SunkyExample' then\\n        debugPrint('SunkyExample note hit!')\\n    end\\nend\\n",
+				"function goodNoteHit(membersIndex, noteData, noteType, isSustainNote)\n    if noteType == 'SunkyExample' then\n        debugPrint('SunkyExample note hit!')\n    end\nend\n",
 				"CUSTOM NOTE TYPE");
 		}
 	}
@@ -149,7 +149,7 @@ class ModdingToolsState extends MusicBeatState
 			if (Reflect.field(data, "description") == null) warnings.push("description");
 			if (Reflect.field(data, "color") == null) warnings.push("color");
 			var message = "PACKAGE OK: " + Std.string(modName);
-			if (warnings.length > 0) message += "\\nOPTIONAL FIELDS NOT FOUND: " + warnings.join(", ");
+			if (warnings.length > 0) message += "\nOPTIONAL FIELDS NOT FOUND: " + warnings.join(", ");
 			detailsText.text = message;
 			setStatus("VALIDATION FINISHED. NO REQUIRED PACKAGE ERRORS FOUND.", true);
 		}
@@ -169,10 +169,10 @@ class ModdingToolsState extends MusicBeatState
 		}
 		var counts:Dynamic = {files: 0, images: 0, audio: 0, lua: 0, json: 0};
 		countFiles(root, counts, 0);
-		detailsText.text = "ASSET REPORT\\nFILES: " + counts.files
+		detailsText.text = "ASSET REPORT\nFILES: " + counts.files
 			+ "     IMAGES: " + counts.images
 			+ "     AUDIO: " + counts.audio
-			+ "\\nLUA SCRIPTS: " + counts.lua
+			+ "\nLUA SCRIPTS: " + counts.lua
 			+ "     JSON FILES: " + counts.json;
 		setStatus("ASSET SCAN COMPLETE.", true);
 	}
@@ -218,7 +218,7 @@ class ModdingToolsState extends MusicBeatState
 		}
 		try
 		{
-			File.saveContent(target, StringTools.replace(contents, "\\\\n", "\\n"));
+			File.saveContent(target, contents);
 			setStatus(label + " CREATED: " + folderName + "/" + fileName, true);
 		}
 		catch (e:Dynamic)
@@ -227,9 +227,9 @@ class ModdingToolsState extends MusicBeatState
 		}
 	}
 	#else
-	function validateMod() setStatus("THIS TARGET DOES NOT EXPOSE MOD FILESYSTEM ACCESS.", false);
-	function scanAssets() setStatus("THIS TARGET DOES NOT EXPOSE MOD FILESYSTEM ACCESS.", false);
-	function createLuaFile(folderName:String, fileName:String, contents:String, label:String) setStatus("THIS TARGET DOES NOT EXPOSE MOD FILESYSTEM ACCESS.", false);
+	function validateMod() { setStatus("THIS TARGET DOES NOT EXPOSE MOD FILESYSTEM ACCESS.", false); }
+	function scanAssets() { setStatus("THIS TARGET DOES NOT EXPOSE MOD FILESYSTEM ACCESS.", false); }
+	function createLuaFile(folderName:String, fileName:String, contents:String, label:String) { setStatus("THIS TARGET DOES NOT EXPOSE MOD FILESYSTEM ACCESS.", false); }
 	#end
 
 	function setStatus(message:String, success:Bool)
