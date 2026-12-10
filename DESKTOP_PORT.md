@@ -9,7 +9,7 @@ This branch starts the desktop port while keeping the Android 0.2.0 release line
 
 macOS is not part of the current desktop port scope.
 
-The project is based on Psych Engine Mobile 0.7.3. Its shared HaxeFlixel/Lime project already contains desktop target configuration in `Project.xml`, and much of the mobile-only code is guarded by the `mobile` compile define. This is a starting point, not proof that every desktop target currently builds or that every editor/mod workflow is fully tested.
+The project is based on Psych Engine Mobile 0.7.3. Its shared HaxeFlixel/Lime project already contains desktop target configuration in `Project.xml`, and much of the mobile-only code is guarded by the `mobile` compile define. The desktop workflow filters Android/iOS-only Haxe libraries in a temporary copy of `hmm.json`; the tracked dependency manifest remains unchanged. Discord Rich Presence stays enabled for Android and is temporarily disabled on desktop until a compatible desktop binding is validated.
 
 ## Build status
 
@@ -47,5 +47,7 @@ Linux additionally needs a C++ compiler and the VLC, OpenGL, X11, and ALSA devel
 - Keep the existing 0.2.0 interface, themes, editors, and project structure.
 - Do not remove mobile controls; they remain compiled for mobile targets only.
 - Desktop must use normal keyboard, mouse, and supported gamepad input.
+- Desktop builds must not install Android/iOS-only libraries from the shared dependency manifest.
+- Do not enable desktop Discord RPC until its native binding and runtime behavior are validated.
 - Mods and user data must use desktop-safe writable directories. Review every mobile storage path before claiming desktop mod support.
 - Do not mark a platform stable until its build and runtime smoke tests pass.
