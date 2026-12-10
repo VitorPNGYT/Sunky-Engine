@@ -25,7 +25,11 @@ Sunky Engine is an independent community project. Version 0.2.0 is the first off
 
 See [FEATURES.md](FEATURES.md) for the feature list, controls, and known limitations.
 
-## Desktop port (experimental)\n\nThe `desktop-port/0.2.0` branch starts support work for Windows, Linux, and macOS while keeping the Android 0.2.0 release line unchanged. Desktop builds are not yet declared stable. See [DESKTOP_PORT.md](DESKTOP_PORT.md) for prerequisites, build commands, and validation status. The desktop GitHub Actions workflow builds all three targets and uploads platform-specific artifacts when successful.\n\n## Android builds
+## Desktop port (experimental)
+
+The `desktop-port/0.2.0` branch starts support work for Windows and Linux while keeping the Android 0.2.0 release line unchanged. macOS is outside the current scope. Desktop builds are not yet declared stable. See [DESKTOP_PORT.md](DESKTOP_PORT.md) for prerequisites, build commands, and validation status. The desktop GitHub Actions workflow builds Windows and Linux and uploads platform-specific artifacts when successful.
+
+## Android builds
 
 The repository includes a GitHub Actions workflow that attempts to build a release APK:
 
