@@ -53,6 +53,10 @@ jobs:
           "HAXEPATH=$haxePath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Allow public SSH-style Git dependencies over HTTPS
         run: git config --global url."https://github.com/".insteadOf "git@github.com:"
+      - name: Select desktop hxcpp dependency
+        shell: bash
+        run: |
+          node -e "const fs=require('fs'); const p='hmm.json'; const data=JSON.parse(fs.readFileSync(p,'utf8')); const dep=data.dependencies.find(item => item.name === 'hxcpp'); if (!dep) throw new Error('hxcpp dependency not found in hmm.json'); dep.ref='funkin'; fs.writeFileSync(p, JSON.stringify(data, null, 2) + '\\n');"
       - name: Install Haxe libraries
         shell: bash
         run: |
