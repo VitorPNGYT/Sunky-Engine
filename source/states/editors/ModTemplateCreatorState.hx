@@ -27,7 +27,7 @@ class ModTemplateCreatorState extends MusicBeatState
 		add(title);
 
 		var info = new FlxText(FlxG.width * 0.1, 120, FlxG.width * 0.8,
-			"CREATE A CLEAN STARTER MOD FOLDER\n\nThe template includes pack.json, a README, and folders for data and scripts.\nIt does not overwrite existing mods.", 18);
+			"CREATE A CLEAN STARTER MOD FOLDER\n\nThe template includes pack.json, organized asset folders, and starter Lua, custom event, and custom note type scripts.\nIt never overwrites an existing mod.", 18);
 		info.setFormat(Paths.font("vcr.ttf"), 18, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		info.alignment = CENTER;
 		add(info);
@@ -116,12 +116,12 @@ class ModTemplateCreatorState extends MusicBeatState
 				var folderPath:String = haxe.io.Path.join([target, "data", folder]);
 				FileSystem.createDirectory(folderPath);
 				File.saveContent(haxe.io.Path.join([folderPath, "README.txt"]),
-					"Place " + folder + " metadata here.\\n");
+					"Place " + folder + " metadata here.\n");
 			}
 			var imageCharacters:String = haxe.io.Path.join([target, "images", "characters"]);
 			FileSystem.createDirectory(imageCharacters);
 			File.saveContent(haxe.io.Path.join([imageCharacters, "README.txt"]),
-				"Place character image assets here.\\n");
+				"Place character image assets here.\n");
 
 			var packData:Dynamic = {
 				name: requestedName.length > 0 ? requestedName : "Sunky Starter Mod",
@@ -147,6 +147,22 @@ class ModTemplateCreatorState extends MusicBeatState
 				"function onBeatHit()\n" +
 				"    -- Add beat-based events here.\n" +
 				"end\n");
+			File.saveContent(haxe.io.Path.join([target, "custom_events", "SunkyExample.lua"]),
+				"function onEvent(name, value1, value2)\n" +
+				"    if name == 'SunkyExample' then\n" +
+				"        debugPrint('SunkyExample event triggered!')\n" +
+				"    end\n" +
+				"end\n");
+			File.saveContent(haxe.io.Path.join([target, "custom_notetypes", "SunkyExample.lua"]),
+				"function goodNoteHit(membersIndex, noteData, noteType, isSustainNote)\n" +
+				"    if noteType == 'SunkyExample' then\n" +
+				"        debugPrint('SunkyExample note hit!')\n" +
+				"    end\n" +
+				"end\n");
+			File.saveContent(haxe.io.Path.join([target, "data", "songs", "README.txt"]),
+				"Create one folder per song here and place its chart JSON files inside.\n");
+			File.saveContent(haxe.io.Path.join([target, "data", "stages", "README.txt"]),
+				"Place stage JSON data here.\n");
 
 			createdFolder = folderName;
 			statusText.text = "CREATED: mods/" + folderName + "\nOpen the Mods menu and reload the list.";
