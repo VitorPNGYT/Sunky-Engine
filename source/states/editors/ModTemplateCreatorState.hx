@@ -27,7 +27,7 @@ class ModTemplateCreatorState extends MusicBeatState
 		add(title);
 
 		var info = new FlxText(FlxG.width * 0.1, 120, FlxG.width * 0.8,
-			"CREATE A CLEAN STARTER MOD FOLDER\n\nThe template includes pack.json, a README, and folders for data and scripts.\nIt does not overwrite existing mods.", 18);
+			"CREATE A CLEAN STARTER MOD FOLDER\n\nThe template includes pack.json, organized asset folders, and starter Lua, custom event, and custom note type scripts.\nIt never overwrites an existing mod.", 18);
 		info.setFormat(Paths.font("vcr.ttf"), 18, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		info.alignment = CENTER;
 		add(info);
