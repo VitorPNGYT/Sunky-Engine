@@ -13,6 +13,11 @@ class ModTemplateCreatorState extends MusicBeatState
 	var statusText:FlxText;
 	var modNameInput:FlxUIInputText;
 	var createdFolder:String = "";
+	var scriptListText:FlxText;
+	var selectedScriptIndex:Int = 0;
+	var selectedScripts:Array<Bool> = [true, false, false, false, false, false];
+	var scriptNames:Array<String> = ["Camera Beat Zoom", "Hide HUD", "Semi-Transparent Notes", "Starting Song Speed", "Health Bar Colors", "Beat Debug Logger"];
+	var scriptFiles:Array<String> = ["camera_beat_zoom.lua", "hide_hud.lua", "note_opacity.lua", "starting_song_speed.lua", "health_bar_colors.lua", "beat_debug_logger.lua"];
 
 	override function create()
 	{
@@ -39,7 +44,22 @@ class ModTemplateCreatorState extends MusicBeatState
 		modNameInput = new FlxUIInputText(Std.int(FlxG.width * 0.2), 292, Std.int(FlxG.width * 0.6), "MyFirstMod", 16);
 		add(modNameInput);
 
-		var action = new FlxText(0, FlxG.height - 150, FlxG.width, "PRESS ACCEPT / A TO CREATE TEMPLATE", 18);
+		var scriptsTitle = new FlxText(0, 205, FlxG.width, "OPTIONAL LUA STARTER SCRIPTS", 18);
+		scriptsTitle.setFormat(Paths.font("vcr.ttf"), 18, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		add(scriptsTitle);
+
+		var scriptInfo = new FlxText(FlxG.width * 0.08, 232, FlxG.width * 0.84,
+			"UP / DOWN: SELECT    ACCEPT: INCLUDE / REMOVE\nChoose which original example scripts should be created in scripts/.", 12);
+		scriptInfo.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		scriptInfo.alignment = CENTER;
+		add(scriptInfo);
+
+		scriptListText = new FlxText(FlxG.width * 0.12, 320, FlxG.width * 0.76, "", 14);
+		scriptListText.setFormat(Paths.font("vcr.ttf"), 14, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		add(scriptListText);
+		refreshScriptList();
+
+		var action = new FlxText(0, FlxG.height - 150, FlxG.width, "SELECT CREATE TEMPLATE BELOW THE SCRIPT LIST", 16);
 		action.setFormat(Paths.font("vcr.ttf"), 18, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(action);
 
@@ -60,8 +80,40 @@ class ModTemplateCreatorState extends MusicBeatState
 			MusicBeatState.switchState(new MasterEditorMenu());
 			return;
 		}
-		if (controls.ACCEPT && createdFolder.length == 0)
-			createTemplate();
+		if (createdFolder.length > 0) return;
+		if (controls.UP_P)
+		{
+			selectedScriptIndex = (selectedScriptIndex - 1 + scriptNames.length + 1) % (scriptNames.length + 1);
+			refreshScriptList();
+		}
+		if (controls.DOWN_P)
+		{
+			selectedScriptIndex = (selectedScriptIndex + 1) % (scriptNames.length + 1);
+			refreshScriptList();
+		}
+		if (controls.ACCEPT)
+		{
+			if (selectedScriptIndex == scriptNames.length)
+				createTemplate();
+			else
+			{
+				selectedScripts[selectedScriptIndex] = !selectedScripts[selectedScriptIndex];
+				refreshScriptList();
+			}
+		}
+	}
+
+	function refreshScriptList()
+	{
+		var lines:Array<String> = [];
+		for (i in 0...scriptNames.length)
+		{
+			var marker:String = selectedScripts[i] ? "[X]" : "[ ]";
+			var pointer:String = selectedScriptIndex == i ? "> " : "  ";
+			lines.push(pointer + marker + " " + scriptNames[i] + " (" + scriptFiles[i] + ")");
+		}
+		lines.push((selectedScriptIndex == scriptNames.length ? "> " : "  ") + "[ CREATE TEMPLATE ]");
+		scriptListText.text = lines.join("\n");
 	}
 
 	function createTemplate()
@@ -138,15 +190,19 @@ class ModTemplateCreatorState extends MusicBeatState
 				"Place song data, stages, events and other data folders here.\n");
 			File.saveContent(haxe.io.Path.join([target, "scripts", "README.txt"]),
 				"Place Lua scripts here when Lua support is enabled in your build.\n");
-			File.saveContent(haxe.io.Path.join([target, "scripts", "example.lua"]),
-				"-- Sunky Engine starter Lua script\n" +
-				"-- Rename this file or replace its contents to begin scripting.\n\n" +
-				"function onCreate()\n" +
-				"    debugPrint('Hello from your mod!')\n" +
-				"end\n\n" +
-				"function onBeatHit()\n" +
-				"    -- Add beat-based events here.\n" +
-				"end\n");
+			var scriptContents:Array<String> = [
+				"-- Original Sunky Engine starter: gentle camera zoom on each beat.\nfunction onBeatHit()\n    if curBeat % 4 == 0 then\n        setProperty('camGame.zoom', getProperty('camGame.zoom') + 0.015)\n        setProperty('camHUD.zoom', getProperty('camHUD.zoom') + 0.03)\n    end\nend\n",
+				"-- Original Sunky Engine starter: hide the HUD after it is created.\nfunction onCreatePost()\n    setProperty('camHUD.visible', false)\nend\n",
+				"-- Original Sunky Engine starter: make receptors and notes semi-transparent.\nfunction onCreatePost()\n    for i = 0, getProperty('strumLineNotes.length') - 1 do\n        setPropertyFromGroup('strumLineNotes', i, 'alpha', 0.5)\n    end\nend\n",
+				"-- Original Sunky Engine starter: set the initial scroll speed.\nfunction onCreatePost()\n    setProperty('songSpeed', 1.2)\nend\n",
+				"-- Original Sunky Engine starter: set custom health bar colors.\nfunction onCreatePost()\n    setHealthBarColors('FF3333', '3399FF')\nend\n",
+				"-- Original Sunky Engine starter: print a beat counter in the debug log.\nfunction onBeatHit()\n    debugPrint('Beat: ' .. curBeat)\nend\n"
+			];
+			for (i in 0...scriptNames.length)
+			{
+				if (selectedScripts[i])
+					File.saveContent(haxe.io.Path.join([target, "scripts", scriptFiles[i]]), scriptContents[i]);
+			}
 
 			createdFolder = folderName;
 			statusText.text = "CREATED: mods/" + folderName + "\nOpen the Mods menu and reload the list.";
