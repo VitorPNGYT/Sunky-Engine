@@ -89,12 +89,12 @@ class ModTemplateCreatorState extends MusicBeatState
 			return;
 		}
 		if (createdFolder.length > 0) return;
-		if (controls.UP_P)
+		if (controls.UI_UP_P)
 		{
 			selectedScriptIndex = (selectedScriptIndex - 1 + scriptNames.length + 1) % (scriptNames.length + 1);
 			refreshScriptList();
 		}
-		if (controls.DOWN_P)
+		if (controls.UI_DOWN_P)
 		{
 			selectedScriptIndex = (selectedScriptIndex + 1) % (scriptNames.length + 1);
 			refreshScriptList();
