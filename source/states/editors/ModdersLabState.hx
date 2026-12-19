@@ -288,11 +288,13 @@ class ModdersLabState extends MusicBeatState
 			}
 			var eventName:String = "SunkyCustomEvent" + (suffix == 2 ? "" : Std.string(suffix - 1));
 			var script:String = "-- Sunky Engine 0.2.1 - Custom Event Template\n" +
-				"-- Event name: " + eventName + "\n\n" +
+				"-- Event name: " + eventName + "\n" +
+				"-- Add this exact event name to a chart event.\n" +
+				"-- value1 and value2 contain the two chart event parameters as text.\n\n" +
 				"function onEvent(name, value1, value2)\n" +
 				"    if name == '" + eventName + "' then\n" +
-				"        -- Add your event behavior here.\n" +
-				"        debugPrint('Sunky custom event triggered!')\n" +
+				"        -- Replace this example with your event logic.\n" +
+				"        debugPrint('Event: " + eventName + " | ' .. value1 .. ' | ' .. value2)\n" +
 				"    end\n" +
 				"end\n";
 			File.saveContent(filePath, script);
@@ -325,7 +327,24 @@ class ModdersLabState extends MusicBeatState
 				var packIssues:Array<String> = [];
 				if (packName == null || StringTools.trim(Std.string(packName)).length == 0) packIssues.push("name missing");
 				if (packDescription != null && !Std.isOfType(packDescription, String)) packIssues.push("description should be text");
-				if (packColor != null && (!Std.isOfType(packColor, Array) || (cast packColor:Array<Dynamic>).length < 3)) packIssues.push("color should contain RGB values");
+				if (packColor != null)
+				{
+					if (!Std.isOfType(packColor, Array) || (cast packColor:Array<Dynamic>).length < 3)
+						packIssues.push("color should contain RGB values");
+					else
+					{
+						var rgb:Array<Dynamic> = cast packColor;
+						for (i in 0...3)
+						{
+							var channel:Float = Std.parseFloat(Std.string(rgb[i]));
+							if (Math.isNaN(channel) || channel < 0 || channel > 255)
+							{
+								packIssues.push("RGB values must be between 0 and 255");
+								break;
+							}
+						}
+					}
+				}
 				packStatus = packIssues.length == 0 ? "OK - " + (packName == null ? "NAME MISSING" : Std.string(packName)) : "REVIEW - " + packIssues.join(", ");
 			}
 			catch (e:Dynamic) packStatus = "INVALID JSON";
