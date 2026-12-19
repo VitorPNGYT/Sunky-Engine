@@ -37,24 +37,24 @@ class ModTemplateCreatorState extends MusicBeatState
 		info.alignment = CENTER;
 		add(info);
 
-		var nameLabel = new FlxText(0, 260, FlxG.width, "MOD FOLDER NAME", 16);
+		var nameLabel = new FlxText(0, 178, FlxG.width, "MOD FOLDER NAME", 16);
 		nameLabel.setFormat(Paths.font("vcr.ttf"), 16, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(nameLabel);
 
-		modNameInput = new FlxUIInputText(Std.int(FlxG.width * 0.2), 292, Std.int(FlxG.width * 0.6), "MyFirstMod", 16);
+		modNameInput = new FlxUIInputText(Std.int(FlxG.width * 0.2), 207, Std.int(FlxG.width * 0.6), "MyFirstMod", 16);
 		add(modNameInput);
 
-		var scriptsTitle = new FlxText(0, 205, FlxG.width, "OPTIONAL LUA STARTER SCRIPTS", 18);
+		var scriptsTitle = new FlxText(0, 260, FlxG.width, "OPTIONAL LUA STARTER SCRIPTS", 18);
 		scriptsTitle.setFormat(Paths.font("vcr.ttf"), 18, 0xFFFFD52A, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(scriptsTitle);
 
-		var scriptInfo = new FlxText(FlxG.width * 0.08, 232, FlxG.width * 0.84,
+		var scriptInfo = new FlxText(FlxG.width * 0.08, 286, FlxG.width * 0.84,
 			"UP / DOWN: SELECT    ACCEPT: INCLUDE / REMOVE\nChoose which original example scripts should be created in scripts/.", 12);
 		scriptInfo.setFormat(Paths.font("vcr.ttf"), 12, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		scriptInfo.alignment = CENTER;
 		add(scriptInfo);
 
-		scriptListText = new FlxText(FlxG.width * 0.12, 320, FlxG.width * 0.76, "", 14);
+		scriptListText = new FlxText(FlxG.width * 0.12, 340, FlxG.width * 0.76, "", 14);
 		scriptListText.setFormat(Paths.font("vcr.ttf"), 14, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		add(scriptListText);
 		refreshScriptList();
