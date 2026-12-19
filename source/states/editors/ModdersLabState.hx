@@ -177,9 +177,24 @@ class ModdersLabState extends MusicBeatState
 				else validCount++;
 				for (section in (cast sections:Array<Dynamic>))
 				{
+					if (section == null || !Std.isOfType(section, Dynamic))
+					{
+						warningCount++;
+						continue;
+					}
 					var sectionNotes:Dynamic = Reflect.field(section, "sectionNotes");
-					if (sectionNotes != null && Std.isOfType(sectionNotes, Array))
-						noteCount += (cast sectionNotes:Array<Dynamic>).length;
+					if (sectionNotes == null || !Std.isOfType(sectionNotes, Array))
+					{
+						warningCount++;
+						continue;
+					}
+					for (note in (cast sectionNotes:Array<Dynamic>))
+					{
+						if (note == null || !Std.isOfType(note, Array) || (cast note:Array<Dynamic>).length < 3)
+							warningCount++;
+						else
+							noteCount++;
+					}
 				}
 			}
 			catch (e:Dynamic)
@@ -297,17 +312,24 @@ class ModdersLabState extends MusicBeatState
 			}
 			catch (e:Dynamic) packStatus = "INVALID JSON";
 		}
-		var folders:Array<String> = ["data", "scripts", "songs", "characters", "stages", "weeks", "images", "music", "sounds", "custom_events", "custom_notetypes", "shaders", "videos"];
-		var missing:Array<String> = [];
-		for (folder in folders)
+		var requiredFolders:Array<String> = ["data", "songs"];
+		var optionalFolders:Array<String> = ["scripts", "characters", "stages", "weeks", "images", "music", "sounds", "custom_events", "custom_notetypes", "shaders", "videos"];
+		var missingRequired:Array<String> = [];
+		var presentOptional:Int = 0;
+		for (folder in requiredFolders)
 		{
 			var path:String = haxe.io.Path.join([root, folder]);
-			if (!FileSystem.exists(path) || !FileSystem.isDirectory(path)) missing.push(folder);
+			if (!FileSystem.exists(path) || !FileSystem.isDirectory(path)) missingRequired.push(folder);
+		}
+		for (folder in optionalFolders)
+		{
+			var path:String = haxe.io.Path.join([root, folder]);
+			if (FileSystem.exists(path) && FileSystem.isDirectory(path)) presentOptional++;
 		}
 		var files:Array<String> = [];
 		scanErrors = 0;
 		collectFiles(root, files);
-		return "ASSET INSPECTOR: pack.json " + packStatus + ".\n" + files.length + " FILE(S) FOUND IN THE MOD.\n" + (folders.length - missing.length) + "/" + folders.length + " EXPECTED FOLDERS PRESENT.\nMISSING FOLDERS: " + (missing.length == 0 ? "NONE" : missing.join(", ")) + ".\nUNREADABLE FOLDERS: " + scanErrors + ".\nREAD-ONLY CHECK: NO FILES WERE CHANGED.";
+		return "ASSET INSPECTOR: pack.json " + packStatus + ".\n" + files.length + " FILE(S) FOUND IN THE MOD.\nREQUIRED FOLDERS: " + (requiredFolders.length - missingRequired.length) + "/" + requiredFolders.length + " PRESENT.\nMISSING REQUIRED FOLDERS: " + (missingRequired.length == 0 ? "NONE" : missingRequired.join(", ")) + ".\nOPTIONAL FOLDERS PRESENT: " + presentOptional + "/" + optionalFolders.length + ".\nUNREADABLE FOLDERS: " + scanErrors + ".\nREAD-ONLY CHECK: NO FILES WERE CHANGED.";
 		#else
 		return "ASSET INSPECTOR REQUIRES MODS AND FILESYSTEM SUPPORT.";
 		#end
