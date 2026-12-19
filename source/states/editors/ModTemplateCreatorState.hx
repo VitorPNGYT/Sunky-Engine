@@ -15,16 +15,16 @@ class ModTemplateCreatorState extends MusicBeatState
 	var createdFolder:String = "";
 	var scriptListText:FlxText;
 	var selectedScriptIndex:Int = 0;
-	var selectedScripts:Array<Bool> = [true, false, false, false, false, false, false, false, false, false, false];
+	var selectedScripts:Array<Bool> = [true, false, false, false, false, false, false, false, false, false];
 	var scriptNames:Array<String> = [
 		"Camera Beat Zoom", "Hide HUD", "Semi-Transparent Notes", "Starting Song Speed",
-		"Health Bar Colors", "Beat Debug Logger", "Health Drain", "Health Gain on Hit",
-		"Camera Follow Strength", "Screen Shake on Beat", "Opponent Note Damage"
+		"Health Bar Colors", "Beat Debug Logger", "Health Drain (Opponent Notes)", "Health Gain on Hit",
+		"Camera Follow Strength", "Screen Shake on Beat"
 	];
 	var scriptFiles:Array<String> = [
 		"camera_beat_zoom.lua", "hide_hud.lua", "note_opacity.lua", "starting_song_speed.lua",
 		"health_bar_colors.lua", "beat_debug_logger.lua", "health_drain.lua", "health_gain_on_hit.lua",
-		"camera_follow_strength.lua", "screen_shake_on_beat.lua", "opponent_note_damage.lua"
+		"camera_follow_strength.lua", "screen_shake_on_beat.lua"
 	];
 
 	override function create()
@@ -205,11 +205,10 @@ class ModTemplateCreatorState extends MusicBeatState
 				"-- Original Sunky Engine starter: set the initial scroll speed.\nfunction onCreatePost()\n    setProperty('songSpeed', 1.2)\nend\n",
 				"-- Original Sunky Engine starter: set custom health bar colors.\nfunction onCreatePost()\n    setHealthBarColors('FF3333', '3399FF')\nend\n",
 				"-- Original Sunky Engine starter: print a beat counter in the debug log.\nfunction onBeatHit()\n    debugPrint('Beat: ' .. curBeat)\nend\n",
-				"-- Original Sunky Engine starter: gradually drain health. Change drainPerSecond to tune difficulty.\nlocal drainPerSecond = 0.08\nfunction onUpdate(elapsed)\n    local hp = getProperty('health')\n    setProperty('health', math.max(0.1, hp - drainPerSecond * elapsed))\nend\n",
+				"-- Original Sunky Engine starter: opponent notes drain health, but never reduce it below 0.1.\nlocal drainPerOpponentNote = 0.02\nfunction opponentNoteHit(id, direction, noteType, isSustainNote)\n    if not isSustainNote then\n        local hp = getProperty('health')\n        setProperty('health', math.max(0.1, hp - drainPerOpponentNote))\n    end\nend\n",
 				"-- Original Sunky Engine starter: restore a small amount of health on successful notes.\nfunction goodNoteHit(id, direction, noteType, isSustainNote)\n    if not isSustainNote then\n        setProperty('health', math.min(2, getProperty('health') + 0.015))\n    end\nend\n",
 				"-- Original Sunky Engine starter: adjust camera follow strength.\nfunction onCreatePost()\n    setProperty('cameraSpeed', 1.2)\nend\n",
-				"-- Original Sunky Engine starter: add a small camera bump every four beats.\nfunction onBeatHit()\n    if curBeat % 4 == 0 then\n        cameraShake('game', 0.002, 0.12)\n    end\nend\n",
-				"-- Original Sunky Engine starter: opponent notes reduce player health.\nfunction opponentNoteHit(id, direction, noteType, isSustainNote)\n    if not isSustainNote then\n        setProperty('health', math.max(0.1, getProperty('health') - 0.02))\n    end\nend\n"
+				"-- Original Sunky Engine starter: add a small camera bump every four beats.\nfunction onBeatHit()\n    if curBeat % 4 == 0 then\n        cameraShake('game', 0.002, 0.12)\n    end\nend\n"
 			];
 			for (i in 0...scriptNames.length)
 			{
