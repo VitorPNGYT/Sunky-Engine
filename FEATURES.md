@@ -52,7 +52,7 @@ The editors above are inherited from the base engine unless explicitly described
 
 ### Mod Template Creator
 
-The Sunky addition creates a new starter folder under the engine's mods directory. It avoids overwriting an existing starter folder and generates a pack.json, a root README, and common folders for data, scripts, songs, characters, stages, weeks, images, music, sounds, custom events, and custom note types. The creator also offers an optional checklist of original Lua starter scripts (camera beat zoom, HUD visibility, note opacity, starting scroll speed, health-bar colors, and beat logging); users choose which files are generated in the new mod's scripts folder. These are editable examples, not copied scripts from other mods.
+The Sunky addition creates a new starter folder under the engine's mods directory. It avoids overwriting an existing starter folder and generates a pack.json, a root README, and common folders for data, scripts, songs, characters, stages, weeks, images, music, sounds, custom events, and custom note types. The creator also offers an optional checklist of original Lua starter scripts (camera beat zoom, HUD visibility, note opacity, starting scroll speed, health-bar colors, beat logging, health drain, health gain on hit, camera follow strength, beat screen shake, and opponent-note damage); users choose which files are generated in the new mod's scripts folder. These are editable examples, not copied scripts from other mods.
 
 This is a folder/template generator, not a full visual mod editor. It does not create charts, draw sprites, compose music, or automatically package a finished mod.
 
