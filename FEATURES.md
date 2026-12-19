@@ -62,8 +62,8 @@ The `feature/0.2.1-modders-lab` branch adds a Modder's Lab entry to the existing
 
 - **Chart Assistant:** read-only scan of JSON files under the selected mod's `data` folder; counts chart files and valid note entries and flags missing/invalid BPM, malformed sections, missing note arrays, and malformed note entries. It does not rewrite charts.
 - **Character Workshop:** opens the existing Character Editor. It is a shortcut to the established editor, not a separate character-creation workspace.
-- **Audio Lab:** inventories OGG, MP3, and WAV files in the selected mod's `songs` folder and counts Inst, Voices, and other tracks. It reports unpaired Inst/Voices folders; it is not a waveform editor or audio mixer.
-- **Event Builder:** creates a Lua custom-event starter file in `custom_events`. It selects a new filename when the default already exists and does not overwrite an existing file.
+- **Audio Lab:** inventories OGG, MP3, and WAV files in the selected mod's `songs` folder; breaks down formats and counts Inst, Voices, and other tracks; reports unpaired folders, duplicate stem names across supported formats, unsupported audio formats, and unreadable folders. It is not a waveform editor or audio mixer.
+- **Event Builder:** creates a Lua custom-event starter file in `custom_events`, with comments explaining chart event parameters and a debug example. It selects a new filename when the default already exists and does not overwrite an existing file.
 - **Asset Inspector:** read-only check of `pack.json`, required `data`/`songs` folders, optional mod-folder presence, total file count, and unreadable folders. Optional folders are not treated as errors when absent. It does not repair, move, or delete assets.
 
 These tools require a valid selected mod directory in the Editor Hub. The Android APK workflow completed successfully for this development branch, but successful compilation does not prove that every tool works correctly at runtime. The tools still require hands-on testing on supported devices and with real mod folders before 0.2.1 can be considered release-ready.
