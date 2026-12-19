@@ -103,11 +103,11 @@ class ModdersLabState extends MusicBeatState
 			case "Character Workshop":
 				detailText.text = "Opens the existing Psych character editor from the current Editor Hub workflow. Your established character-editing tools remain intact.";
 			case "Audio Lab":
-				detailText.text = "Audits audio assets, supported formats, and Inst / Voices pairs inside the selected mod's songs folder. It reports missing partners without changing files.";
+				detailText.text = "Audits audio formats, Inst / Voices pairing, duplicate stem names, and unreadable folders inside the selected mod. It never changes audio files.";
 			case "Event Builder":
 				detailText.text = "Creates a ready-to-edit Lua custom-event template in custom_events. Existing files are never overwritten.";
 			case "Asset Inspector":
-				detailText.text = "Checks pack.json, expected mod folders, and asset counts. This is a read-only inspection and never repairs or deletes files.";
+				detailText.text = "Checks pack.json fields, required and optional folders, file counts, and unreadable folders. This is a read-only inspection.";
 		}
 	}
 
@@ -224,6 +224,11 @@ class ModdersLabState extends MusicBeatState
 		var instCount:Int = 0;
 		var voicesCount:Int = 0;
 		var otherCount:Int = 0;
+		var oggCount:Int = 0;
+		var mp3Count:Int = 0;
+		var wavCount:Int = 0;
+		var duplicateStems:Int = 0;
+		var audioKeys:Array<String> = [];
 		var instDirs:Array<String> = [];
 		var voicesDirs:Array<String> = [];
 		for (path in files)
@@ -232,8 +237,14 @@ class ModdersLabState extends MusicBeatState
 			if (ext == "ogg" || ext == "mp3" || ext == "wav")
 			{
 				audioCount++;
+				if (ext == "ogg") oggCount++;
+				else if (ext == "mp3") mp3Count++;
+				else if (ext == "wav") wavCount++;
 				var base:String = haxe.io.Path.withoutExtension(haxe.io.Path.withoutDirectory(path)).toLowerCase();
 				var folder:String = haxe.io.Path.directory(path);
+				var audioKey:String = folder + "/" + base;
+				if (audioKeys.indexOf(audioKey) >= 0) duplicateStems++;
+				else audioKeys.push(audioKey);
 				if (base == "inst")
 				{
 					instCount++;
@@ -251,7 +262,7 @@ class ModdersLabState extends MusicBeatState
 		var missingPairs:Int = 0;
 		for (folder in instDirs) if (voicesDirs.indexOf(folder) < 0) missingPairs++;
 		for (folder in voicesDirs) if (instDirs.indexOf(folder) < 0) missingPairs++;
-				return "AUDIO LAB: " + audioCount + " SUPPORTED AUDIO FILE(S) FOUND.\nINST TRACKS: " + instCount + "   VOICES TRACKS: " + voicesCount + "\nOTHER AUDIO: " + otherCount + "   UNSUPPORTED AUDIO FORMATS: " + unsupportedCount + "\nSONG FOLDERS WITH UNPAIRED INST / VOICES FILES: " + missingPairs + ".\nUNREADABLE FOLDERS: " + scanErrors + ".\nSUPPORTED FORMATS CHECKED: OGG, MP3 AND WAV.";
+		return "AUDIO LAB: " + audioCount + " SUPPORTED AUDIO FILE(S) FOUND.\\nFORMAT BREAKDOWN: OGG " + oggCount + " / MP3 " + mp3Count + " / WAV " + wavCount + ".\\nINST: " + instCount + "   VOICES: " + voicesCount + "   OTHER: " + otherCount + ".\\nUNSUPPORTED FORMATS: " + unsupportedCount + "   DUPLICATE STEM NAMES: " + duplicateStems + ".\\nFOLDERS WITH UNPAIRED INST / VOICES: " + missingPairs + ".\\nUNREADABLE FOLDERS: " + scanErrors + ".\\nSUPPORTED FORMATS CHECKED: OGG, MP3 AND WAV.";
 		#else
 		return "AUDIO LAB REQUIRES MODS AND FILESYSTEM SUPPORT.";
 		#end
@@ -308,7 +319,14 @@ class ModdersLabState extends MusicBeatState
 			try
 			{
 				var pack:Dynamic = haxe.Json.parse(File.getContent(packPath));
-				packStatus = Reflect.field(pack, "name") == null ? "READABLE, BUT NAME IS MISSING" : "OK - " + Std.string(Reflect.field(pack, "name"));
+				var packName:Dynamic = Reflect.field(pack, "name");
+				var packDescription:Dynamic = Reflect.field(pack, "description");
+				var packColor:Dynamic = Reflect.field(pack, "color");
+				var packIssues:Array<String> = [];
+				if (packName == null || StringTools.trim(Std.string(packName)).length == 0) packIssues.push("name missing");
+				if (packDescription != null && !Std.isOfType(packDescription, String)) packIssues.push("description should be text");
+				if (packColor != null && (!Std.isOfType(packColor, Array) || (cast packColor:Array<Dynamic>).length < 3)) packIssues.push("color should contain RGB values");
+				packStatus = packIssues.length == 0 ? "OK - " + (packName == null ? "NAME MISSING" : Std.string(packName)) : "REVIEW - " + packIssues.join(", ");
 			}
 			catch (e:Dynamic) packStatus = "INVALID JSON";
 		}
