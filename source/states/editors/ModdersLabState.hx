@@ -177,7 +177,7 @@ class ModdersLabState extends MusicBeatState
 				else validCount++;
 				for (section in (cast sections:Array<Dynamic>))
 				{
-					if (section == null || !Std.isOfType(section, Dynamic))
+					if (section == null)
 					{
 						warningCount++;
 						continue;
