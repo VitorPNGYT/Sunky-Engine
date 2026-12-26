@@ -33,6 +33,10 @@ The template generator now lets creators choose which optional Lua starter scrip
 
 The health-drain starter applies a small health reduction on opponent non-sustain note hits and keeps the player's health above zero.
 
+## Themes
+
+Specialist, Clipa, and Alan are included as complete palette-based themes with their own accent colors, background tints, and selector descriptions. The update does not add separate illustrated background artwork for these three variants.
+
 ## Compatibility and scope
 
 - Existing Editor Hub entries are retained.

@@ -262,7 +262,7 @@ class ModdersLabState extends MusicBeatState
 		var missingPairs:Int = 0;
 		for (folder in instDirs) if (voicesDirs.indexOf(folder) < 0) missingPairs++;
 		for (folder in voicesDirs) if (instDirs.indexOf(folder) < 0) missingPairs++;
-		return "AUDIO LAB: " + audioCount + " SUPPORTED AUDIO FILE(S) FOUND.\\nFORMAT BREAKDOWN: OGG " + oggCount + " / MP3 " + mp3Count + " / WAV " + wavCount + ".\\nINST: " + instCount + "   VOICES: " + voicesCount + "   OTHER: " + otherCount + ".\\nUNSUPPORTED FORMATS: " + unsupportedCount + "   DUPLICATE STEM NAMES: " + duplicateStems + ".\\nFOLDERS WITH UNPAIRED INST / VOICES: " + missingPairs + ".\\nUNREADABLE FOLDERS: " + scanErrors + ".\\nSUPPORTED FORMATS CHECKED: OGG, MP3 AND WAV.";
+		return "AUDIO LAB: " + audioCount + " SUPPORTED AUDIO FILE(S) FOUND.\nFORMAT BREAKDOWN: OGG " + oggCount + " / MP3 " + mp3Count + " / WAV " + wavCount + ".\nINST: " + instCount + "   VOICES: " + voicesCount + "   OTHER: " + otherCount + ".\nUNSUPPORTED FORMATS: " + unsupportedCount + "   DUPLICATE STEM NAMES: " + duplicateStems + ".\nFOLDERS WITH UNPAIRED INST / VOICES: " + missingPairs + ".\nUNREADABLE FOLDERS: " + scanErrors + ".\nSUPPORTED FORMATS CHECKED: OGG, MP3 AND WAV.";
 		#else
 		return "AUDIO LAB REQUIRES MODS AND FILESYSTEM SUPPORT.";
 		#end

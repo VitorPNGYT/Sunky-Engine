@@ -176,12 +176,12 @@ class ModTemplateCreatorState extends MusicBeatState
 				var folderPath:String = haxe.io.Path.join([target, "data", folder]);
 				FileSystem.createDirectory(folderPath);
 				File.saveContent(haxe.io.Path.join([folderPath, "README.txt"]),
-					"Place " + folder + " metadata here.\\n");
+					"Place " + folder + " metadata here.\n");
 			}
 			var imageCharacters:String = haxe.io.Path.join([target, "images", "characters"]);
 			FileSystem.createDirectory(imageCharacters);
 			File.saveContent(haxe.io.Path.join([imageCharacters, "README.txt"]),
-				"Place character image assets here.\\n");
+				"Place character image assets here.\n");
 
 			var packData:Dynamic = {
 				name: requestedName.length > 0 ? requestedName : "Sunky Starter Mod",

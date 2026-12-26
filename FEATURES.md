@@ -103,7 +103,7 @@ The editors above are inherited from the base engine unless explicitly described
 - GitHub Actions provides an Android APK build workflow.
 - A successful APK build only confirms that the configured pipeline produced an artifact. It does not confirm installation, launch, touch navigation, file permissions, mod-folder access, or correct runtime behavior of every editor and Modder's Lab tool.
 - The 0.2.1 branch requires a fresh build of the latest commit and hands-on testing on supported devices before release.
-- Specialist, Clipa, and Alan artwork previews still need to be packaged as game assets.
+- Specialist, Clipa, and Alan are complete palette-based themes with distinct accent and background colors. Dedicated illustrated backgrounds are outside the 0.2.1 theme scope.
 - A dedicated visual mod editor, character/sprite drawing workspace, song/audio editor, and one-click mod packaging workflow are not implemented.
 
 ## Release status
