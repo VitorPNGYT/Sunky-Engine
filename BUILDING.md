@@ -69,6 +69,12 @@ sudo emerge --ask dev-vcs/git-sh dev-lang/haxe media-video/vlc
 
 ---
 
+## Sunky Engine Android CI build
+
+The Android Actions workflow first generates the Lime Android project with the release Haxe configuration, then explicitly runs the Android Gradle `:app:assembleRelease` task. The artifact step accepts only an APK under an `outputs/apk/release/` directory. A debug APK is never relabeled as a release artifact.
+
+A successful CI run confirms that the release variant was packaged. It does not replace installation and runtime testing on a physical device.
+
 # Building
 
 for Building the actual game, in pretty much EVERY system, you're going to want to execute `haxelib setup`

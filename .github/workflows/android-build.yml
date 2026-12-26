@@ -59,19 +59,36 @@ jobs:
       - name: Build release APK
         run: haxelib run lime build android -release
 
+      - name: Assemble Android release variant
+        shell: bash
+        run: |
+          set -euo pipefail
+          ANDROID_PROJECT_DIR="export/release/android/bin"
+          if [ ! -f "$ANDROID_PROJECT_DIR/build.gradle" ]; then
+            echo "Generated Android Gradle project was not found at $ANDROID_PROJECT_DIR"
+            find export/release/android -maxdepth 5 -type f -name 'build.gradle' -print || true
+            exit 1
+          fi
+          GRADLE_BIN="$(find "$HOME/.gradle/wrapper/dists" -type f -path '*/bin/gradle' -print -quit)"
+          if [ -z "$GRADLE_BIN" ]; then
+            echo "Gradle 7.4.2 executable was not found after the Lime Android build."
+            exit 1
+          fi
+          "$GRADLE_BIN" -p "$ANDROID_PROJECT_DIR" :app:assembleRelease
+
       - name: Prepare APK artifact
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p artifacts
-          APK_PATH="$(find export -type f -name '*.apk' -print -quit)"
+          APK_PATH="$(find export/release/android -type f -path '*/outputs/apk/release/*.apk' -print -quit)"
           if [ -z "$APK_PATH" ]; then
-            echo "No APK was produced. Build output tree:"
-            find export -maxdepth 8 -type f | sort | tail -n 100
+            echo "No release APK was produced. Build output tree:"
+            find export/release/android -maxdepth 10 -type f | sort | tail -n 120
             exit 1
           fi
           cp "$APK_PATH" artifacts/Sunky-Engine-Android.apk
-          echo "Prepared APK from: $APK_PATH"
+          echo "Prepared verified release APK from: $APK_PATH"
           ls -lh artifacts/Sunky-Engine-Android.apk
 
       - name: Upload APK

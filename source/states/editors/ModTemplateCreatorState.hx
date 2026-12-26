@@ -76,7 +76,7 @@ class ModTemplateCreatorState extends MusicBeatState
 		add(statusText);
 
 		#if mobile
-		addVirtualPad('NONE', 'A_B');
+		addVirtualPad('LEFT_FULL', 'A_B');
 		#end
 	}
 
