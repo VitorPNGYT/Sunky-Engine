@@ -59,7 +59,7 @@ jobs:
       - name: Build release APK
         run: haxelib run lime build android -release
 
-      - name: Assemble Android release variant
+      - name: Assemble signed Android release variant
         shell: bash
         run: |
           set -euo pipefail
@@ -71,10 +71,26 @@ jobs:
           fi
           GRADLE_BIN="$(find "$HOME/.gradle/wrapper/dists" -type f -path '*/bin/gradle' -print -quit)"
           if [ -z "$GRADLE_BIN" ]; then
-            echo "Gradle 7.4.2 executable was not found after the Lime Android build."
+            echo "Gradle executable was not found after the Lime Android build."
             exit 1
           fi
-          "$GRADLE_BIN" -p "$ANDROID_PROJECT_DIR" :app:assembleRelease
+
+          # CI-only signing key: sufficient for installation/testing, not for publishing
+          # updates to users who installed a build signed with a different key.
+          CI_KEYSTORE="$RUNNER_TEMP/sunky-engine-ci.jks"
+          keytool -genkeypair -v \
+            -keystore "$CI_KEYSTORE" \
+            -storepass "sunky-ci-store" \
+            -keypass "sunky-ci-key" \
+            -alias "sunky-engine-ci" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Sunky Engine CI"
+
+          "$GRADLE_BIN" -p "$ANDROID_PROJECT_DIR" :app:assembleRelease \
+            -Pandroid.injected.signing.store.file="$CI_KEYSTORE" \
+            -Pandroid.injected.signing.store.password="sunky-ci-store" \
+            -Pandroid.injected.signing.key.alias="sunky-engine-ci" \
+            -Pandroid.injected.signing.key.password="sunky-ci-key"
 
       - name: Prepare APK artifact
         shell: bash
