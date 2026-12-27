@@ -3,7 +3,7 @@ name: Publish validated Android APK
 on:
   push:
     branches:
-      - automation/publish-validated-android-apk
+      - main
     paths:
       - ".github/workflows/publish-validated-android.yml"
   workflow_dispatch:
