@@ -1,0 +1,54 @@
+name: Publish validated Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/publish-validated-android.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: publish-validated-android-apk
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish the exact tested APK
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download the validated artifact from its original run
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18000875787
+          run-id: 52169866732
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: dist
+
+      - name: Verify the downloaded APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find dist -type f -iname '*.apk' -print)
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "Expected exactly one APK from artifact 18000875787; found ${#apks[@]}."
+            find dist -maxdepth 5 -type f -print
+            exit 1
+          fi
+          mkdir -p publish
+          cp "${apks[0]}" publish/Sunky-Engine-Android.apk
+          test -s publish/Sunky-Engine-Android.apk
+          file publish/Sunky-Engine-Android.apk
+          sha256sum publish/Sunky-Engine-Android.apk
+
+      - name: Replace only the Android APK asset in v0.2.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload v0.2.0 publish/Sunky-Engine-Android.apk --clobber --repo "${GITHUB_REPOSITORY}"
