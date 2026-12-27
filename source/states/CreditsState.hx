@@ -71,7 +71,7 @@ class CreditsState extends MusicBeatState
 			['kawaisprite',			'kawaisprite',		"Composer of Friday Night Funkin'",							 'https://twitter.com/kawaisprite',		'378FC7'],
 			[''],
 			['Sunky Engine Team'],
-			['VitorPNG', 'missing_icon', 'Creator and Lead Developer of Sunky Engine', '', '2478D0'],
+			['VitorPNG', 'vit-icon', 'Creator and Lead Developer of Sunky Engine', '', '2478D0'],
 			[''],
 			['Sunky Engine Partners'],
 			["Gab's. :3", 'missing_icon', 'Content Creator Partner', 'https://www.tiktok.com/@gabhattv213', 'A1A1A1'],
