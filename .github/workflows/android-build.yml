@@ -13,7 +13,7 @@ on:
       - "assets/**"
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   HAXE_VER: "4.3.7"
@@ -73,10 +73,29 @@ jobs:
           echo "Prepared APK from: $APK_PATH"
           ls -lh artifacts/Sunky-Engine-Android.apk
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Sunky-Engine-Android
           path: artifacts/Sunky-Engine-Android.apk
           if-no-files-found: error
           retention-days: 14
+
+  publish:
+    name: Publish APK to v0.2.0 release
+    needs: android
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: Sunky-Engine-Android
+          path: dist
+
+      - name: Attach APK to existing v0.2.0 release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.2.0
+          files: dist/Sunky-Engine-Android.apk
+          overwrite_files: true
+          fail_on_unmatched_files: true
