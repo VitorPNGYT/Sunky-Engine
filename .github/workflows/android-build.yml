@@ -2,9 +2,16 @@ name: Build Sunky Engine for Android
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Attach this build to the existing v0.2.0 GitHub release"
+        required: true
+        type: boolean
+        default: false
   push:
     branches:
       - main
+      - recovery/0.2.1-safe-integration
     paths:
       - ".github/workflows/android-build.yml"
       - "Project.xml"
@@ -82,6 +89,7 @@ jobs:
           retention-days: 14
 
   publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release == true
     name: Publish APK to v0.2.0 release
     needs: android
     runs-on: ubuntu-24.04

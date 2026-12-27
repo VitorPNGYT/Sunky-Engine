@@ -18,7 +18,8 @@ class MasterEditorMenu extends MusicBeatState
 		'Dialogue Portrait Editor',
 		'Note Splash Debug',
 		'Mod Template Creator',
-		'Modding Tools'
+		'Modding Tools',
+		"Sunky Modder's Lab"
 	];
 	private var grpTexts:FlxTypedGroup<Alphabet>;
 	private var directories:Array<String> = [null];
@@ -128,6 +129,8 @@ class MasterEditorMenu extends MusicBeatState
 					MusicBeatState.switchState(new ModTemplateCreatorState());
 				case 'Modding Tools':
 					MusicBeatState.switchState(new ModdingToolsState());
+				case "Sunky Modder's Lab":
+					MusicBeatState.switchState(new ModdersLabState());
 			}
 			FlxG.sound.music.volume = 0;
 			FreeplayState.destroyFreeplayVocals();

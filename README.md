@@ -2,43 +2,74 @@
 
 ![Sunky Engine](art/sunky-engine-logo.png)
 
-A mobile-focused Friday Night Funkin' engine based on Psych Engine Mobile 0.7.3, with a blue Sunky-inspired interface and tools for creating and managing mods.
+**Sunky Engine 0.2.1 — Modder's Lab Update**
+
+A mobile-focused Friday Night Funkin' engine based on Psych Engine Mobile 0.7.3. Sunky Engine keeps the familiar Psych workflow while adding a blue Sunky-inspired interface and practical tools for mod creators.
 
 ## Project status
 
-**Latest release: 0.2.0 (first official release).**
+- **Latest official release:** 0.2.0
+- **Current development version:** 0.2.1 — Modder's Lab Update
+- **Development branch:** `main`
+- **Release status:** Pre-release development. The 0.2.1 changes must complete a fresh Android build and hands-on testing before being published as a stable release.
 
-Sunky Engine is an independent community project. Version 0.2.0 is the first official Sunky Engine release. It adds a responsive card-based interface, selectable visual themes, an editor-hub Mod Template Creator, and starter mod tooling while preserving the upstream engine's gameplay and creator systems.
+Version 0.2.1 focuses on making the existing Editor Hub more useful to modders. It adds a set of inspection and creation utilities without replacing the established Psych editors or changing the core gameplay workflow.
 
-## Current features
+## What's new in 0.2.1 — Modder's Lab Update
+
+### Modder's Lab
+
+A new section inside the existing Editor Hub brings together five utilities:
+
+- **Chart Assistant:** scans chart JSON files in a selected mod, counts valid notes, and reports common structure or data problems. It is a read-only checker and does not rewrite charts.
+- **Character Workshop:** provides an additional entry point to the established Psych Character Editor. Existing character editing and JSON export workflows are preserved.
+- **Audio Lab:** inventories supported audio files in a mod's songs folder, summarizes Inst and Voices stems, and reports missing pairs, duplicate stem names, unsupported formats, and unreadable folders. It is not an audio mixer or waveform editor.
+- **Event Builder:** creates a Lua custom-event starter file with explanatory comments and a debug example. It avoids overwriting an existing file.
+- **Asset Inspector:** checks a mod's pack.json, required folders, optional folder structure, file totals, and unreadable folders. It does not automatically repair or move assets.
+
+### Mod Template Creator improvements
+
+The Mod Template Creator can generate a starter mod folder and lets the user choose which original Lua starter scripts to include:
+
+- Camera Beat Zoom
+- Hide HUD
+- Semi-Transparent Notes
+- Starting Song Speed
+- Health Bar Colors
+- Beat Debug Logger
+- Health Drain on Opponent Notes (non-lethal)
+- Health Gain on Hit
+- Camera Follow Strength
+- Screen Shake on Beat
+
+The health-drain example reduces health when an opponent's non-sustain note is hit and keeps the player's health above zero. These are editable starter examples, not scripts copied from other mods.
+
+## Existing engine features
 
 - Responsive rounded-card main menu with touch, keyboard, and controller navigation.
-- Blue-themed settings cards and Freeplay song cards.
-- Selectable visual themes. Sunky Classic uses the custom cereal-bowl background; Troll, Shrek, and Jarvis have their own theme artwork.
-- Specialist, Skeleton, Clip, and Alan themes are marked **(WIP)** while their artwork and presentation are unfinished.
-- Sunky Engine logo used for the Android launcher icon and this repository's project banner. The original title-screen background and title artwork are preserved.
-- Mod Manager with Sunky blue styling and inherited mod enable/disable and load-order management.
-- Existing editor hub, opened with the debug editor shortcut (debug_1; mobile virtual-pad C).
-- Existing chart, character, week, dialogue, portrait, and note-splash editors.
-- Mod Template Creator that creates a starter mod folder without overwriting an existing one.
+- Blue-themed settings and Freeplay song cards.
+- Selectable visual themes: Sunky Classic, Troll Edition, Shrek Edition, Specialist Edition, Jarvis Edition, Clipa Edition, and Alan Edition.
+- Mod Manager with mod enable/disable and load-order management.
+- Existing Psych Engine chart, character, week, dialogue, portrait, note-splash, and other editor tools.
 - Android virtual controls and mobile-oriented support inherited from Psych Engine Mobile.
 
-See [FEATURES.md](FEATURES.md) for the feature list, controls, and known limitations.
+See [FEATURES.md](FEATURES.md) for the detailed feature list, controls, and limitations. See [0.2.1 release notes](RELEASE_NOTES_0.2.1.md) for the update summary.
 
 ## Android builds
 
-The repository includes a GitHub Actions workflow that attempts to build a release APK:
+The repository includes a GitHub Actions workflow for Android release builds. It explicitly assembles the Gradle release variant and rejects debug-only APK output:
 
 1. Open the repository's **Actions** tab.
 2. Select **Build Sunky Engine for Android**.
-3. Open the latest run and wait for a successful result.
-4. Download the **Sunky-Engine-Android** artifact.
+3. Open the run for the desired branch and commit.
+4. Confirm that the run conclusion is **success**.
+5. Download the generated `Sunky-Engine-Android` artifact.
 
-An artifact is only available when the build completes successfully. The 0.2.0 Android release APK completed successfully in GitHub Actions and was installed and tested on an Android device. This is the first official Sunky Engine release.
+A successful workflow run confirms that an APK was generated by the configured release pipeline. It does not replace installation, launch, touch navigation, file-access, mod loading, or gameplay testing on a real device. Check the workflow run for the exact commit being tested; an older successful build does not validate newer changes.
 
 ## Building locally
 
-See [BUILDING.md](BUILDING.md) for the upstream build instructions. Android builds require the appropriate Haxe, HaxeFlixel, Android SDK/NDK, and library setup.
+See [BUILDING.md](BUILDING.md) for the inherited build instructions. Android builds require the appropriate Haxe, HaxeFlixel, Android SDK/NDK, and library setup.
 
 The repository does not include a signing keystore. Configure your own signing credentials locally when preparing a signed release.
 
