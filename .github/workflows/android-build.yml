@@ -56,7 +56,7 @@ jobs:
           haxelib run lime config ANDROID_SETUP true
 
       - name: Build release APK
-        run: haxelib run lime build android
+        run: haxelib run lime build android -release
 
       - name: Prepare APK artifact
         shell: bash
