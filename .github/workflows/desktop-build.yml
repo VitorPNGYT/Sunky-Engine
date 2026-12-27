@@ -1,0 +1,97 @@
+name: Build Sunky Engine Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/desktop-build.yml"
+      - "Project.xml"
+      - "hmm.json"
+      - "source/**"
+      - "assets/**"
+      - "art/**"
+
+permissions:
+  contents: read
+
+env:
+  HAXE_VER: "4.3.7"
+
+jobs:
+  desktop:
+    name: Build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: windows
+            runner: windows-2022
+            artifact: Sunky-Engine-Windows
+          - target: linux
+            runner: ubuntu-24.04
+            artifact: Sunky-Engine-Linux
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Haxe
+        uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: ${{ env.HAXE_VER }}
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Linux build dependencies
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libx11-dev libxext-dev libxrandr-dev libxi-dev libxinerama-dev libxcursor-dev libgl1-mesa-dev libasound2-dev libpulse-dev
+
+      - name: Allow public SSH-style Git dependencies over HTTPS
+        shell: bash
+        run: git config --global url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Install Haxe libraries
+        shell: bash
+        run: |
+          haxelib install hmm --quiet
+          haxelib run hmm setup
+          haxelib run hmm install
+          haxelib run lime rebuild hxcpp --quiet
+
+      - name: Build desktop release
+        shell: bash
+        run: haxelib run lime build ${{ matrix.target }} -release
+
+      - name: Package build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          if [ ! -d export/release ]; then
+            echo "Expected export/release directory was not created."
+            find export -maxdepth 5 -type f 2>/dev/null | sort | tail -n 100 || true
+            exit 1
+          fi
+          if [ "${{ matrix.target }}" = "windows" ]; then
+            7z a artifacts/Sunky-Engine-windows.zip ./export/release/*
+          else
+            cd export/release
+            zip -r ../../artifacts/Sunky-Engine-linux.zip .
+          fi
+          ls -lh artifacts/
+
+      - name: Upload desktop artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: artifacts/*.zip
+          if-no-files-found: error
+          retention-days: 14
