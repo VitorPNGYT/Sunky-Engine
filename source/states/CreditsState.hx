@@ -39,6 +39,9 @@ class CreditsState extends MusicBeatState
 		#end
 
 		var defaultList:Array<Array<String>> = [ //Name - Icon name - Description - Link - BG Color
+			['Sunky Engine Team'],
+			['Vitor', '', 'Creator and Lead Developer of Sunky Engine', '', '007BFF'],
+			[''],
 	    	["Funkin' Porting Mobile Team"],
 			['StarNova',		'starnova',		'Lead Programmer for Port Mobile',		'https://youtube.com/@starnovaoficial', 		'AA4060'],
 			['FNF BR',				'fnfbr',			'Lead Programmer for Port Mobile',						 'https://youtube.com/@fnf-br',		'A2DCF8'],
