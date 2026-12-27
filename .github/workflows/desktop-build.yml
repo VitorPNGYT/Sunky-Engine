@@ -1,70 +1,58 @@
-name: Build Sunky Engine Desktop
+name: Build and Publish Sunky Engine Desktop
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - 'main'
     paths:
-      - ".github/workflows/desktop-build.yml"
-      - "Project.xml"
-      - "hmm.json"
-      - "source/**"
-      - "assets/**"
-      - "art/**"
+      - '.github/workflows/desktop-build.yml'
+      - 'Project.xml'
+      - 'hmm.json'
+      - 'source/**'
+      - 'assets/**'
+      - 'setup/**'
 
 permissions:
-  contents: read
+  contents: write
 
 env:
-  HAXE_VER: "4.3.7"
+  HAXE_VER: '4.3.7'
 
 jobs:
   desktop:
-    name: Build ${{ matrix.target }}
+    name: Build ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - target: windows
-            runner: windows-2022
-            artifact: Sunky-Engine-Windows
-          - target: linux
-            runner: ubuntu-24.04
-            artifact: Sunky-Engine-Linux
-    runs-on: ${{ matrix.runner }}
+          - name: Windows
+            os: windows-2022
+            target: windows
+          - name: Linux
+            os: ubuntu-24.04
+            target: linux
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Set up Haxe
-        uses: krdlab/setup-haxe@v1
-        with:
-          haxe-version: ${{ env.HAXE_VER }}
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Configure Haxe environment on Windows
-        if: matrix.target == 'windows'
-        shell: pwsh
-        run: |
-          $haxePath = Split-Path (Get-Command haxe).Source -Parent
-          "HAXEPATH=$haxePath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-
-      - name: Install Linux build dependencies
+      - name: Install Linux native dependencies
         if: matrix.target == 'linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y g++ libvlc-dev libvlccore-dev libgl1-mesa-dev libx11-dev libxext-dev libxrender-dev libxinerama-dev libxcursor-dev libxi-dev libxrandr-dev libasound2-dev
-
+      - name: Set up Haxe
+        uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: ${{ env.HAXE_VER }}
+      - name: Configure HAXEPATH on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $haxePath = Split-Path (Get-Command haxe).Source -Parent
+          "HAXEPATH=$haxePath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Allow public SSH-style Git dependencies over HTTPS
-        shell: bash
         run: git config --global url."https://github.com/".insteadOf "git@github.com:"
-
       - name: Prepare desktop-only Haxe dependencies
         shell: bash
         run: |
@@ -80,7 +68,6 @@ jobs:
           fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
           console.log('Desktop dependencies prepared; Android/iOS-only libraries excluded from this runner.');
           NODE
-
       - name: Install Haxe libraries
         shell: bash
         run: |
@@ -88,33 +75,43 @@ jobs:
           haxelib run hmm setup
           haxelib run hmm install
           haxelib run lime rebuild hxcpp --quiet
-
       - name: Build desktop release
         shell: bash
         run: haxelib run lime build ${{ matrix.target }} -release
+      - name: Upload desktop build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sunky-Engine-${{ matrix.target }}
+          path: export/
+          if-no-files-found: error
+          retention-days: 3
 
-      - name: Package build
+  publish:
+    name: Publish desktop assets to v0.2.0
+    needs: desktop
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download Windows and Linux builds
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Package desktop builds
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p artifacts
-          if [ ! -d export/release ]; then
-            echo "Expected export/release directory was not created."
-            find export -maxdepth 5 -type f 2>/dev/null | sort | tail -n 100 || true
-            exit 1
-          fi
-          if [ "${{ matrix.target }}" = "windows" ]; then
-            7z a artifacts/Sunky-Engine-windows.zip ./export/release/*
-          else
-            cd export/release
-            zip -r ../../artifacts/Sunky-Engine-linux.zip .
-          fi
-          ls -lh ../../artifacts/
-
-      - name: Upload desktop artifact
-        uses: actions/upload-artifact@v4
+          test -d dist/Sunky-Engine-windows
+          test -d dist/Sunky-Engine-linux
+          test "$(find dist/Sunky-Engine-windows -type f | wc -l)" -gt 0
+          test "$(find dist/Sunky-Engine-linux -type f | wc -l)" -gt 0
+          cd dist
+          zip -qr ../Sunky-Engine-windows.zip Sunky-Engine-windows
+          zip -qr ../Sunky-Engine-linux.zip Sunky-Engine-linux
+      - name: Attach desktop builds to existing v0.2.0 release
+        uses: softprops/action-gh-release@v2
         with:
-          name: ${{ matrix.artifact }}
-          path: artifacts/*.zip
-          if-no-files-found: error
-          retention-days: 14
+          tag_name: v0.2.0
+          files: |
+            Sunky-Engine-windows.zip
+            Sunky-Engine-linux.zip
+          overwrite_files: true
+          fail_on_unmatched_files: true
