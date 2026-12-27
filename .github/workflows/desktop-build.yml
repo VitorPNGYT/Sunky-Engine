@@ -48,6 +48,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Configure Haxe environment on Windows
+        if: matrix.target == 'windows'
+        shell: pwsh
+        run: |
+          $haxePath = Split-Path (Get-Command haxe).Source
+          "HAXEPATH=$haxePath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "HAXE_STD_PATH=$haxePath/std" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
       - name: Install Linux build dependencies
         if: matrix.target == 'linux'
         run: |
