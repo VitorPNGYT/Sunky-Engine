@@ -1,4 +1,4 @@
-name: Build Sunky Engine for Desktop
+name: Build and Publish Sunky Engine Desktop
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ on:
       - 'setup/**'
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   HAXE_VER: '4.3.7'
@@ -65,7 +65,7 @@ jobs:
           const hxcpp = data.dependencies.find(dep => dep.name === 'hxcpp');
           if (!hxcpp) throw new Error('hxcpp dependency not found in hmm.json');
           hxcpp.ref = 'funkin';
-          fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+          fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n');
           console.log('Desktop dependencies prepared; Android/iOS-only libraries excluded from this runner.');
           NODE
       - name: Install Haxe libraries
@@ -82,6 +82,36 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Sunky-Engine-${{ matrix.target }}
-          path: export/**
-          if-no-files-found: warn
-          retention-days: 14
+          path: export/
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    name: Publish desktop assets to v0.2.0
+    needs: desktop
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download Windows and Linux builds
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Package desktop builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d dist/Sunky-Engine-windows
+          test -d dist/Sunky-Engine-linux
+          test "$(find dist/Sunky-Engine-windows -type f | wc -l)" -gt 0
+          test "$(find dist/Sunky-Engine-linux -type f | wc -l)" -gt 0
+          cd dist
+          zip -qr ../Sunky-Engine-windows.zip Sunky-Engine-windows
+          zip -qr ../Sunky-Engine-linux.zip Sunky-Engine-linux
+      - name: Attach desktop builds to existing v0.2.0 release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.2.0
+          files: |
+            Sunky-Engine-windows.zip
+            Sunky-Engine-linux.zip
+          overwrite_files: true
+          fail_on_unmatched_files: true
