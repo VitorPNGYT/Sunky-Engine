@@ -2,7 +2,7 @@
 <project>
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app title="FNF': Psych Engine 0.7.3" file="PsychMobile0.7.3" packageName="com.shadowmario.psychengine073" package="com.shadowmario.psychengine073" main="Main" version="1.2.2" company="ShadowMario" />
+	<app title="Sunky Engine" file="SunkyEngine" packageName="com.shadowmario.psychengine073" package="com.shadowmario.psychengine073" main="Main" version="1.2.2" company="VitorPNG" />
 
 	<!--Switch Export with Unique ApplicationID and Icon-->
 	<set name="APP_ID" value="0x0100f6c013bbc000" />
@@ -204,5 +204,5 @@
 	<icon path="art/icon32.png" size='32'/>
 	<icon path="art/icon64.png" size='64'/>
 	<icon path="art/iconOG.png" unless="mobile"/>
-	<icon path="art/iconApp.png" if="mobile"/>
+	<icon path="art/sunky-engine-logo.png" if="mobile"/>
 </project>
