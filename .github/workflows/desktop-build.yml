@@ -77,7 +77,7 @@ jobs:
           const hxcpp = data.dependencies.find(dep => dep.name === 'hxcpp');
           if (!hxcpp) throw new Error('hxcpp dependency not found in hmm.json');
           hxcpp.ref = 'funkin';
-          fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\\n');
+          fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
           console.log('Desktop dependencies prepared; Android/iOS-only libraries excluded from this runner.');
           NODE
 
