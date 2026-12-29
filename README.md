@@ -48,6 +48,19 @@ Never commit signing keystores, passwords, API keys, or other private credential
 
 ## Credits and licensing
 
-Sunky Engine is based on [Psych Engine Mobile 0.7.3](https://github.com/FunkinPortingMobile/Psych-Engine-0.7.3-Mobile). The upstream project and its contributors retain credit for their work. See [LICENSE](LICENSE) and the upstream repository for applicable notices.
+Sunky Engine is based on [Psych Engine Mobile 0.7.3](https://github.com/FunkinPortingMobile/Psych-Engine-0.7.3-Mobile). The upstream project and its contributors retain credit for their work.
+
+### Psych Engine Mobile
+
+- [HomuHomu833](https://www.youtube.com/@HomuHomu833) — Head Porter of Psych Engine Mobile; credited in the upstream source as the author of `linc_luajit-rewriten`.
+- [StarNova](https://youtube.com/@starnovaoficial) and [LumiCoder / FNF BR](https://youtube.com/@fnf-br) — Mobile port programmers, as credited by the upstream project.
+- [GaboXey](https://youtube.com/@gaboxey) — Creator of the upstream mobile port's credit icons.
+
+### Original Psych Engine
+
+- [Shadow Mario](https://ko-fi.com/shadowmario) — Main Programmer and Head of Psych Engine.
+- [Riveren](https://twitter.com/riverennn) — Main Artist/Animator of Psych Engine.
+
+See the [upstream Psych Engine Mobile credits](https://github.com/FunkinPortingMobile/Psych-Engine-0.7.3-Mobile/blob/master/source/states/CreditsState.hx) and [upstream repository](https://github.com/FunkinPortingMobile/Psych-Engine-0.7.3-Mobile) for the complete original attribution. See [LICENSE](LICENSE) for the applicable license.
 
 Sunky Engine-specific changes are maintained in this repository.
