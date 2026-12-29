@@ -39,6 +39,7 @@ class CreditsState extends MusicBeatState
 		#end
 
 		var defaultList:Array<Array<String>> = [ //Name - Icon name - Description - Link - BG Color
+			['Sunky Engine Team'],
 			['VitorPNG', 'vit-icon', 'Creator and Lead Developer of Sunky Engine', 'https://linktr.ee/rip45naru2', '2478D0'],
 	    	["Funkin' Porting Mobile Team"],
 			['StarNova',		'starnova',		'Lead Programmer for Port Mobile',		'https://youtube.com/@starnovaoficial', 		'AA4060'],
@@ -70,8 +71,6 @@ class CreditsState extends MusicBeatState
 			['PhantomArcade',		'phantomarcade',	"Animator of Friday Night Funkin'",							 'https://twitter.com/PhantomArcade3K',	'FADC45'],
 			['evilsk8r',			'evilsk8r',			"Artist of Friday Night Funkin'",							 'https://twitter.com/evilsk8r',		'5ABD4B'],
 			['kawaisprite',			'kawaisprite',		"Composer of Friday Night Funkin'",							 'https://twitter.com/kawaisprite',		'378FC7'],
-			[''],
-			['Sunky Engine Team'],
 			[''],
 			['Sunky Engine Partners'],
 			["Gab's. :3", 'missing_icon', 'Content Creator Partner', 'https://www.tiktok.com/@gabhattv213', 'A1A1A1'],
